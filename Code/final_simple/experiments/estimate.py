@@ -33,6 +33,7 @@ def run(args):
         household_dma_column='dma_cd', habit_weight=0. if args.spec == 'novelty_only' else .7,
         stock_measure=base.DEFAULT_STOCK_MEASURE, stock_retention=base.DEFAULT_STOCK_RETENTION)
     # Price controls are reconstructed in memory; no research inputs are exported.
+    settings.price_instrument = args.price_instrument = base.DEFAULT_PRICE_INSTRUMENT
     frame = base.prepare_data(settings)
     first_stage = None
     if not args.no_price_control:

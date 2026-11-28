@@ -55,6 +55,7 @@ def run(args):
     if measure != 'cumulative':
         raise ValueError('The binary specification currently requires the saved cumulative-stock fit; no silent history conversion.')
     settings['stock_measure'] = measure
+    settings.setdefault('price_instrument', estimation.LEGACY_PRICE_INSTRUMENT)
     settings.setdefault('stock_retention', 1.)
     settings.setdefault('flavor_spec', 'three')
     settings.setdefault('novelty_measure', 'previous_share')

@@ -7,7 +7,7 @@ import polars as pl
 import numpy as np
 import pandas as pd
 from scipy.special import logsumexp
-from demand.estimation import read_flavors, prepare_data, fit_model, add_stocks, make_arrays, household_loglike, make_draws, parameter_names, demand_objective_gradient
+from demand.estimation import LEGACY_PRICE_INSTRUMENT, add_within_flavor_instruments, read_flavors, prepare_data, fit_model, add_stocks, make_arrays, household_loglike, make_draws, parameter_names, demand_objective_gradient
 
 
 class EstimationChecks(unittest.TestCase):
@@ -104,9 +104,9 @@ class EstimationChecks(unittest.TestCase):
             original.write_parquet(sample)
             args.no_price_control = False
             controlled = prepare_data(args)
-            # Pool DMA 2's quotes 3,4,5 and DMA 3's 7,8,9; mean = 6.
-            for name in ["iv_overall", "iv_other", "iv_berry", "iv_plain"]:
-                np.testing.assert_allclose(controlled[name], 6.)
+            expected = {"iv_other": 5., "iv_berry": 6., "iv_plain": 7.}
+            for name, value in expected.items():
+                np.testing.assert_allclose(controlled[name], value)
             # Changing every own-DMA quote cannot change the instrument.
             changed = original.with_columns(pl.when(pl.col("dma_cd") == 1)
                                             .then(pl.col("price") + 100).otherwise(pl.col("price")).alias("price"))
@@ -116,7 +116,22 @@ class EstimationChecks(unittest.TestCase):
             changed = changed.with_columns(pl.when(pl.col("store_code_uc") == 200)
                                             .then(pl.col("upc").cast(pl.Float64) + 2).otherwise(pl.col("price")).alias("price"))
             changed.write_parquet(sample)
+            revised = prepare_data(args)
+            for name, value in expected.items():
+                np.testing.assert_allclose(revised[name], value)
+            args.price_instrument = LEGACY_PRICE_INSTRUMENT
             np.testing.assert_allclose(prepare_data(args)["iv_overall"], 6.)
+
+    def test_instruments_exclude_own_dma_and_average_same_flavor_dma_means(self):
+        week = pd.Timestamp("2010-01-02")
+        market = pd.DataFrame({"week": [week]*3, "dma_cd": [1, 2, 3],
+                               "plain": [9., 2., 4.], "berry": [4., 6., np.nan],
+                               "other": [5., np.nan, np.nan]})
+        households = pd.DataFrame({"week": [week, week], "dma_cd": [1, 3]})
+        result = add_within_flavor_instruments(households, market)
+        np.testing.assert_allclose(result["iv_plain"], [3., 5.5])
+        np.testing.assert_allclose(result["iv_berry"], [6., 5.])
+        np.testing.assert_allclose(result["iv_other"], [np.nan, 5.])
 
     def test_unavailable_flavor_is_excluded_from_logit_denominator(self):
         frame = self.frame()

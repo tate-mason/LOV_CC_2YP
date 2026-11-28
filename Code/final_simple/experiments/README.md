@@ -60,8 +60,9 @@ Two contemporaneous level equations, including zero purchases:
 
 Each equation instruments both prices, using both corresponding flavor-specific
 same-week mean prices outside the consumer's DMA in both first stages. The
-baseline currently repeats a **pooled** price IV across flavors, so this script
-constructs separate instruments independently; it does not change the baseline.
+demand estimator averages within-flavor DMA means with equal DMA weights.
+This diagnostic still constructs its own quote-weighted, flavor-specific
+instruments.
 Quotes are deduplicated by store/week/UPC/DMA/flavor/price before averaging.
 These quick instruments do not hold UPC composition fixed. They require
 cross-market demand shocks and product mix not to contaminate the exclusion

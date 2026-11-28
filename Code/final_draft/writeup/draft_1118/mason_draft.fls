@@ -310,9 +310,11 @@ INPUT ../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavo
 INPUT ../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf
 INPUT ../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf
 INPUT ../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf
-INPUT ./assets/observed_discount_50622383/demand-estimates.tex
-INPUT ./assets/observed_discount_50622383/demand-estimates.tex
-INPUT assets/observed_discount_50622383/demand-estimates.tex
+INPUT ./assets/observed_discount_50622383/first-stage.tex
+INPUT ./assets/observed_discount_50622383/first-stage.tex
+INPUT ./assets/observed_discount_50622383/first-stage.tex
+INPUT ./assets/observed_discount_50622383/first-stage.tex
+INPUT assets/observed_discount_50622383/first-stage.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm
@@ -320,6 +322,9 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib5.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm
+INPUT ./assets/observed_discount_50622383/demand-estimates.tex
+INPUT ./assets/observed_discount_50622383/demand-estimates.tex
+INPUT assets/observed_discount_50622383/demand-estimates.tex
 INPUT ./assets/observed_discount_50622383/implied_wtp.tex
 INPUT ./assets/observed_discount_50622383/implied_wtp.tex
 INPUT assets/observed_discount_50622383/implied_wtp.tex

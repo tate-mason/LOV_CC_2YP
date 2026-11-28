@@ -22,6 +22,13 @@ def write_table(output, name, rows, note):
     templates = Path(__file__).resolve().parents[1] / 'assets/pricing_comparison'
     filename = name + '.tex'
     template = (templates / filename).read_text()
+    titles = {
+        'demand-estimates': 'Random-Coefficient Demand Estimates with Price Control',
+        'implied_wtp': 'Implied Willingness to Pay from Controlled Demand Estimates',
+    }
+    caption_start = template.index(r'\caption{') + len(r'\caption{')
+    caption_end = template.index('}', caption_start)
+    template = template[:caption_start] + titles[name] + template[caption_end:]
     start = template.index('\\midrule\n') + len('\\midrule\n')
     end = template.index('\\bottomrule', start)
     footer = template[end:template.index(r'\textit{Note:}')]

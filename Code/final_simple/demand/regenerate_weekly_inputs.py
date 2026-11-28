@@ -16,9 +16,9 @@ import numpy as np
 import pandas as pd
 
 try:
-    from .estimation import prepare_data, make_arrays, make_draws, parameter_names, household_loglike, add_price_controls
+    from .estimation import LEGACY_PRICE_INSTRUMENT, prepare_data, make_arrays, make_draws, parameter_names, household_loglike, add_price_controls
 except ImportError:
-    from estimation import prepare_data, make_arrays, make_draws, parameter_names, household_loglike, add_price_controls
+    from estimation import LEGACY_PRICE_INSTRUMENT, prepare_data, make_arrays, make_draws, parameter_names, household_loglike, add_price_controls
 
 # === Parameters: edit these values on the server === #
 fit_dir = None
@@ -33,6 +33,7 @@ def regenerate(fit_dir, sample=None, flavors=None, weekly_output=None):
     fit_dir = Path(fit_dir)
     fit = json.loads((fit_dir / 'fit.json').read_text())
     settings = dict(fit['settings'])
+    settings.setdefault('price_instrument', LEGACY_PRICE_INSTRUMENT)
     settings.setdefault('observation_mode', 'purchase_weeks')
     settings.setdefault('flavor_spec', 'three')
     settings.setdefault('novelty_measure', 'previous_share')

@@ -72,6 +72,7 @@ sys.path.insert(0, str(project / 'Code/final_simple' / 'server'))
 import estimation as base
 import empirical_observed_discount_pricing as pricing
 
+saved.setdefault("price_instrument", base.LEGACY_PRICE_INSTRUMENT)
 settings = SimpleNamespace(**dict(saved, output=output, products_extra=None,
     max_households=None, household_dma_column='dma_cd', habit_weight=0.0,
     stock_measure=base.DEFAULT_STOCK_MEASURE, stock_retention=base.DEFAULT_STOCK_RETENTION))

@@ -339,14 +339,39 @@ def week_dates(values):
         errors="raise",
     )
 
+DEFAULT_PRICE_INSTRUMENT = "within_flavor_equal_dma"
+LEGACY_PRICE_INSTRUMENT = "pooled_quotes"
+
+
+def add_within_flavor_instruments(weekly, market_prices):
+    """Average same-flavor DMA means, excluding the household's own DMA."""
+    by_week = market_prices.groupby("week", sort=False)[FLAVORS]
+    sums = by_week.sum().add_prefix("market_sum_")
+    counts = by_week.count().add_prefix("market_count_")
+    own = market_prices.rename(columns={f: "own_market_" + f for f in FLAVORS})
+    result = weekly.merge(own, on=["week", "dma_cd"], how="left", validate="many_to_one")
+    result = result.merge(sums.join(counts), on="week", how="left", validate="many_to_one")
+    temporary = []
+    for flavor in FLAVORS:
+        own_column = "own_market_" + flavor
+        sum_column = "market_sum_" + flavor
+        count_column = "market_count_" + flavor
+        own_price = result[own_column]
+        denominator = result[count_column] - own_price.notna().astype(int)
+        result["iv_" + flavor] = ((result[sum_column] - own_price.fillna(0))
+                                    / denominator.where(denominator > 0))
+        temporary.extend((own_column, sum_column, count_column))
+    return result.drop(columns=temporary)
+
+
 # Build one row per household-week. Counts come from all stores; prices use the exposure
 # store. History is built before unusable weeks are removed.
 @server_only
 def prepare_data(settings, initial_state_collector=None):
     """Use only the merged purchase table, including its existing prices.
 
-    The IV pools all flavors: the same-week average observed price outside the
-    consumer's DMA. Repeated purchases do not duplicate store/UPC price quotes.
+    Each flavor's instrument averages same-week price means from other DMAs,
+    with one vote per DMA. Repeated purchases do not duplicate price quotes.
     """
     FLAVORS[:] = categories(getattr(settings, "flavor_spec", "three"))
     observed_calendar = (settings.capacity > 0 and
@@ -449,18 +474,9 @@ def prepare_data(settings, initial_state_collector=None):
     menus = (menus.pivot(index=["store_code_uc", "week"], columns="flavor", values="price")
              .reindex(columns=FLAVORS).rename(columns={f: "price_" + f for f in FLAVORS}).reset_index())
     weekly = weekly.merge(menus, on=["store_code_uc", "week"], how="left", validate="many_to_one")
-    if observed_calendar:
-        # The full-panel store can have no matched yogurt quotes in a zero week.
-        # Fill those missing flavor quotes from the same consumer-DMA/week only.
-        market = (quotes.with_columns(pl.col("dma_cd").cast(pl.Float64).cast(pl.Int64))
-                  .group_by(["week", "dma_cd", "flavor"]).agg(pl.col("price").mean())
-                  .collect(engine="streaming").to_pandas())
-        market["week"] = pd.to_datetime(market["week"])
-        market = (market.pivot(index=["week", "dma_cd"], columns="flavor", values="price")
-                  .reindex(columns=FLAVORS).reset_index())
-        weekly = fill_zero_week_prices(weekly, market, FLAVORS)
-        calendar_audit["zero_weeks_using_market_prices"] = int(weekly["zero_week_market_price"].sum())
-    print("Using merged prices directly; no separate RMS data are loaded.", flush=True)
+    instrument = getattr(settings, "price_instrument", DEFAULT_PRICE_INSTRUMENT)
+    if not settings.no_price_control and instrument not in (DEFAULT_PRICE_INSTRUMENT, LEGACY_PRICE_INSTRUMENT):
+        raise ValueError(f"Unknown price instrument: {instrument}")
     if not settings.no_price_control:
         invalid_dma = quotes.select(
             ((pl.col("dma_cd").cast(pl.Float64, strict=False).is_null())
@@ -469,7 +485,23 @@ def prepare_data(settings, initial_state_collector=None):
             .fill_null(True).any()).collect(engine="streaming").item()
         if invalid_dma:
             raise ValueError("Merged price records contain invalid dma_cd values for the other-DMA IV.")
-        # Pool across ALL flavors. Deduplicate quote repeats within each DMA.
+    if observed_calendar or (not settings.no_price_control and instrument == DEFAULT_PRICE_INSTRUMENT):
+        market = (quotes.with_columns(pl.col("dma_cd").cast(pl.Float64).cast(pl.Int64))
+                  .group_by(["week", "dma_cd", "flavor"]).agg(pl.col("price").mean())
+                  .collect(engine="streaming").to_pandas())
+        market["week"] = pd.to_datetime(market["week"])
+        market = (market.pivot(index=["week", "dma_cd"], columns="flavor", values="price")
+                  .reindex(columns=FLAVORS).reset_index())
+    if observed_calendar:
+        # Fill missing zero-week prices using the same consumer DMA and week.
+        weekly = fill_zero_week_prices(weekly, market, FLAVORS)
+        calendar_audit["zero_weeks_using_market_prices"] = int(weekly["zero_week_market_price"].sum())
+    print("Using merged prices directly; no separate RMS data are loaded.", flush=True)
+    if not settings.no_price_control and instrument == DEFAULT_PRICE_INSTRUMENT:
+        weekly = add_within_flavor_instruments(weekly, market)
+        print("IV: same-flavor, same-week mean across other DMAs, with equal DMA weights.", flush=True)
+    if not settings.no_price_control and instrument == LEGACY_PRICE_INSTRUMENT:
+        # Reconstruct the instrument used in older fits only.
         by_dma = (quotes.with_columns(pl.col("dma_cd").cast(pl.Float64).cast(pl.Int64))
                   .group_by(["week", "dma_cd"]).agg(
                       pl.col("price").sum().alias("dma_sum"), pl.len().alias("dma_count"))
@@ -1335,7 +1367,7 @@ def read_command_line(settings):
         "--no-price-control",
         action="store_true",
         default=no_price_control,
-        help="Disable the price control using the overall other-DMA mean-price IV",
+        help="Disable the price control using the within-flavor other-DMA price instrument",
     )
     parser.add_argument("--household-dma-column", default="dma_cd")
     parser.add_argument(
@@ -1382,6 +1414,8 @@ def run_estimation(settings):
     update_history(np.zeros(len(FLAVORS)), np.zeros(len(FLAVORS)), 0,
                    measure=getattr(settings, "stock_measure", DEFAULT_STOCK_MEASURE),
                    retention=getattr(settings, "stock_retention", DEFAULT_STOCK_RETENTION))
+    if not hasattr(settings, "price_instrument"):
+        settings.price_instrument = DEFAULT_PRICE_INSTRUMENT
     # Step 1: read purchases and build weekly counts, prices, and histories.
     frame = prepare_data(settings)
 

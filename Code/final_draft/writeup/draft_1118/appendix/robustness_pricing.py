@@ -194,6 +194,8 @@ def load_fit(fit_dir):
 
     import estimation as demand
 
+    saved.setdefault("price_instrument", demand.LEGACY_PRICE_INSTRUMENT)
+
     settings = SimpleNamespace(**dict(saved, products_extra=None, max_households=None,
         household_dma_column='dma_cd', habit_weight=0., stock_measure=demand.DEFAULT_STOCK_MEASURE,
         stock_retention=demand.DEFAULT_STOCK_RETENTION))

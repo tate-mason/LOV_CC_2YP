@@ -1,0 +1,98 @@
+% Proposed mathematical replacement for Appendix A (interior optimum calculations).
+% Review and paste selectively; no manuscript body prose is changed.
+% Requires amsmath, amssymb; uses existing notation p^*, s^*, q.
+\section{Supply-Side Derivations}
+\label{app:supply}
+\subsection{Primitive utility and demand derivatives}
+\begin{align}
+ U_{rjt}(h_{t-1})&=\beta+\alpha p_{rjt}(h_{t-1})+\gamma_r q(h_{t-1})+\varepsilon_{jt},\\
+ U_{r0t}(h_{t-1})&=\varepsilon_{0t},\qquad
+ q(h)=\begin{cases}-1,&h=j,\\1,&h=0.\end{cases}
+\end{align}
+For a fixed consumer type $r$ and previous state $h$, suppress $r$ and $j$ when no ambiguity arises. Define
+\begin{align}
+ z_t(h)&=\beta+\alpha p_t(h)+\gamma q(h),\\
+ s_t(h)&=\frac{e^{z_t(h)}}{1+e^{z_t(h)}},\qquad s_{0t}(h)=1-s_t(h),\\
+ \frac{\partial s_t(h)}{\partial p_t(h)}&=\alpha s_t(h)s_{0t}(h),\\
+ \left.\frac{\partial s_t(h)}{\partial\gamma}\right|_{p_t(h)}&=q(h)s_t(h)s_{0t}(h),\\
+ ds_t(h)&=s_t(h)s_{0t}(h)\big[d\beta+p_t(h)d\alpha+\alpha\,dp_t(h)+q(h)d\gamma\big].
+\end{align}
+\subsection{Backward induction}
+Let $a\in\{j,0\}$ denote the state entering period two.
+\begin{align}
+ \pi_2^*(a)&=\max_{p_2(a)\ge0}s_2(a)[p_2(a)-c],\\
+ 0&=s_2^*(a)+\alpha s_2^*(a)[1-s_2^*(a)][p_2^*(a)-c],\\
+ p_2^*(a)&=c-\frac{1}{\alpha[1-s_2^*(a)]},\\
+ \pi_2^*(a)&=-\frac{s_2^*(a)}{\alpha[1-s_2^*(a)]},\\
+ \Delta\pi_2&\equiv\pi_2^*(j)-\pi_2^*(0).
+\end{align}
+For an initial state $h_0$,
+\begin{align}
+ \Pi(p_1;h_0)&=s_1(h_0)(p_1-c)+\{s_1(h_0)\pi_2^*(j)+[1-s_1(h_0)]\pi_2^*(0)\}\\
+ &=\pi_2^*(0)+s_1(h_0)[p_1-c+\Delta\pi_2],\\
+ 0&=s_1^*+\alpha s_1^*(1-s_1^*)[p_1^*-c+\Delta\pi_2],\\
+ p_1^*(h_0)&=c-\frac{1}{\alpha[1-s_1^*(h_0)]}-\Delta\pi_2,\\
+ \Pi^*(h_0)&=\delta\pi_2^*(0)-\frac{s_1^*(h_0)}{\alpha[1-s_1^*(h_0)]}.
+\end{align}
+All subsequent derivative formulas hold for interior price optima.
+\subsection{Abbreviations and comparative statics}
+\begin{equation}
+ s\equiv s_1^*(h_0),\quad \ell\equiv1-s,\quad
+ u\equiv s_2^*(j),\quad v\equiv s_2^*(0),\quad B\equiv u+v.
+\end{equation}
+For $\theta\in\{\beta,\gamma,\alpha,\delta\}$, define the direct effects holding price fixed:
+\begin{align}
+ D_{1\theta}&=\mathbf{1}\{\theta=\beta\}+p_1^*\mathbf{1}\{\theta=\alpha\}+q(h_0)\mathbf{1}\{\theta=\gamma\},\\
+ D_{2\theta}(a)&=\mathbf{1}\{\theta=\beta\}+p_2^*(a)\mathbf{1}\{\theta=\alpha\}+q(a)\mathbf{1}\{\theta=\gamma\}.
+\end{align}
+The terminal envelope derivative and optimal terminal-price response are
+\begin{align}
+ \frac{d\pi_2^*(a)}{d\theta}&=-\frac{s_2^*(a)}{\alpha}D_{2\theta}(a),\\
+ \frac{dp_2^*(a)}{d\theta}&=\frac{\mathbf{1}\{\theta=\alpha\}}{\alpha^2}-\frac{s_2^*(a)}{\alpha}D_{2\theta}(a).
+\end{align}
+For period one, the implicit pricing equation is
+\begin{align}
+ F(p_1,\theta)&\equiv p_1-c+\frac{1}{\alpha[1-s_1(h_0)]}+\delta\Delta\pi_2=0,\\
+ F_{p_1}&=\frac{1}{\ell},\\
+ \frac{dp_1^*}{d\theta}&=\frac{\mathbf{1}\{\theta=\alpha\}}{\alpha^2}-\frac{s D_{1\theta}}{\alpha}
+ -\ell\left[\mathbf{1}\{\theta=\delta\}\Delta\pi_2+\delta\frac{d\Delta\pi_2}{d\theta}\right].
+\end{align}
+The continuation-profit responses are
+\begin{align}
+ \frac{d\Delta\pi_2}{d\gamma}&=\frac{u+v}{\alpha}=\frac{B}{\alpha},\\
+ \frac{d\Delta\pi_2}{d\beta}&=\frac{v-u}{\alpha},\\
+ \frac{d\Delta\pi_2}{d\alpha}&=\frac{v p_2^*(0)-u p_2^*(j)}{\alpha},\\
+\end{align}
+\subsection{Derivatives with respect to switching preferences}
+Primes in this subsection denote total derivatives with respect to $\gamma$.
+\begin{align}
+ p_2^{*\prime}(a)&=-\frac{q(a)s_2^*(a)}{\alpha},\\
+ \pi_2^{*\prime}(a)&=-\frac{q(a)s_2^*(a)}{\alpha},\\
+ p_1^{*\prime}(h_0)&=-\frac{q(h_0)s+\delta\ell B}{\alpha},\\
+ s'&=s\ell^2[q(h_0)-B],\\
+ u'&=-u(1-u)^2,\qquad v'=v(1-v)^2,\\
+ \Pi^{*\prime}(h_0)&=-\frac{q(h_0)s}{\alpha}+\frac{1}{\alpha}[su-\ell v].
+\end{align}
+The second derivative of period-one price is
+\begin{equation}
+ p_1^{*\prime\prime}(h_0)=-\frac{s\ell^2[q(h_0)-B]^2+\ell[u'+v']}{\alpha}.
+\end{equation}
+For a ratio $R(h_0,a)=p_1^*(h_0)/p_2^*(a)$ with $p_2^*(a)>0$,
+\begin{equation}
+ R_\gamma(h_0,a)=\frac{p_2^*(a)p_1^{*\prime}(h_0)-p_1^*(h_0)p_2^{*\prime}(a)}{[p_2^*(a)]^2}.
+\end{equation}
+% Mixed gamma-beta derivative: introduce fresh beta derivatives; do not use gamma primes.
+Define $s_\beta\equiv ds/d\beta$, $u_\beta\equiv du/d\beta$, and $v_\beta\equiv dv/d\beta$:
+\begin{align}
+ s_\beta&=s\ell^2[1-\delta(v-u)],\\
+ u_\beta&=u(1-u)^2,\qquad v_\beta=v(1-v)^2,\\
+ \frac{\partial^2 p_1^*}{\partial\beta\,\partial\gamma}
+ &=-\frac{[q(h_0 - B]s_\beta+\ell(u_\beta+v_\beta)}{\alpha}.
+\end{align}
+\subsection{Profit conditional on the first-period realization}
+\begin{align}
+ \Pi^*(h_0,j)&=p_1^*(h_0)-c+\pi_2^*(j),\\
+ \Pi^*(h_0,0)&=\pi_2^*(0),\\
+ \Pi^*(h_0)&=s\Pi^*(h_0,j)+\ell\Pi^*(h_0,0).
+\end{align}
+

@@ -499,8 +499,8 @@ Because we do not observe consumption directly, I assume outside option takeup i
 stating the consumer takes the outside option if they do not purchase enough yogurt within a week to consume one per day. If the consumer purchases zero yogurt in a week, the outside option is assumed to be $y_{i0t}=7$. Further, to control for endogeneity in prices, I implement a control function ala \cite{train_2009}. In this process, I instrument for prices by using the mean price in all markets the consumer is not in, and then recover the first stage residual to put into the consumer demand function.
 
 \begin{align}
-  p_{mjt} &= \lambda p_{-mjt} + \phi_m + \tau_t + \rho_{jt} \\
-  \hat{\rho}_{jt} &= p_{mjt} - \lambda p_{-mjt} - \phi_m - \tau_t 
+  p_{mjt} &= \lambda p_{-mjt} + \phi_m + \tau_t + \rho_{mjt} \\
+  \hat{\rho}_{mjt} &= p_{mjt} - \lambda p_{-mjt} - \phi_m - \tau_t 
 \end{align}
 
 This leaves us with a demand function of the form 
@@ -525,7 +525,7 @@ Integrating over these persistent types,
   L_i(\theta) = \int L_i(\nu;\theta)\psi_2(\nu)d\nu.
 \end{equation}
 
-Because the consumer makes multiple consumption decisions within a week, I assume that conditional on type and observed covariates, the count of trips arises from multinomial choices $P_{ijt}$. To approximate this likelihood, I use $R=128$ standard normal draws per consumer, held fixed across weeks and objective evaluations:
+Because the consumer makes multiple consumption decisions within a week, I assume that conditional on type and observed covariates, the observed purchase quantities arise from multinomial choices $P_{ijt}$. To approximate this likelihood, I use $R=128$ standard normal draws per consumer, held fixed across weeks and objective evaluations:
 \begin{align}
   \widehat{L_i(\theta)} &= \frac{1}{128}\sum_{r=1}^{128}\prod_{t\in\mathcal{T}_i}\prod_{j\in\mathcal J\cup\{0\}}P_{ijt}(\nu_{ir};\theta)^{y_{ijt}}, \\
   G_{128} &= -\sum_{i=1}^N\text{log}\hat{L}_i(\theta), \\
@@ -541,11 +541,11 @@ Because the consumer makes multiple consumption decisions within a week, I assum
 
 \input{assets/pricing_comparison/demand-estimates.tex}
 
-Table \ref{tab:demand-estimates} shows the estimated parameters from the consumer demand function. The key result is the estimated value of $\gamma_i$, showing a mean value of $-0.84$. This result implies a disutility from having less of a flavor $j$ in the consumer's consumption basket, on average. However, there is also a lot of variation in $\gamma_i$, with $\sigma_{\gamma}$ taking a value of $2.10$. Thus, the primary takeaway is consumers are switching-averse on average, though this is quite variable across the distribution of households.
+Table \ref{tab:demand-estimates} shows the estimated parameters from the consumer demand function. The key result is the estimated value of $\gamma_i$, showing a mean value of $-0.84$. This result implies a disutility from selecting a less-represented flavor in last week's consumption basket, on average. However, there is also a lot of variation in $\gamma_i$, with $\sigma_{\gamma}$ taking a value of $2.10$. Thus, the primary takeaway is consumers are switching-averse on average, though this is quite variable across the distribution of households.
 
-Other parameters show that consumers prefer other flavors to berry and plain, with $\beta_{berry}, \ \beta_{plain}$ taking values of $-1.64 \ \text{and} \ -1.30$, respectively. This is mechanical given the method of flavor aggregation, with other flavors comprising much of the true flavor distribution. Purchasing yogurt is also weakly slightly preferred to the outside option, with $\beta_0$ estimated at $0.02$. 
+Other parameters show that consumers prefer other flavors to berry and plain, with $\beta_{berry}, \ \beta_{plain}$ taking values of $-1.64 \ \text{and} \ -1.30$, respectively. This is expected given the method of flavor aggregation, with other flavors comprising much of the true flavor distribution. I also find a small positive inside constant, with $\beta_0$ estimated at $0.02$. 
 
-The mean of $\log(-\alpha_i)$ yields a value of 0.48. I can then back-transform this to get the raw mean of $\alpha_i$, $-3.53$. This is a relatively extreme value which is implied by the lognormal right tail. The median price sensitivity is $-1.62$, a more reasonable estimate. Using the estimated mean of $\alpha_i$, I can then calculate a consumer's marginal willing-to-pay for attribute $\theta\in\{\beta_j,\gamma_i\}$ is:
+The mean of $\log(-\alpha_i)$ yields a value of 0.48. I can then back-transform this to get the raw mean of $\alpha_i$, $-3.53$. This is a relatively extreme value which is implied by the lognormal right tail. The median price sensitivity is $-1.62$, which is less influenced by the lognormal tail. Using the distribution of inverse price sensitivities, I can then calculate a consumer's marginal willing-to-pay for attribute $\theta\in\{\beta_j,\gamma_i\}$ is:
 \begin{align}
   \mathrm{WTP}_i(\theta) = 
   \frac{\theta_i}{|\alpha_i|}.
@@ -553,7 +553,7 @@ The mean of $\log(-\alpha_i)$ yields a value of 0.48. I can then back-transform 
 
 \input{assets/pricing_comparison/implied_wtp.tex}
 
-Table \ref{tab:implied-wtp} provides the mean and median estimated marginal willingness to pay. Results suggest that consumers would, on average, need to be subsidized to consume berry or plain yogurt relative to other, with berry requiring a $\$2.20$ subsidy to consume. For switching, we see an average willingness to pay of $\$-1.13$ and a median value of $\$-0.52$. These values state that, in a given purchase occasion, a consumer would need to be subsidized \$1.13 to lessen their consumption of the focal product $j$, on average. However, there is again substantial variation in these values, with the switching willingness to pay having a standard deviation of \$6.51 per shopping occasion.
+Table \ref{tab:implied-wtp} provides the mean and median estimated marginal willingness to pay. Results suggest that consumers would, on average, need to be subsidized to consume berry or plain yogurt relative to other, with berry requiring a $\$2.20$ subsidy to consume. For switching, we see an average willingness to pay of $\$-1.13$ and a median value of $\$-0.52$. These values state that, in a given purchase occasion, a consumer would need to be subsidized \$1.13 to add one unit to their novelty index, on average. However, there is again substantial variation in these values, with the switching willingness to pay having a standard deviation of \$6.51 per shopping occasion.
 
 \begin{figure}[htbp]
 \centering
@@ -562,7 +562,7 @@ Table \ref{tab:implied-wtp} provides the mean and median estimated marginal will
 \label{fig:gamma-distribution}
 \end{figure}
 
-The estimates recovered exhibit the value of deriving the entire distribution of switching types, instead of understanding the effect of accounting for mean type. The large spread in value for switching showcases the significant heterogeneity in these preferences. This richness in variation, if left ignored, can lead to conclusions which over-simplify the effect of accounting for this mechanism. Figure~\ref{fig:gamma-distribution} shows the fitted distribution of switching utility. Just over a third of the distribution exhibits positive utility from switching, novelty-seeking, and about two-thirds are more habitual in their consumption. The tails are quite long in this distribution, further showcasing how varied the preferences over product switching are. This connects to the initial question: how much does the firm stand to gain from price discriminating on preferences for switching?
+The large spread in value for switching showcases the significant heterogeneity in these preferences, making the mean unsuitable for fully understanding switching preferences. Figure~\ref{fig:gamma-distribution} shows the fitted distribution of switching utility. Just over a third of the distribution exhibits positive utility from switching, novelty-seeking, and about two-thirds are more habitual in their consumption. The tails are quite long in this distribution, further showcasing how varied the preferences over product switching are. This connects to the initial question: how much does the firm stand to gain from price discriminating on preferences for switching?
 
 % ============================================================
 % SUPPLY-DEMAND CONNECTION
@@ -642,102 +642,7 @@ Overall, this analysis has found that both purchase state and switching type pla
 \newpage
 \appendix
 
-% Proposed mathematical replacement for Appendix A (interior optimum calculations).
-% Review and paste selectively; no manuscript body prose is changed.
-% Requires amsmath, amssymb; uses existing notation p^*, s^*, q.
-\section{Supply-Side Derivations}
-\label{app:supply}
-\subsection{Primitive utility and demand derivatives}
-\begin{align}
- U_{rjt}(h_{t-1})&=\beta+\alpha p_{rjt}(h_{t-1})+\gamma_r q(h_{t-1})+\varepsilon_{jt},\\
- U_{r0t}(h_{t-1})&=\varepsilon_{0t},\qquad
- q(h)=\begin{cases}-1,&h=j,\\1,&h=0.\end{cases}
-\end{align}
-For a fixed consumer type $r$ and previous state $h$, suppress $r$ and $j$ when no ambiguity arises. Define
-\begin{align}
- z_t(h)&=\beta+\alpha p_t(h)+\gamma q(h),\\
- s_t(h)&=\frac{e^{z_t(h)}}{1+e^{z_t(h)}},\qquad s_{0t}(h)=1-s_t(h),\\
- \frac{\partial s_t(h)}{\partial p_t(h)}&=\alpha s_t(h)s_{0t}(h),\\
- \left.\frac{\partial s_t(h)}{\partial\gamma}\right|_{p_t(h)}&=q(h)s_t(h)s_{0t}(h),\\
- ds_t(h)&=s_t(h)s_{0t}(h)\big[d\beta+p_t(h)d\alpha+\alpha\,dp_t(h)+q(h)d\gamma\big].
-\end{align}
-\subsection{Backward induction}
-Let $a\in\{j,0\}$ denote the state entering period two.
-\begin{align}
- \pi_2^*(a)&=\max_{p_2(a)\ge0}s_2(a)[p_2(a)-c],\\
- 0&=s_2^*(a)+\alpha s_2^*(a)[1-s_2^*(a)][p_2^*(a)-c],\\
- p_2^*(a)&=c-\frac{1}{\alpha[1-s_2^*(a)]},\\
- \pi_2^*(a)&=-\frac{s_2^*(a)}{\alpha[1-s_2^*(a)]},\\
- \Delta\pi_2&\equiv\pi_2^*(j)-\pi_2^*(0).
-\end{align}
-For an initial state $h_0$,
-\begin{align}
- \Pi(p_1;h_0)&=s_1(h_0)(p_1-c)+\{s_1(h_0)\pi_2^*(j)+[1-s_1(h_0)]\pi_2^*(0)\}\\
- &=\pi_2^*(0)+s_1(h_0)[p_1-c+\Delta\pi_2],\\
- 0&=s_1^*+\alpha s_1^*(1-s_1^*)[p_1^*-c+\Delta\pi_2],\\
- p_1^*(h_0)&=c-\frac{1}{\alpha[1-s_1^*(h_0)]}-\Delta\pi_2,\\
- \Pi^*(h_0)&=\delta\pi_2^*(0)-\frac{s_1^*(h_0)}{\alpha[1-s_1^*(h_0)]}.
-\end{align}
-All subsequent derivative formulas hold for interior price optima.
-\subsection{Abbreviations and comparative statics}
-\begin{equation}
- s\equiv s_1^*(h_0),\quad \ell\equiv1-s,\quad
- u\equiv s_2^*(j),\quad v\equiv s_2^*(0),\quad B\equiv u+v.
-\end{equation}
-For $\theta\in\{\beta,\gamma,\alpha,\delta\}$, define the direct effects holding price fixed:
-\begin{align}
- D_{1\theta}&=\mathbf{1}\{\theta=\beta\}+p_1^*\mathbf{1}\{\theta=\alpha\}+q(h_0)\mathbf{1}\{\theta=\gamma\},\\
- D_{2\theta}(a)&=\mathbf{1}\{\theta=\beta\}+p_2^*(a)\mathbf{1}\{\theta=\alpha\}+q(a)\mathbf{1}\{\theta=\gamma\}.
-\end{align}
-The terminal envelope derivative and optimal terminal-price response are
-\begin{align}
- \frac{d\pi_2^*(a)}{d\theta}&=-\frac{s_2^*(a)}{\alpha}D_{2\theta}(a),\\
- \frac{dp_2^*(a)}{d\theta}&=\frac{\mathbf{1}\{\theta=\alpha\}}{\alpha^2}-\frac{s_2^*(a)}{\alpha}D_{2\theta}(a).
-\end{align}
-For period one, the implicit pricing equation is
-\begin{align}
- F(p_1,\theta)&\equiv p_1-c+\frac{1}{\alpha[1-s_1(h_0)]}+\delta\Delta\pi_2=0,\\
- F_{p_1}&=\frac{1}{\ell},\\
- \frac{dp_1^*}{d\theta}&=\frac{\mathbf{1}\{\theta=\alpha\}}{\alpha^2}-\frac{s D_{1\theta}}{\alpha}
- -\ell\left[\mathbf{1}\{\theta=\delta\}\Delta\pi_2+\delta\frac{d\Delta\pi_2}{d\theta}\right].
-\end{align}
-The continuation-profit responses are
-\begin{align}
- \frac{d\Delta\pi_2}{d\gamma}&=\frac{u+v}{\alpha}=\frac{B}{\alpha},\\
- \frac{d\Delta\pi_2}{d\beta}&=\frac{v-u}{\alpha},\\
- \frac{d\Delta\pi_2}{d\alpha}&=\frac{v p_2^*(0)-u p_2^*(j)}{\alpha},\\
-\end{align}
-\subsection{Derivatives with respect to switching preferences}
-Primes in this subsection denote total derivatives with respect to $\gamma$.
-\begin{align}
- p_2^{*\prime}(a)&=-\frac{q(a)s_2^*(a)}{\alpha},\\
- \pi_2^{*\prime}(a)&=-\frac{q(a)s_2^*(a)}{\alpha},\\
- p_1^{*\prime}(h_0)&=-\frac{q(h_0)s+\delta\ell B}{\alpha},\\
- s'&=s\ell^2[q(h_0)-B],\\
- u'&=-u(1-u)^2,\qquad v'=v(1-v)^2,\\
- \Pi^{*\prime}(h_0)&=-\frac{q(h_0)s}{\alpha}+\frac{1}{\alpha}[su-\ell v].
-\end{align}
-The second derivative of period-one price is
-\begin{equation}
- p_1^{*\prime\prime}(h_0)=-\frac{s\ell^2[q(h_0)-B]^2+\ell[u'+v']}{\alpha}.
-\end{equation}
-For a ratio $R(h_0,a)=p_1^*(h_0)/p_2^*(a)$ with $p_2^*(a)>0$,
-\begin{equation}
- R_\gamma(h_0,a)=\frac{p_2^*(a)p_1^{*\prime}(h_0)-p_1^*(h_0)p_2^{*\prime}(a)}{[p_2^*(a)]^2}.
-\end{equation}
-% Mixed gamma-beta derivative: introduce fresh beta derivatives; do not use gamma primes.
-Define $s_\beta\equiv ds/d\beta$, $u_\beta\equiv du/d\beta$, and $v_\beta\equiv dv/d\beta$:
-\begin{align}
- s_\beta&=s\ell^2[1-\delta(v-u)],\\
- u_\beta&=u(1-u)^2,\qquad v_\beta=v(1-v)^2,\\
- \frac{\partial^2 p_1^*}{\partial\beta\,\partial\gamma}
- &=-\frac{[q(h_0 - B]s_\beta+\ell(u_\beta+v_\beta)}{\alpha}.
-\end{align}
-\subsection{Profit conditional on the first-period realization}
-\begin{align}
- \Pi^*(h_0,j)&=p_1^*(h_0)-c+\pi_2^*(j),\\
- \Pi^*(h_0,0)&=\pi_2^*(0),\\
- \Pi^*(h_0)&=s\Pi^*(h_0,j)+\ell\Pi^*(h_0,0).
-\end{align}
+\input{appendix/supply_derivations}
+\input{appendix/pricing_robustness}
 
 \end{document}

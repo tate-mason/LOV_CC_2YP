@@ -12,7 +12,7 @@ set -euo pipefail
 umask 077
 
 if [[ $# -lt 2 || $# -gt 3 || ( "$1" != controlled && "$1" != no_control ) ]]; then
-    echo "Usage: sbatch $0 {controlled|no_control} BASELINE_FIT_DIR [FULL_PANEL_PARQUET]" >&2
+    echo "Usage: sbatch $0 {controlled|no_control} BASELINE_FIT_DIR [PANEL_FILE_OR_DIR]" >&2
     exit 1
 fi
 
@@ -40,10 +40,19 @@ from server_data_policy import require_data_path, require_server
 require_server()
 fit_path = fit_dir / 'fit.json'
 require_data_path(fit_path)
+if not fit_path.is_file():
+    raise SystemExit(f'Baseline fit directory must contain fit.json: {fit_path}')
 settings = json.loads(fit_path.read_text())['settings']
 panel = sys.argv[4] or settings.get('panel')
 if not panel:
-    raise SystemExit('Baseline fit has no panel path. Supply FULL_PANEL_PARQUET.')
+    raise SystemExit('Baseline fit has no panel path. Pass merged_panel.parquet or its directory.')
+panel = Path(panel).resolve()
+require_data_path(panel)
+if panel.is_dir():
+    panel = (panel / 'merged_panel.parquet').resolve()
+require_data_path(panel)
+if not panel.is_file():
+    raise SystemExit(f'Full panel file is missing: {panel}. Pass the full path to merged_panel.parquet.')
 
 output = fit_dir.parent / f"novelty_only_{mode}_{os.environ['SLURM_JOB_ID']}"
 require_data_path(output)
@@ -56,7 +65,7 @@ for name, value in [('sample', settings['sample']), ('flavors', settings['flavor
     path = Path(value).resolve()
     require_data_path(path)
     if not path.is_file():
-        raise FileNotFoundError(path)
+        raise SystemExit(f'Missing {name} file from the estimation inputs: {path}')
     command.extend([f'--{name}', str(path)])
 
 for name in ('first_year', 'last_year', 'capacity', 'flavor_spec', 'draws', 'starts', 'maxiter', 'seed'):

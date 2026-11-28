@@ -1,0 +1,4 @@
+flavor,sample,stage,slope,correlation,partial_R2,se_household,F_household,observations,household_clusters,dmas,dma_week_cells,distinct_instrument_values
+plain,saved_first_stage_only,dma_week_fe_and_novelty,-60.406923859523936,-0.8941668389924387,0.7995343359537297,0.16180601036635983,139374.76288676384,1828493,15584,,,
+berry,saved_first_stage_only,dma_week_fe_and_novelty,-115.5991512956573,-0.8331437317699508,0.6941284777875598,0.1293643347214347,798509.6562486835,1874455,15678,,,
+other,saved_first_stage_only,dma_week_fe_and_novelty,-160.27309047183078,-0.47109966627468564,0.22193489556412016,0.4320998244448623,137579.2833521923,2008788,15750,,,

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  28 NOV 2026 15:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  28 NOV 2026 18:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -650,38 +650,56 @@ Package natbib Warning: Citation `nevo_2001' on page 19 undefined on input line 
 
 Package natbib Warning: Citation `train_2009' on page 19 undefined on input line 498.
 
-[19] (./assets/observed_discount_50622383/first-stage.tex) [20] (./assets/observed_discount_50622383/demand-estimates.tex) [21] (./assets/observed_discount_50622383/implied_wtp.tex) [22]
-<assets/observed_discount_50622383/raw-distribution.pdf, id=709, 557.68304pt x 254.14902pt>
-File: assets/observed_discount_50622383/raw-distribution.pdf Graphic file (type pdf)
-<use assets/observed_discount_50622383/raw-distribution.pdf>
-Package pdftex.def Info: assets/observed_discount_50622383/raw-distribution.pdf  used on input line 569.
+[19] (./assets/simulated_discount_50625498/first-stage.tex) [20] (./assets/simulated_discount_50625498/demand-estimates.tex) [21] (./assets/simulated_discount_50625498/implied_wtp.tex) [22]
+<assets/simulated_discount_50625498/raw-distribution.pdf, id=709, 557.68304pt x 254.14902pt>
+File: assets/simulated_discount_50625498/raw-distribution.pdf Graphic file (type pdf)
+<use assets/simulated_discount_50625498/raw-distribution.pdf>
+Package pdftex.def Info: assets/simulated_discount_50625498/raw-distribution.pdf  used on input line 569.
 (pdftex.def)             Requested size: 469.76953pt x 214.0848pt.
 LaTeX Font Info:    Trying to load font information for U+bbm on input line 587.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
 File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
-) [23 <./assets/observed_discount_50622383/raw-distribution.pdf>]
-<assets/observed_discount_50622383/trimmed-distribution.pdf, id=776, 557.68304pt x 254.14902pt>
-File: assets/observed_discount_50622383/trimmed-distribution.pdf Graphic file (type pdf)
-<use assets/observed_discount_50622383/trimmed-distribution.pdf>
-Package pdftex.def Info: assets/observed_discount_50622383/trimmed-distribution.pdf  used on input line 595.
+) [23 <./assets/simulated_discount_50625498/raw-distribution.pdf>]
+<assets/simulated_discount_50625498/trimmed-distribution.pdf, id=776, 557.68304pt x 254.14902pt>
+File: assets/simulated_discount_50625498/trimmed-distribution.pdf Graphic file (type pdf)
+<use assets/simulated_discount_50625498/trimmed-distribution.pdf>
+Package pdftex.def Info: assets/simulated_discount_50625498/trimmed-distribution.pdf  used on input line 595.
 (pdftex.def)             Requested size: 469.76953pt x 214.0848pt.
-<assets/observed_discount_50622383/plain-prices.pdf, id=778, 629.95305pt x 384.23503pt>
-File: assets/observed_discount_50622383/plain-prices.pdf Graphic file (type pdf)
-<use assets/observed_discount_50622383/plain-prices.pdf>
-Package pdftex.def Info: assets/observed_discount_50622383/plain-prices.pdf  used on input line 605.
-(pdftex.def)             Requested size: 469.76257pt x 286.52806pt.
-<assets/observed_discount_50622383/plain-welfare.pdf, id=781, 760.03902pt x 398.68903pt>
-File: assets/observed_discount_50622383/plain-welfare.pdf Graphic file (type pdf)
-<use assets/observed_discount_50622383/plain-welfare.pdf>
-Package pdftex.def Info: assets/observed_discount_50622383/plain-welfare.pdf  used on input line 615.
-(pdftex.def)             Requested size: 469.75807pt x 246.41812pt.
- [24 <./assets/observed_discount_50622383/trimmed-distribution.pdf>] [25 <./assets/observed_discount_50622383/plain-prices.pdf> <./assets/observed_discount_50622383/plain-welfare.pdf>] [26] (./mason_draft.bbl) [27] (./appendix/supply_derivations.tex [28] [29] [30] [31] [32]) (./appendix/observed_discount_results.tex [33] (./assets/observed_discount_50622383/discount-summary.tex) [34
+<assets/simulated_discount_50625498/optimal_offered_prices.pdf, id=778, 644.40701pt x 413.14302pt>
+File: assets/simulated_discount_50625498/optimal_offered_prices.pdf Graphic file (type pdf)
+<use assets/simulated_discount_50625498/optimal_offered_prices.pdf>
+Package pdftex.def Info: assets/simulated_discount_50625498/optimal_offered_prices.pdf  used on input line 605.
+(pdftex.def)             Requested size: 469.77408pt x 301.18213pt.
+<assets/simulated_discount_50625498/welfare_percentage_changes.pdf, id=781, 731.13103pt x 384.23503pt>
+File: assets/simulated_discount_50625498/welfare_percentage_changes.pdf Graphic file (type pdf)
+<use assets/simulated_discount_50625498/welfare_percentage_changes.pdf>
+Package pdftex.def Info: assets/simulated_discount_50625498/welfare_percentage_changes.pdf  used on input line 615.
+(pdftex.def)             Requested size: 469.75186pt x 246.8711pt.
+ [24 <./assets/simulated_discount_50625498/trimmed-distribution.pdf>] [25 <./assets/simulated_discount_50625498/optimal_offered_prices.pdf> <./assets/simulated_discount_50625498/welfare_percentage_changes.pdf>] [26] (./mason_draft.bbl) [27] (./appendix/supply_derivations.tex [28] [29] [30] [31] [32]) (./appendix/observed_discount_results.tex [33] (./assets/simulated_discount_50625498/baseline-summary.tex)
+<assets/simulated_discount_50625498/observed_baseline_price_distribution.pdf, id=1005, 658.86104pt x 254.14902pt>
+File: assets/simulated_discount_50625498/observed_baseline_price_distribution.pdf Graphic file (type pdf)
+<use assets/simulated_discount_50625498/observed_baseline_price_distribution.pdf>
+Package pdftex.def Info: assets/simulated_discount_50625498/observed_baseline_price_distribution.pdf  used on input line 24.
+(pdftex.def)             Requested size: 469.75502pt x 181.20714pt.
+ [34
 
-]) (./appendix/pricing_robustness.tex [35])
+ <./assets/simulated_discount_50625498/observed_baseline_price_distribution.pdf>]
+<assets/simulated_discount_50625498/optimal_discounts.pdf, id=1059, 644.40701pt x 413.14302pt>
+File: assets/simulated_discount_50625498/optimal_discounts.pdf Graphic file (type pdf)
+<use assets/simulated_discount_50625498/optimal_discounts.pdf>
+Package pdftex.def Info: assets/simulated_discount_50625498/optimal_discounts.pdf  used on input line 49.
+(pdftex.def)             Requested size: 469.77408pt x 301.18213pt.
+ (./assets/simulated_discount_50625498/discount-summary.tex)
+<assets/simulated_discount_50625498/welfare_dollar_changes.pdf, id=1062, 731.13103pt x 384.23503pt>
+File: assets/simulated_discount_50625498/welfare_dollar_changes.pdf Graphic file (type pdf)
+<use assets/simulated_discount_50625498/welfare_dollar_changes.pdf>
+Package pdftex.def Info: assets/simulated_discount_50625498/welfare_dollar_changes.pdf  used on input line 66.
+(pdftex.def)             Requested size: 469.75186pt x 246.8711pt.
+ [35 <./assets/simulated_discount_50625498/optimal_discounts.pdf>] [36 <./assets/simulated_discount_50625498/welfare_dollar_changes.pdf>]) (./appendix/pricing_robustness.tex)
 
 Package natbib Warning: There were undefined citations.
 
-[36
+[37
 
 ] (./mason_draft.aux)
  ***********
@@ -689,21 +707,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `mason_draft.out' has not changed.
-(rerunfilecheck)             Checksum: ADE93EE6E6FEB36F60EC03733FD56997;3652.
+(rerunfilecheck)             Checksum: 4B51C8FE8CB81FD0FEEED2144E1FC63E;3726.
  ) 
 Here is how much of TeX's memory you used:
- 17763 strings out of 467525
- 289544 string characters out of 5418982
- 740150 words of memory out of 5000000
- 46019 multiletter control sequences out of 15000+600000
- 653530 words of font info for 217 fonts, out of 8000000 for 9000
+ 17803 strings out of 467525
+ 291975 string characters out of 5418982
+ 740728 words of memory out of 5000000
+ 46049 multiletter control sequences out of 15000+600000
+ 653638 words of font info for 218 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  83i,14n,131p,1322b,470s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/tate/Library/texlive/2026/texmf-var/fonts/pk/ljfour/public/bbm/bbm12.600pk></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
-Output written on mason_draft.pdf (36 pages, 524803 bytes).
+Output written on mason_draft.pdf (37 pages, 569128 bytes).
 PDF statistics:
- 1160 PDF objects out of 1200 (max. 8388607)
- 585 compressed objects within 6 object streams
- 162 named destinations out of 1000 (max. 500000)
- 49397 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 1311 PDF objects out of 1440 (max. 8388607)
+ 612 compressed objects within 7 object streams
+ 167 named destinations out of 1000 (max. 500000)
+ 49412 words of extra memory for PDF output out of 51595 (max. 10000000)
 

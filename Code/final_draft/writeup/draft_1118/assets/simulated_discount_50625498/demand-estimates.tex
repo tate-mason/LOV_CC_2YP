@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Random-Coefficient Demand Estimates with Price Control}
+\label{tab:demand-estimates}
+\begin{tabular}{lrr}
+\toprule
+Parameter & Estimate & Std. error \\
+\midrule
+Inside constant (other yogurt) & -0.2669 & 0.0029 \\
+Berry increment & -1.5764 & 0.0027 \\
+Plain increment & -1.3740 & 0.0039 \\
+Mean price sensitivity ($E[\alpha_i]$) & -3.9774 & 0.0314 \\
+Mean of switching utility $\gamma_i$ & -0.9072 & 0.0153 \\
+SD of switching utility $\gamma_i$ & 2.0441 & 0.0154 \\
+SD of price sensitivity ($\operatorname{SD}(\alpha_i)$) & 10.5337 & -- \\
+Price-control residual & -0.4642 & 0.0027 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize
+\textit{Note:} Absolute price sensitivity is estimated lognormally with $\log(-\alpha_i)\sim\mathcal{N}(\mu_\alpha,\sigma_\alpha^2)$, where $\widehat{\mu}_\alpha=0.3400$ (std. err. 0.0039) and $\widehat{\sigma}_\alpha=1.4426$ (std. err. 0.0059). The raw mean is $E[\alpha_i]=-\exp(\mu_\alpha+\sigma_\alpha^2/2)=-3.9774$. Its standard error uses the delta method. Standard errors condition on the estimated first stage.
+\end{table}

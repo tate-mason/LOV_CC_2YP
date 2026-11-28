@@ -1,48 +1,70 @@
 \clearpage
-\section{Observed-Price Discount Exercise}
+\section{Simulated Purchase Paths with Observed Prices}
 \label{app:observed-discount}
 
-I use the price-controlled demand estimates to evaluate the two pricing
-policies for plain yogurt. The demand estimation uses 15,752 households and
-2,034,618 household-weeks. The estimated coefficient on the first-stage
-price residual is $0.1058$ (standard error $0.0030$). I hold the residual
-fixed when changing the price. The mean and population standard deviation
-of the price coefficient are $-3.5496$ and $5.9691$, respectively. The mean
-and standard deviation of switching utility are $-0.8367$ and $2.0702$.
+I use the price-controlled demand estimates to calibrate the plain-yogurt
+pricing exercise. The demand estimation uses 15,752 households and 2,034,618
+household-weeks. In the first stage, I use the same-week price for the same
+flavor in other DMAs, giving each DMA equal weight. The estimated mean price
+coefficient is $-3.9774$. The estimated switching parameter has a mean of
+$-0.9072$ and a standard deviation of $2.0441$. The plain intercept is
+$-1.6409$. The control function enters demand estimation. Its residual
+does not appear separately in the binary pricing utility.
 
-I use six to sixteen training weeks to infer the household's switching
-quintile from the three-flavor demand model. The last training week and the
-two evaluation weeks are consecutive calendar weeks. A household starts
-inside if it bought plain yogurt in the last training week. Both evaluation
-weeks require a covered plain-yogurt price. This gives 13,302 eligible
-households, of which 168 start inside. The panel prices are store or market
-menu prices and can be available in weeks with no yogurt purchase.
+I use one observed plain-yogurt menu price per store and week. I pair prices
+seven days apart at the same store. The estimation panel supplies 35,150
+direct store-week prices and 5,020 consecutive pairs. I select 100 weighted
+representative pairs and use the same pairs for both pricing policies.
+Table~\ref{tab:simulated-baseline-prices} and
+Figure~\ref{fig:simulated-baseline-prices} describe these prices.
 
-For both policies, the price is the observed baseline price multiplied by
-one minus the discount. The uniform policy uses a common discount for each
-history. The targeted policy uses a different schedule for each assigned
-quintile. Both schedules are optimized over discounts between zero and
-100\%. The pricing objectives and welfare calculations integrate over
-households' pre-policy switching probabilities, which remain fixed during
-the exercise. The simulated purchase probability in period one determines
-the weights on the two period-two histories under each policy.
+\input{assets/simulated_discount_50625498/baseline-summary}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{assets/simulated_discount_50625498/observed_baseline_price_distribution.pdf}
+\caption{Observed plain-yogurt prices and the baseline price environments used in the exercise.}
+\label{fig:simulated-baseline-prices}
+\end{figure}
 
-I evaluate the same households twice from the same initial histories and
-baseline prices. The difference in welfare is the targeted outcome minus
-the uniform outcome, divided by the absolute uniform outcome for the
-percentage change. Marginal cost is zero, so profit equals revenue.
-Table~\ref{tab:observed-discount-summary} reports this comparison by initial
-history and for the full evaluation sample.
+I trim the fitted switching distribution at the fifth and ninety-fifth
+percentiles and divide the retained distribution into five equally weighted
+quintiles. Each quintile has 25 integration points. I evaluate both initial
+histories for the same type distribution. The simulated period-one choice
+determines the period-two history. I calculate expected outcomes using the
+probabilities of the two period-one choices. Observed purchases do not
+determine simulated outcomes, and I do not assign consumers in the panel to
+quintiles.
 
-\input{assets/observed_discount_50622383/discount-summary}
+The firm's price is the observed baseline price multiplied by one minus the
+discount. The common policy chooses a discount by history and baseline
+price pair. The targeted policy can also choose a different discount for
+each quintile. Discounts range from zero to 100\%. At each history, the firm
+keeps its type weights fixed. It solves the period-two pricing decisions
+first and uses each type's expected continuation profit when choosing the
+period-one price. Figure~\ref{fig:simulated-discounts} gives the discounts
+behind the prices reported in Figure~\ref{fig:pl_price}.
 
-The uniform discounts range from 83.2\% to 86.1\% across pricing decisions.
-The targeted discounts range from 79.8\% to 90.6\%. The price figure reports
-the resulting price as a percentage of the observed baseline price. Of the
-13,302 households, 12,564 are assigned to Q1. The average probability
-assigned to Q1 among those households is 23.2\%. The welfare figure reports
-the number of households behind each comparison. The pricing model uses
-the binary switching term $q(h)$, while type inference uses the estimated
-three-flavor novelty index. The two terms differ in scale and definition.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/simulated_discount_50625498/optimal_discounts.pdf}
+\caption{Average discounts under common and quintile-targeted pricing, weighted across the same observed baseline price environments.}
+\label{fig:simulated-discounts}
+\end{figure}
 
+Table~\ref{tab:observed-discount-summary} reports welfare changes in dollars
+and percentages by initial history. Figure~\ref{fig:simulated-welfare-dollars}
+reports dollar changes by quintile. I use zero marginal cost, so profit
+equals revenue. The estimated demand model measures novelty using previous
+flavor shares, while this exercise uses the binary switching term $q(h)$.
+The estimates therefore calibrate switching heterogeneity in the pricing
+model.
+
+\input{assets/simulated_discount_50625498/discount-summary}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/simulated_discount_50625498/welfare_dollar_changes.pdf}
+\caption{Dollar changes per modeled consumer over two periods under quintile-targeted pricing relative to common-discount pricing.}
+\label{fig:simulated-welfare-dollars}
+\end{figure}
 \FloatBarrier

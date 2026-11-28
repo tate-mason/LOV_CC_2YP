@@ -37,6 +37,9 @@ def run(args):
     frame = base.prepare_data(settings)
     first_stage = None
     if not args.no_price_control:
+        if getattr(args, "quarterly_first_stage_fe", False):
+            print('Price-control first stage: DMA and calendar year-quarter fixed effects, plus novelty controls.',
+                  flush=True)
         frame, first_stage = base.add_price_controls(frame)
     data = base.make_arrays(frame, args.capacity)
     parameters = names(args.spec, flavors, data['control'])
@@ -95,5 +98,7 @@ if __name__ == '__main__':
     p.add_argument('--starts',type=int,default=3)
     p.add_argument('--maxiter',type=int,default=600)
     p.add_argument('--seed',type=int,default=306)
+    p.add_argument('--quarterly-first-stage-fe', action='store_true',
+                   help='Use calendar year-quarter fixed effects in the price-control first stage.')
     p.add_argument('--no-price-control',action='store_true')
     run(p.parse_args())

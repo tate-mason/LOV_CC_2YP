@@ -512,7 +512,7 @@ This leaves us with a demand function of the form
 Table~\ref{tab:first-stage-price-control} reports the coefficient on the
 other-market price instrument for each flavor.
 
-\input{assets/observed_discount_50622383/first-stage}
+\input{assets/simulated_discount_50625498/first-stage}
 \FloatBarrier
 
 To estimate the demand model listed above, I use simulated maximum likelihood. Persistent consumer heterogeneity is given by,
@@ -546,7 +546,7 @@ Because the consumer makes multiple consumption decisions within a week, I assum
 \section{Results}
 \label{sec:results}
 
-\input{assets/observed_discount_50622383/demand-estimates.tex}
+\input{assets/simulated_discount_50625498/demand-estimates.tex}
 
 Table \ref{tab:demand-estimates} shows the estimated parameters from the consumer demand function. The key result is the estimated value of $\gamma_i$, showing a mean value of $-0.84$. This result implies a disutility from selecting a less-represented flavor in last week's consumption basket, on average. However, there is also a lot of variation in $\gamma_i$, with $\sigma_{\gamma}$ taking a value of $2.07$. Thus, the primary takeaway is consumers are switching-averse on average, though this is quite variable across the distribution of households.
 
@@ -560,13 +560,13 @@ After introducing the control function, the estimated mean and standard deviatio
   \frac{\theta_i}{|\alpha_i|}.
 \end{align}
 
-\input{assets/observed_discount_50622383/implied_wtp.tex}
+\input{assets/simulated_discount_50625498/implied_wtp.tex}
 
 Table \ref{tab:implied-wtp} provides the mean and median estimated marginal willingness to pay. Results suggest that consumers would, on average, need to be subsidized to consume berry or plain yogurt relative to other, with berry requiring a \$1.77 subsidy to consume. For switching, we see an average willingness to pay of \$-0.90 and a median value of \$-0.28. These values state that, in a given purchase occasion, a consumer would need to be subsidized \$0.90 to add one unit to their novelty index, on average. However, there is again substantial variation in these values, with the switching willingness to pay having a standard deviation of \$4.62 per shopping occasion.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/raw-distribution.pdf}
+\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/simulated_discount_50625498/raw-distribution.pdf}
 \caption{Fitted switching-utility distribution.}
 \label{fig:gamma-distribution}
 \end{figure}
@@ -592,7 +592,7 @@ As in the theoretical exercise, the consumer is born in with an initial history 
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/trimmed-distribution.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/simulated_discount_50625498/trimmed-distribution.pdf}
   \caption{Trimmed distribution of switching types $\gamma_i$.}
 \label{fig:trimmed}
 \end{figure}
@@ -602,8 +602,8 @@ I then prevent the firm from observing the consumer's exact type, instead only o
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/plain-prices.pdf}
-  \caption{Prices under uniform and discrimination regimes.}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/simulated_discount_50625498/optimal_offered_prices.pdf}
+  \caption{Average prices in dollars under common and quintile-targeted discount pricing.}
 \label{fig:pl_price}
 \end{figure}
 
@@ -612,8 +612,8 @@ Figure \ref{fig:pl_price} shows the firm's price setting strategy under both reg
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/plain-welfare.pdf}
-  \caption{Welfare comparison: discrimination versus uniform.}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/simulated_discount_50625498/welfare_percentage_changes.pdf}
+  \caption{Percentage changes in welfare under quintile-targeted discount pricing relative to common-discount pricing.}
   \label{fig:welf-comp}
 \end{figure}
 

@@ -1,0 +1,30 @@
+EMPIRICAL OBSERVED-PRICE DISCOUNT EXERCISE
+
+weekly_input: None
+estimates: /scratch/dtm63837/Kilts_Panel/rebuilds/run_49942107/fits/novelty_only_controlled_50620554/point_estimates.csv
+households: 13302
+observed_household_weeks_read: 2034618
+alpha_mean: -3.54964307
+beta_plain_binary: -1.10156672
+gamma_normal_mean: -0.83674349
+gamma_normal_sd: 2.07021724
+min_training_weeks: 6
+max_training_weeks: 16
+gamma_nodes_per_quintile: 5
+alpha_integration_nodes: 5
+cost: 0.0
+delta: 1 (two equally weighted periods)
+optimization_success: {'COMMON': True, 'Q1': True, 'Q2': True, 'Q3': True, 'Q4': True, 'Q5': True}
+window_audit: {'households_seen': 15752, 'insufficient_training_or_no_window': 2450, 'missing_plain_price': 11336}
+
+MODEL LIMITATIONS:
+- Price is an observed store/market menu proxy, not a verified transaction quote in zero-yogurt weeks.
+- Prepolicy quintiles are inferred from observed choices, not observed true types.
+- Counterfactual policy uses stylized binary gamma*q(history) rather than exact empirical novelty.
+- The price control, if used, is held fixed when hypothetical discounts are applied.
+- Marginal cost is assumed; observed retailer cost is not identified.
+- Predictions use one binary purchase occasion per theoretical period, not weekly package counts.
+- No equilibrium competitor-price or store response is modeled.
+- No future observed purchases are used to infer prepolicy type.
+- Existing observed choices are descriptive only; no future choice is held fixed under policy.
+- Prices cannot exceed observed price; discounts are percentages within [0,100].

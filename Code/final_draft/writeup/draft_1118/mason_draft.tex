@@ -291,8 +291,8 @@ Figure \ref{fig:supply-prices} visualizes the relationship between optimal per-p
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-history-profit.pdf}
-\caption{Change in profit conditional on the initial state and period-one choice, relative to the same history at $\gamma=0$.}
+\includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-history-profit-change.pdf}
+\caption{Percentage change in profit conditional on the initial state and period-one choice, relative to the same history at $\gamma=0$.}
 \label{fig:supply-history-profit}
 \end{figure}
 
@@ -539,7 +539,7 @@ Because the consumer makes multiple consumption decisions within a week, I assum
 \section{Results}
 \label{sec:results}
 
-\input{assets/pricing_comparison/demand-estimates.tex}
+\input{assets/observed_discount_50622383/demand-estimates.tex}
 
 Table \ref{tab:demand-estimates} shows the estimated parameters from the consumer demand function. The key result is the estimated value of $\gamma_i$, showing a mean value of $-0.84$. This result implies a disutility from selecting a less-represented flavor in last week's consumption basket, on average. However, there is also a lot of variation in $\gamma_i$, with $\sigma_{\gamma}$ taking a value of $2.10$. Thus, the primary takeaway is consumers are switching-averse on average, though this is quite variable across the distribution of households.
 
@@ -551,13 +551,13 @@ The mean of $\log(-\alpha_i)$ yields a value of 0.48. I can then back-transform 
   \frac{\theta_i}{|\alpha_i|}.
 \end{align}
 
-\input{assets/pricing_comparison/implied_wtp.tex}
+\input{assets/observed_discount_50622383/implied_wtp.tex}
 
 Table \ref{tab:implied-wtp} provides the mean and median estimated marginal willingness to pay. Results suggest that consumers would, on average, need to be subsidized to consume berry or plain yogurt relative to other, with berry requiring a $\$2.20$ subsidy to consume. For switching, we see an average willingness to pay of $\$-1.13$ and a median value of $\$-0.52$. These values state that, in a given purchase occasion, a consumer would need to be subsidized \$1.13 to add one unit to their novelty index, on average. However, there is again substantial variation in these values, with the switching willingness to pay having a standard deviation of \$6.51 per shopping occasion.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../draft_1118/assets/pricing_comparison/raw-distribution.pdf}
+\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/raw-distribution.pdf}
 \caption{Fitted switching-utility distribution.}
 \label{fig:gamma-distribution}
 \end{figure}
@@ -583,7 +583,7 @@ As in the theoretical exercise, the consumer is born in with an initial history 
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../draft_1118/assets/pricing_comparison/trimmed-distribution.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/trimmed-distribution.pdf}
   \caption{Trimmed distribution of switching types $\gamma_i$.}
 \label{fig:trimmed}
 \end{figure}
@@ -593,7 +593,7 @@ I then prevent the firm from observing the consumer's exact type, instead only o
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../draft_1118/assets/pricing_comparison/plain-prices.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/plain-prices.pdf}
   \caption{Prices under uniform and discrimination regimes.}
 \label{fig:pl_price}
 \end{figure}
@@ -603,7 +603,7 @@ Figure \ref{fig:pl_price} shows the firm's price setting strategy under both reg
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../draft_1118/assets/pricing_comparison/plain-welfare.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/observed_discount_50622383/plain-welfare.pdf}
   \caption{Welfare comparison: discrimination versus uniform.}
   \label{fig:welf-comp}
 \end{figure}
@@ -643,6 +643,7 @@ Overall, this analysis has found that both purchase state and switching type pla
 \appendix
 
 \input{appendix/supply_derivations}
+\input{appendix/observed_discount_results}
 \input{appendix/pricing_robustness}
 
 \end{document}

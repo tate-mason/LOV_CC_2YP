@@ -96,6 +96,9 @@ sys.path.insert(0, str(PROJECT / 'Code/privacy'))
 from server_data_policy import require_data_path, require_server
 
 FLAVORS = ['other', 'berry', 'plain']
+CHOICES = (*FLAVORS, 'no_yogurt')
+PLAIN = FLAVORS.index('plain')
+NEXT_NOVELTY = np.vstack([1 - np.eye(len(FLAVORS)), np.zeros(len(FLAVORS))])
 REQUIRED = ['household_code', 'week', 'plain', 'berry', 'other',
             'price_plain', 'price_berry', 'price_other']
 
@@ -179,16 +182,34 @@ def load_weeks(weekly_input, has_control, capacity):
 # 3. ACTUAL OBSERVATIONS: PRE-POLICY TRAINING + TWO EVALUATION WEEKS
 # =============================================================================
 
-def create_household_windows(data, min_training, max_training, max_households=None):
+def create_household_windows(data, min_training, max_training, max_households=None,
+                             *, focal='plain'):
+    counts = {}
+    windows = list(iter_household_windows(data, min_training, max_training,
+                                          max_households, focal=focal, counts=counts))
+    return windows, counts
+
+
+def iter_household_windows(data, min_training, max_training, max_households=None,
+                           *, focal='plain', counts=None, required_focals=None, multinomial=False):
     """Pick first eligible STRICTLY ADJACENT 2-week evaluation window per HH.
 
     The last training observation is h0, and evaluation observations are t1,t2.
     Uses ONLY training observations (weeks strictly earlier than t1) for type
     inference. Never uses post-policy purchases in the quintile assignment.
     """
-    windows = []
-    counts = {'households_seen': 0, 'insufficient_training_or_no_window': 0,
-              'missing_plain_price': 0}
+    if focal not in FLAVORS:
+        raise ValueError(f'Unknown focal flavor: {focal}')
+    if multinomial:
+        required_focals = FLAVORS
+    price, residual = 'price_' + focal, 'cf_' + focal
+    evaluation_prices = ['price_' + f for f in (required_focals or (focal,))]
+    missing_price = 'missing_evaluation_price' if required_focals else 'missing_' + focal + '_price'
+    if counts is None:
+        counts = {}
+    counts.update({'households_seen': 0, 'insufficient_training_or_no_window': 0,
+                   missing_price: 0})
+    selected_count = 0
     for household, group in data.groupby('household_code', sort=False):
         counts['households_seen'] += 1
         g = group.reset_index(drop=True)
@@ -202,9 +223,9 @@ def create_household_windows(data, min_training, max_training, max_households=No
             if ((t1['week'] - h0['week']).days != 7 or
                 (t2['week'] - t1['week']).days != 7):
                 continue
-            if not (np.isfinite(t1['price_plain']) and t1['price_plain'] > 0 and
-                    np.isfinite(t2['price_plain']) and t2['price_plain'] > 0):
-                counts['missing_plain_price'] += 1
+            if not all(np.isfinite(week[col]) and week[col] > 0
+                       for week in (t1, t2) for col in evaluation_prices):
+                counts[missing_price] += 1
                 continue
             training = g.iloc[max(0, start - max_training):start].copy()
             if len(training) < min_training:
@@ -215,26 +236,41 @@ def create_household_windows(data, min_training, max_training, max_households=No
             counts['insufficient_training_or_no_window'] += 1
             continue
         training, h0, t1, t2 = selected
-        windows.append(dict(household=str(household), training=training,
-                            h0=h0['plain_state'],
-                            p1=float(t1['price_plain']), p2=float(t2['price_plain']),
-                            cf1=float(t1['cf_plain']), cf2=float(t2['cf_plain']),
-                            actual_h1=t1['plain_state'], actual_h2=t2['plain_state'],
-                            training_weeks=len(training)))
-        if max_households is not None and len(windows) >= max_households:
+        window = dict(household=str(household), training=training,
+                   h0='j' if h0[focal] > 0 else '0',
+                   p1=float(t1[price]), p2=float(t2[price]),
+                   cf1=float(t1[residual]), cf2=float(t2[residual]),
+                   actual_h1='j' if t1[focal] > 0 else '0',
+                   actual_h2='j' if t2[focal] > 0 else '0',
+                   training_weeks=len(training))
+        if multinomial:
+            window.update(h0=basket_history(h0), actual_h1=basket_history(t1),
+                          actual_h2=basket_history(t2), actual_plain1=bool(t1['plain'] > 0))
+            for period, week in enumerate((t1, t2), start=1):
+                window[f'p{period}'] = week[['price_' + f for f in FLAVORS]].to_numpy(float)
+                window[f'cf{period}'] = week[['cf_' + f for f in FLAVORS]].to_numpy(float)
+            window['novelty1'] = t1[['novelty_' + f for f in FLAVORS]].to_numpy(float)
+        yield window
+        selected_count += 1
+        if max_households is not None and selected_count >= max_households:
             break
-    if not windows:
+    if not selected_count:
         raise ValueError('No eligible household windows. Try --min-training-weeks 2; '
-                         'inspect missing plain prices or nonconsecutive panel weeks.')
-    return windows, counts
+                         f'inspect missing {focal} prices or nonconsecutive panel weeks.')
 
 
 # =============================================================================
 # 4. INFER EACH HOUSEHOLD'S QUINTILE FROM PAST REAL PURCHASES
 # =============================================================================
 
-def create_type_grid(p, gamma_points=5, alpha_points=5):
-    """Equal-weight nodes per quintile of the central 90% gamma distribution.
+def basket_history(week):
+    """Group observed mixed baskets by package counts, breaking ties plain first."""
+    counts = week[['plain', 'berry', 'other']].to_numpy(float)
+    return ('plain', 'berry', 'other')[counts.argmax()] if counts.sum() else 'no_yogurt'
+
+
+def create_type_grid(p, gamma_points=5, alpha_points=5, *, retained_mass=.90):
+    """Equal-weight nodes per quintile of the retained central gamma distribution.
 
     The alpha grid spans the full fitted lognormal using equal-probability
     midpoints. Gamma and alpha are integrated jointly for household posteriors.
@@ -243,7 +279,7 @@ def create_type_grid(p, gamma_points=5, alpha_points=5):
     quintile_id = []
     for q in range(5):
         for k in range(gamma_points):
-            percentile = 0.05 + (q + (k + 0.5) / gamma_points) * 0.18
+            percentile = (1 - retained_mass) / 2 + (q + (k + 0.5) / gamma_points) * retained_mass / 5
             gamma_nodes.append(p['mean_novelty'] + p['sd_novelty'] * norm.ppf(percentile))
             quintile_id.append(q + 1)
     gamma_nodes = np.asarray(gamma_nodes)
@@ -298,6 +334,8 @@ def assign_quintiles(windows, p, gamma_points, alpha_points):
                          training_weeks=window['training_weeks'],
                          actual_h1=window['actual_h1'], actual_h2=window['actual_h2'],
                          gamma_posterior=post))
+        if 'novelty1' in window:
+            rows[-1].update(novelty1=window['novelty1'], actual_plain1=window['actual_plain1'])
         if (idx + 1) % 1000 == 0:
             print(f'  Posterior classifications: {idx + 1:,} households', flush=True)
     return rows, gamma_nodes
@@ -310,10 +348,13 @@ def assign_quintiles(windows, p, gamma_points, alpha_points):
 def policy_objectives(sample, gamma_nodes, p, discounts):
     """Expected two-period dollar profit and logsum consumer surplus per HH.
 
-    discounts = [d1_if_h0_outside, d1_if_h0_plain, d2_if_h1_outside,
+    The four-choice mode uses four histories per period in CHOICES order.
+    In binary mode, discounts = [d1_if_h0_outside, d1_if_h0_plain, d2_if_h1_outside,
                  d2_if_h1_plain]. Each discount applies to observed plain
     price in the respective calendar week, for every relevant household.
     """
+    if 'novelty1' in sample:
+        return multinomial_objectives(sample, gamma_nodes, p, discounts)
     h0 = sample['h0']
     d1 = np.where(h0 == 'j', discounts[1], discounts[0])
     price1 = sample['p1'] * (1 - d1)
@@ -348,41 +389,88 @@ def policy_objectives(sample, gamma_nodes, p, discounts):
             np.sum(post * share1, axis=1))
 
 
+def multinomial_objectives(sample, gamma_nodes, p, discounts):
+    """Evaluate two single-choice periods with only the plain price discounted."""
+    alpha = p['alpha_mean']
+    beta = p['inside_constant'] + np.array([0., p['beta_berry'], p['beta_plain']])
+    control = p.get('price_control', 0.)
+    gamma = gamma_nodes[None, :, None]
+    first_discounts, second_discounts = np.reshape(discounts, (2, len(CHOICES)))
+
+    def outcomes(menu, residuals, novelty, discount):
+        prices = menu.copy()
+        prices[:, PLAIN] *= 1 - discount
+        inside = beta + alpha * prices + control * residuals
+        utilities = inside[:, None, :] + gamma * novelty
+        logsum = np.logaddexp(0., logsumexp(utilities, axis=-1))
+        inside_shares = np.exp(utilities - logsum[:, :, None])
+        shares = np.concatenate([inside_shares, np.exp(-logsum)[:, :, None]], axis=-1)
+        profit = (prices[:, PLAIN] - sample['cost'])[:, None] * inside_shares[:, :, PLAIN]
+        return profit, logsum / (-alpha), shares
+
+    profit, cs, shares = outcomes(sample['p1'], sample['cf1'],
+                                  sample['novelty1'][:, None, :],
+                                  first_discounts[sample['history_index']])
+    # A simulated flavor purchase makes the other two flavors novel.
+    # No yogurt leaves all three novelty values at zero, as in estimation.
+    for state, novelty in enumerate(NEXT_NOVELTY):
+        future_profit, future_cs, _ = outcomes(sample['p2'], sample['cf2'], novelty,
+                                                second_discounts[state])
+        profit += shares[:, :, state] * future_profit
+        cs += shares[:, :, state] * future_cs
+    post = sample['post']
+    return ((post * profit).sum(axis=1), (post * cs).sum(axis=1),
+            (post * shares[:, :, PLAIN]).sum(axis=1))
+
+
 def pack_group(rows, nodes, cost):
     if not rows:
         raise ValueError('Cannot pack empty group')
-    return dict(h0=np.array([r['h0'] for r in rows]),
+    sample = dict(h0=np.array([r['h0'] for r in rows]),
                 p1=np.array([r['p1'] for r in rows], dtype=float),
                 p2=np.array([r['p2'] for r in rows], dtype=float),
                 cf1=np.array([r['cf1'] for r in rows], dtype=float),
                 cf2=np.array([r['cf2'] for r in rows], dtype=float),
                 cost=float(cost),
                 post=np.vstack([r['gamma_posterior'] for r in rows]))
+    if 'novelty1' in rows[0]:
+        sample['novelty1'] = np.stack([row['novelty1'] for row in rows])
+        sample['history_index'] = np.array([CHOICES.index(row['h0']) for row in rows])
+    return sample
 
 
-def optimize_discounts(sample, nodes, p, restarts=True):
-    """Jointly maximize expected profit over four history-specific discounts.
+def optimize_discounts(sample, nodes, p, restarts=True, *, cap=1.0):
+    """Jointly maximize expected profit over history-specific discounts.
 
     Joint optimization is necessary: when household prices/types are
     heterogeneous, changing d1 changes which households reach each terminal
     state, which in turn affects the optimal second-period discount.
     """
+    if not 0 <= cap <= 1:
+        raise ValueError('Discount cap must be between zero and one.')
+    decisions = 2 * len(CHOICES) if 'novelty1' in sample else 4
+    if cap == 0:
+        zero = np.zeros(decisions)
+        return zero, True, float(policy_objectives(sample, nodes, p, zero)[0].mean())
+
     def objective(d):
         profit, _, _ = policy_objectives(sample, nodes, p, d)
         return -float(profit.mean())
-    initials = [np.zeros(4), np.full(4, .20)]
+    initials = [np.zeros(decisions), np.full(decisions, min(.20, cap))]
     if restarts:
-        initials += [np.full(4, .60)]
+        initials += [np.full(decisions, min(.60, cap))]
     best = None
     for initial in initials:
         opt = minimize(objective, initial, method='L-BFGS-B',
-                       bounds=[(0., 1.)] * 4,
+                       bounds=[(0., cap)] * decisions,
                        options={'maxiter': 120, 'ftol': 1e-10})
         if best is None or opt.fun < best.fun:
             best = opt
     if best is None or not np.isfinite(best.fun):
         raise RuntimeError('Discount optimization failed.')
-    return np.clip(best.x, 0, 1), bool(best.success), -float(best.fun)
+    if best.fun > objective(np.zeros(decisions)) + 1e-8:
+        raise RuntimeError('Optimized policy is worse than zero discounts.')
+    return np.clip(best.x, 0, cap), bool(best.success), -float(best.fun)
 
 
 # =============================================================================
@@ -391,7 +479,7 @@ def optimize_discounts(sample, nodes, p, restarts=True):
 
 def summarize(rows, nodes, p, common_d, targeted_d, cost):
     records = []
-    for initial in ['0', 'j']:
+    for initial in (CHOICES if 'novelty1' in rows[0] else ('0', 'j')):
         for quintile in range(1, 6):
             subset = [r for r in rows if r['h0'] == initial and r['q'] == quintile]
             if not subset:
@@ -408,7 +496,7 @@ def summarize(rows, nodes, p, common_d, targeted_d, cost):
                                 targeted_total_welfare=float((ip + ic).mean()),
                                 uniform_predicted_plain_probability_t1=float(us.mean()),
                                 targeted_predicted_plain_probability_t1=float(iss.mean()),
-                                observed_plain_fraction_t1=float(np.mean([r['actual_h1'] == 'j' for r in subset]))))
+                                observed_plain_fraction_t1=float(np.mean([r.get('actual_plain1', r['actual_h1'] == 'j') for r in subset]))))
     out = pd.DataFrame(records)
     for metric in ['profit', 'consumer_surplus', 'total_welfare']:
         den = out['uniform_' + metric].abs()
@@ -418,10 +506,12 @@ def summarize(rows, nodes, p, common_d, targeted_d, cost):
 
 
 def aggregate_summary(grouped):
-    n = grouped['households'].to_numpy(float)
     summary = []
-    for initial in ['ALL', 'j', '0']:
+    initial_states = (('j', '0') if grouped.initial_state.isin(['0', 'j']).all() else CHOICES)
+    for initial in ('ALL', *initial_states):
         table = grouped if initial == 'ALL' else grouped[grouped['initial_state'] == initial]
+        if table.empty:
+            continue
         weights = table['households'].to_numpy(float)
         for metric in ['profit', 'consumer_surplus', 'total_welfare']:
             u = np.average(table['uniform_' + metric], weights=weights)
@@ -449,6 +539,8 @@ def main(argv=None, *, weekly_frame=None):
     parser.add_argument('--max-households', type=int, default=None)
     parser.add_argument('--capacity', type=int, default=7)
     parser.add_argument('--cost', type=float, default=0.0)
+    parser.add_argument('--multinomial', action='store_true',
+                        help='Use four choices in pricing and discount only plain.')
     args = parser.parse_args(argv)
     require_server()
     require_data_path(args.estimates)
@@ -474,13 +566,14 @@ def main(argv=None, *, weekly_frame=None):
     data = load_weeks(weekly_input, 'price_control' in p, args.capacity)
     del weekly_input, weekly_frame
     print(f'Loaded {len(data):,} real household-week rows', flush=True)
-    windows, audit = create_household_windows(
-        data, args.min_training_weeks, args.max_training_weeks, args.max_households)
-    print(f'Eligible prepolicy/evaluation windows: {len(windows):,}', flush=True)
+    audit = {}
+    windows = iter_household_windows(data, args.min_training_weeks,
+        args.max_training_weeks, args.max_households, counts=audit, multinomial=args.multinomial)
     print('Inferring pre-policy switching quintiles...', flush=True)
     rows, gamma_nodes = assign_quintiles(windows, p, args.gamma_points_per_quintile, args.alpha_points)
-    # The windows carry the training data but are never written to disk.
-    del windows
+    print(f'Eligible prepolicy/evaluation windows: {len(rows):,}', flush=True)
+    observed_weeks = len(data)
+    del data, windows
     print('Optimizing COMMON history-specific discounts...', flush=True)
     all_data = pack_group(rows, gamma_nodes, args.cost)
     common_d, common_ok, common_profit = optimize_discounts(all_data, gamma_nodes, p)
@@ -490,7 +583,8 @@ def main(argv=None, *, weekly_frame=None):
     for q in range(1, 6):
         subset = [r for r in rows if r['q'] == q]
         if not subset:
-            raise ValueError(f'No households classified as Q{q}; increase sample size or training window.')
+            print(f'No households classified as Q{q}.', flush=True)
+            continue
         print(f'Optimizing TARGETED discounts Q{q}: {len(subset):,} households...', flush=True)
         sample = pack_group(subset, gamma_nodes, args.cost)
         d, ok, _ = optimize_discounts(sample, gamma_nodes, p)
@@ -504,14 +598,17 @@ def main(argv=None, *, weekly_frame=None):
     aggregate.to_csv(args.output / 'aggregate_summary.csv', index=False)
     name = ['period1_if_initial_outside', 'period1_if_initial_plain',
             'period2_after_outside', 'period2_after_plain']
+    if args.multinomial:
+        name = ([f'period1_if_initial_{state}' for state in CHOICES] +
+                [f'period2_after_{state}' for state in CHOICES])
     discount_rows = []
     for regime, label, values in [('common', 'ALL', common_d)]:
         for key, value in zip(name, values):
             discount_rows.append(dict(regime=regime, quintile=label,
                                       decision=key, discount_fraction=float(value),
                                       discount_percent=100 * float(value)))
-    for q in range(1, 6):
-        for key, value in zip(name, targeted_d[q]):
+    for q, discounts in targeted_d.items():
+        for key, value in zip(name, discounts):
             discount_rows.append(dict(regime='targeted', quintile=f'Q{q}',
                                       decision=key, discount_fraction=float(value),
                                       discount_percent=100 * float(value)))
@@ -528,7 +625,8 @@ def main(argv=None, *, weekly_frame=None):
      .reset_index().to_csv(args.output / 'quintile_diagnostics.csv', index=False))
     lines = ['EMPIRICAL OBSERVED-PRICE DISCOUNT EXERCISE', '',
              f'weekly_input: {args.weekly_input}', f'estimates: {args.estimates}',
-             f'households: {len(rows)}', f'observed_household_weeks_read: {len(data)}',
+             f'households: {len(rows)}', f'observed_household_weeks_read: {observed_weeks}',
+             f'multinomial: {args.multinomial}',
              f'alpha_mean: {p["alpha_mean"]:.8f}', f'beta_plain_binary: {p["beta_binary"]:.8f}',
              f'gamma_normal_mean: {p["mean_novelty"]:.8f}',
              f'gamma_normal_sd: {p["sd_novelty"]:.8f}',
@@ -541,14 +639,23 @@ def main(argv=None, *, weekly_frame=None):
              '', 'MODEL LIMITATIONS:',
              '- Price is an observed store/market menu proxy, not a verified transaction quote in zero-yogurt weeks.',
              '- Prepolicy quintiles are inferred from observed choices, not observed true types.',
-             '- Counterfactual policy uses stylized binary gamma*q(history) rather than exact empirical novelty.',
+             ('- Counterfactual demand uses fitted flavor novelty and updates it after each simulated choice.'
+              if args.multinomial else '- Counterfactual policy uses stylized binary gamma*q(history) rather than exact empirical novelty.'),
              '- The price control, if used, is held fixed when hypothetical discounts are applied.',
              '- Marginal cost is assumed; observed retailer cost is not identified.',
-             '- Predictions use one binary purchase occasion per theoretical period, not weekly package counts.',
+             ('- Each evaluation period is one four-alternative choice and requires prices for all three flavors.'
+              if args.multinomial else '- Predictions use one binary purchase occasion per theoretical period, not weekly package counts.'),
              '- No equilibrium competitor-price or store response is modeled.',
              '- No future observed purchases are used to infer prepolicy type.',
              '- Existing observed choices are descriptive only; no future choice is held fixed under policy.',
              '- Prices cannot exceed observed price; discounts are percentages within [0,100].']
+    if args.multinomial:
+        lines.extend([
+            '- Only plain prices are discounted. Berry and other prices stay at their observed menu values.',
+            '- Observed history group is the flavor with most packages; ties prefer plain, then berry, then other.',
+            '- Period-one utility uses all lagged basket shares. Period-two novelty follows the simulated choice.',
+            '- Total welfare includes consumer surplus across all options and the plain firm profit.',
+        ])
     (args.output / 'run_notes.txt').write_text('\n'.join(lines) + '\n')
     print('\nAGGREGATE RESULTS:')
     print(aggregate.to_string(index=False, float_format=lambda z: f'{z:.4f}'))

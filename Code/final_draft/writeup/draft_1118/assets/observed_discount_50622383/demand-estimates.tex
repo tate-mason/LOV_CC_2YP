@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\caption{No-habit flavor-switching demand estimates used to calibrate plain-yogurt pricing.}
+\label{tab:demand-estimates}
+\begin{tabular}{lrr}
+\toprule
+Parameter & Estimate & Std. error \\
+\midrule
+Inside constant (other yogurt) & 0.1174 & 0.0040 \\
+Berry increment & -1.6424 & 0.0027 \\
+Plain increment & -1.2190 & 0.0045 \\
+Mean price sensitivity ($E[\alpha_i]$) & -3.5496 & 0.0247 \\
+Mean of switching utility $\gamma_i$ & -0.8367 & 0.0134 \\
+SD of switching utility $\gamma_i$ & 2.0702 & 0.0156 \\
+SD of price sensitivity ($\operatorname{SD}(\alpha_i)$) & 5.9691 & -- \\
+Price-control residual & 0.1058 & 0.0030 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize
+\textit{Note:} Absolute price sensitivity is estimated lognormally with $\log(-\alpha_i)\sim\mathcal{N}(\mu_\alpha,\sigma_\alpha^2)$, where $\widehat{\mu}_\alpha=0.5957$ (std. err. 0.0042) and $\widehat{\sigma}_\alpha=1.1586$ (std. err. 0.0049). The raw mean is $E[\alpha_i]=-\exp(\mu_\alpha+\sigma_\alpha^2/2)=-3.5496$. Its standard error uses the delta method. Standard errors condition on the estimated first stage.
+\end{table}

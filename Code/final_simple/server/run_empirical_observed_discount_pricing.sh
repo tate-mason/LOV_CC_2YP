@@ -11,8 +11,8 @@
 set -euo pipefail
 umask 077
 
-if [[ $# -ne 1 ]]; then
-    echo "Usage: sbatch $0 CONVERGED_NOVELTY_ONLY_FIT_DIR" >&2
+if [[ $# -lt 1 || $# -gt 2 || ( $# -eq 2 && "$2" != "--multinomial" ) ]]; then
+    echo "Usage: sbatch $0 CONVERGED_NOVELTY_ONLY_FIT_DIR [--multinomial]" >&2
     exit 1
 fi
 
@@ -24,7 +24,7 @@ if [[ "$(uname -s)" != Linux || ! -d "$server_root" || -z "${SLURM_JOB_ID:-}" ]]
 fi
 
 ml Python/3.12.3-GCCcore-13.3.0
-python3 -u - "$project_dir" "$1" <<'PY'
+python3 -u - "$project_dir" "$@" <<'PY'
 import json
 import os
 from pathlib import Path
@@ -39,7 +39,9 @@ from server_data_policy import require_data_path, require_server
 require_server()
 fit_path = fit_dir / 'fit.json'
 estimates = fit_dir / 'point_estimates.csv'
-output = fit_dir / f"observed_discount_pricing_{os.environ['SLURM_JOB_ID']}"
+mode = sys.argv[3:]
+stem = 'observed_multinomial_pricing' if mode else 'observed_discount_pricing'
+output = fit_dir / f"{stem}_{os.environ['SLURM_JOB_ID']}"
 for path in (fit_path, estimates, output):
     require_data_path(path)
 for path in (fit_path, estimates):
@@ -85,5 +87,5 @@ if len(frame) != fit['weeks'] or frame['household_code'].nunique() != fit['house
     raise SystemExit('Reconstructed household/week totals differ from the saved fit.')
 
 pricing.main(['--estimates', str(estimates), '--output', str(output),
-              '--capacity', str(settings.capacity)], weekly_frame=frame)
+              '--capacity', str(settings.capacity), *mode], weekly_frame=frame)
 PY

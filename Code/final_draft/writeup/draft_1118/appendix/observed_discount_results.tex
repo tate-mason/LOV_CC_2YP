@@ -1,0 +1,48 @@
+\clearpage
+\section{Observed-Price Discount Exercise}
+\label{app:observed-discount}
+
+I use the price-controlled demand estimates to evaluate the two pricing
+policies for plain yogurt. The demand estimation uses 15,752 households and
+2,034,618 household-weeks. The estimated coefficient on the first-stage
+price residual is $0.1058$ (standard error $0.0030$). I hold the residual
+fixed when changing the price. The mean and population standard deviation
+of the price coefficient are $-3.5496$ and $5.9691$, respectively. The mean
+and standard deviation of switching utility are $-0.8367$ and $2.0702$.
+
+I use six to sixteen training weeks to infer the household's switching
+quintile from the three-flavor demand model. The last training week and the
+two evaluation weeks are consecutive calendar weeks. A household starts
+inside if it bought plain yogurt in the last training week. Both evaluation
+weeks require a covered plain-yogurt price. This gives 13,302 eligible
+households, of which 168 start inside. The panel prices are store or market
+menu prices and can be available in weeks with no yogurt purchase.
+
+For both policies, the price is the observed baseline price multiplied by
+one minus the discount. The uniform policy uses a common discount for each
+history. The targeted policy uses a different schedule for each assigned
+quintile. Both schedules are optimized over discounts between zero and
+100\%. The pricing objectives and welfare calculations integrate over
+households' pre-policy switching probabilities, which remain fixed during
+the exercise. The simulated purchase probability in period one determines
+the weights on the two period-two histories under each policy.
+
+I evaluate the same households twice from the same initial histories and
+baseline prices. The difference in welfare is the targeted outcome minus
+the uniform outcome, divided by the absolute uniform outcome for the
+percentage change. Marginal cost is zero, so profit equals revenue.
+Table~\ref{tab:observed-discount-summary} reports this comparison by initial
+history and for the full evaluation sample.
+
+\input{assets/observed_discount_50622383/discount-summary}
+
+The uniform discounts range from 83.2\% to 86.1\% across pricing decisions.
+The targeted discounts range from 79.8\% to 90.6\%. The price figure reports
+the resulting price as a percentage of the observed baseline price. Of the
+13,302 households, 12,564 are assigned to Q1. The average probability
+assigned to Q1 among those households is 23.2\%. The welfare figure reports
+the number of households behind each comparison. The pricing model uses
+the binary switching term $q(h)$, while type inference uses the estimated
+three-flavor novelty index. The two terms differ in scale and definition.
+
+\FloatBarrier

@@ -1,0 +1,36 @@
+\clearpage
+\section{Pricing Robustness}
+\label{app:pricing-robustness}
+
+The robustness checks extend the observed-price exercise in
+Appendix~\ref{app:observed-discount}. They use the same fitted demand
+parameters and discount limits for the baseline scenario. For these checks
+the common pricing objective uses fixed population weights and the targeted
+pricing objective uses fixed weights within each assigned quintile.
+
+The posterior for the switching quintile uses only training observations from
+the full three-flavor likelihood. The comparison uses the same posterior
+evaluation weights for both policies, fixes prior type weights in the pricing
+objectives, and allows the targeted policy to condition on the assigned
+quintile. Type beliefs remain fixed over the two pricing periods. The first-stage residual, where applicable, is held at its fitted value
+under both policies. The discount exercise uses category history in a stylized binary utility. The empirical
+novelty index and the binary $q(h)$ have different levels and scales.
+
+The focal alternative is inside whenever its purchase count is positive,
+including a mixed basket. All remaining alternatives form the zero-utility
+outside option. All focal comparisons use the same training and evaluation
+windows, requiring covered prices for all three categories in both evaluation
+weeks. Other is an aggregated flavor group with the demand model's
+grouped price and reference intercept. Quintiles are equiprobable within the
+retained gamma interval, so their cutoffs can change when the interval changes.
+Each scenario reoptimizes the common and targeted prices. The baseline uses
+the fitted mean price coefficient, fitted gamma dispersion, central 90\%
+of gamma, and a 100\% discount cap. Percentage changes use the absolute common
+outcome as the denominator and are undefined when that outcome is zero.
+
+\IfFileExists{assets/appendix_robustness/appendix_exhibits.tex}{%
+ \input{assets/appendix_robustness/appendix_exhibits.tex}%
+}{%
+ The empirical robustness exhibits will appear after the sensitivity checks
+ have been run on the research server.%
+}

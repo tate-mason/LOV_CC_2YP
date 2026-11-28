@@ -1,0 +1,54 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: mason_draft.aux
+The style file: aer.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: final_bib/final_bib.bib
+Warning--I didn't find a database entry for "mcallister_1982"
+Warning--I didn't find a database entry for "givon_1984"
+Warning--I didn't find a database entry for "nevo_2001"
+Warning--I didn't find a database entry for "train_2009"
+Warning--empty journal in acquisti_conditioning_2026
+You've used 12 entries,
+            2984 wiz_defined-function locations,
+            728 strings with 6000 characters,
+and the built_in function-call counts, 10036 in all, are:
+= -- 1706
+> -- 472
+< -- 155
++ -- 137
+- -- 76
+* -- 591
+:= -- 2311
+add.period$ -- 12
+call.type$ -- 12
+change.case$ -- 84
+chr.to.int$ -- 12
+cite$ -- 13
+duplicate$ -- 130
+empty$ -- 314
+format.name$ -- 236
+if$ -- 2517
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 12
+newline$ -- 42
+num.names$ -- 144
+pop$ -- 168
+preamble$ -- 1
+purify$ -- 96
+quote$ -- 0
+skip$ -- 0
+stack$ -- 0
+substring$ -- 349
+swap$ -- 46
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 48
+warning$ -- 1
+while$ -- 139
+width$ -- 0
+write$ -- 211
+(There were 5 warnings)

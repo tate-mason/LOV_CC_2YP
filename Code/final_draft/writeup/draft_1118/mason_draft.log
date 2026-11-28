@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  18 NOV 2026 16:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  27 NOV 2026 20:07
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -592,104 +592,116 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ) [1
 
 {/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]
-LaTeX Font Info:    Trying to load font information for U+bbm on input line 136.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
-File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
-) [3] [4] [5] [6] (./assets/current/supply-solutions.tex)
-<assets/current/theory-prices.pdf, id=277, 570.49261pt x 206.2474pt>
+
+Package natbib Warning: Citation `mcallister_1982' on page 3 undefined on input line 122.
+
+
+Package natbib Warning: Citation `givon_1984' on page 3 undefined on input line 122.
+
+[3] [4] [5] [6] [7]
+<assets/current/theory-prices.pdf, id=199, 570.49261pt x 206.2474pt>
 File: assets/current/theory-prices.pdf Graphic file (type pdf)
 <use assets/current/theory-prices.pdf>
-Package pdftex.def Info: assets/current/theory-prices.pdf  used on input line 311.
+Package pdftex.def Info: assets/current/theory-prices.pdf  used on input line 285.
 (pdftex.def)             Requested size: 422.78468pt x 152.84726pt.
-<assets/current/theory-ratios.pdf, id=278, 495.34799pt x 228.887pt>
-File: assets/current/theory-ratios.pdf Graphic file (type pdf)
-<use assets/current/theory-ratios.pdf>
-Package pdftex.def Info: assets/current/theory-ratios.pdf  used on input line 317.
-(pdftex.def)             Requested size: 422.77864pt x 195.35463pt.
-<assets/current/theory-history-profit.pdf, id=279, 496.78914pt x 228.87318pt>
+ [8]
+<assets/current/theory-history-profit.pdf, id=210, 498.663pt x 231.26399pt>
 File: assets/current/theory-history-profit.pdf Graphic file (type pdf)
 <use assets/current/theory-history-profit.pdf>
-Package pdftex.def Info: assets/current/theory-history-profit.pdf  used on input line 323.
-(pdftex.def)             Requested size: 422.78064pt x 194.7771pt.
- [7] [8 <./assets/current/theory-prices.pdf> <./assets/current/theory-ratios.pdf>]
-Overfull \hbox (23.84874pt too wide) in paragraph at lines 339--343
-\OT1/cmr/m/n/12 (-20) Compare the equal prior $(1\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (-20) 5\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (-20) 5\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (-20) 5\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (-20) 5\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (-20) 5)$ and the five per-mu-ta-tions of $(0\OML/cmm/m/it/12 :\OT1/cmr/m/n/12 (-20) 50\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 0\OML/cmm/m/it/12 :\OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 0\OML/cmm/m/it/12 :\OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 0\OML/cmm/m/it/12 :\OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 (-20) 0\OML/cmm/m/it/12 :\OT1/cmr/m/n/12 (-20) 1)$.
- []
-
-[9 <./assets/current/theory-history-profit.pdf>]
-<assets/pricing_comparison/theory-prices.pdf, id=432, 731.13103pt x 449.27802pt>
+Package pdftex.def Info: assets/current/theory-history-profit.pdf  used on input line 294.
+(pdftex.def)             Requested size: 422.77747pt x 196.07068pt.
+<assets/current/theory-ratios.pdf, id=211, 495.34799pt x 228.887pt>
+File: assets/current/theory-ratios.pdf Graphic file (type pdf)
+<use assets/current/theory-ratios.pdf>
+Package pdftex.def Info: assets/current/theory-ratios.pdf  used on input line 305.
+(pdftex.def)             Requested size: 422.77864pt x 195.35463pt.
+ [9 <./assets/current/theory-prices.pdf>] [10 <./assets/current/theory-history-profit.pdf> <./assets/current/theory-ratios.pdf>] [11]
+<assets/pricing_comparison/theory-prices.pdf, id=330, 731.13103pt x 449.27802pt>
 File: assets/pricing_comparison/theory-prices.pdf Graphic file (type pdf)
 <use assets/pricing_comparison/theory-prices.pdf>
-Package pdftex.def Info: assets/pricing_comparison/theory-prices.pdf  used on input line 371.
+Package pdftex.def Info: assets/pricing_comparison/theory-prices.pdf  used on input line 359.
 (pdftex.def)             Requested size: 469.75186pt x 288.66122pt.
-<assets/pricing_comparison/theory-welfare.pdf, id=433, 803.40103pt x 463.73201pt>
+<assets/pricing_comparison/theory-welfare.pdf, id=331, 803.40103pt x 463.73201pt>
 File: assets/pricing_comparison/theory-welfare.pdf Graphic file (type pdf)
 <use assets/pricing_comparison/theory-welfare.pdf>
-Package pdftex.def Info: assets/pricing_comparison/theory-welfare.pdf  used on input line 376.
+Package pdftex.def Info: assets/pricing_comparison/theory-welfare.pdf  used on input line 365.
 (pdftex.def)             Requested size: 469.76093pt x 271.15121pt.
+ [12 <./assets/pricing_comparison/theory-prices.pdf>] [13 <./assets/pricing_comparison/theory-welfare.pdf>]
+<../1108_writeup/assets/results/summary_statistics/flavor_shares.pdf, id=448, 505.89pt x 361.35pt>
+File: ../1108_writeup/assets/results/summary_statistics/flavor_shares.pdf Graphic file (type pdf)
+<use ../1108_writeup/assets/results/summary_statistics/flavor_shares.pdf>
+Package pdftex.def Info: ../1108_writeup/assets/results/summary_statistics/flavor_shares.pdf  used on input line 389.
+(pdftex.def)             Requested size: 469.76265pt x 335.54477pt.
+<../1108_writeup/assets/results/summary_statistics/flavor_hhi_histogram.pdf, id=450, 505.89pt x 361.35pt>
+File: ../1108_writeup/assets/results/summary_statistics/flavor_hhi_histogram.pdf Graphic file (type pdf)
+<use ../1108_writeup/assets/results/summary_statistics/flavor_hhi_histogram.pdf>
+Package pdftex.def Info: ../1108_writeup/assets/results/summary_statistics/flavor_hhi_histogram.pdf  used on input line 398.
+(pdftex.def)             Requested size: 469.76265pt x 335.54477pt.
+ (../1108_writeup/assets/results/summary_statistics/full_panel_vs_yogurt.tex) [14] [15{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <../1108_writeup/assets/results/summary_statistics/flavor_shares.pdf>] [16 <../1108_writeup/assets/results/summary_statistics/flavor_hhi_histogram.pdf>]
+<../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf, id=554, 433.62pt x 433.62pt>
+File: ../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf Graphic file (type pdf)
+<use ../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf>
+Package pdftex.def Info: ../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf  used on input line 414.
+(pdftex.def)             Requested size: 435.80899pt x 435.80899pt.
+ [17 <../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf>] [18]
+
+Package natbib Warning: Citation `nevo_2001' on page 19 undefined on input line 495.
 
 
-Package caption Warning: \label without proper reference on input line 372.
-See the caption package documentation for explanation.
+Package natbib Warning: Citation `train_2009' on page 19 undefined on input line 499.
 
-
-LaTeX Warning: Reference `fig:theory-prices' on page 10 undefined on input line 380.
-
-[10 <./assets/pricing_comparison/theory-prices.pdf>] [11 <./assets/pricing_comparison/theory-welfare.pdf>] [12] [13] [14] (./assets/pricing_comparison/demand-estimates.tex) [15]
-<assets/pricing_comparison/trimmed-distribution.pdf, id=590, 527.57097pt x 256.5585pt>
-File: assets/pricing_comparison/trimmed-distribution.pdf Graphic file (type pdf)
-<use assets/pricing_comparison/trimmed-distribution.pdf>
-Package pdftex.def Info: assets/pricing_comparison/trimmed-distribution.pdf  used on input line 617.
+[19] [20] (./assets/pricing_comparison/demand-estimates.tex) [21] (./assets/pricing_comparison/implied_wtp.tex)
+<../draft_1118/assets/pricing_comparison/raw-distribution.pdf, id=653, 542.025pt x 274.626pt>
+File: ../draft_1118/assets/pricing_comparison/raw-distribution.pdf Graphic file (type pdf)
+<use ../draft_1118/assets/pricing_comparison/raw-distribution.pdf>
+Package pdftex.def Info: ../draft_1118/assets/pricing_comparison/raw-distribution.pdf  used on input line 560.
+(pdftex.def)             Requested size: 469.77148pt x 238.01755pt.
+ [22]
+LaTeX Font Info:    Trying to load font information for U+bbm on input line 578.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
+)
+<../draft_1118/assets/pricing_comparison/trimmed-distribution.pdf, id=665, 527.57097pt x 256.5585pt>
+File: ../draft_1118/assets/pricing_comparison/trimmed-distribution.pdf Graphic file (type pdf)
+<use ../draft_1118/assets/pricing_comparison/trimmed-distribution.pdf>
+Package pdftex.def Info: ../draft_1118/assets/pricing_comparison/trimmed-distribution.pdf  used on input line 586.
 (pdftex.def)             Requested size: 469.75404pt x 228.44205pt.
- [16] [17 <./assets/pricing_comparison/trimmed-distribution.pdf>]
-<assets/pricing_comparison/plain-prices.pdf, id=651, 731.13103pt x 449.27802pt>
-File: assets/pricing_comparison/plain-prices.pdf Graphic file (type pdf)
-<use assets/pricing_comparison/plain-prices.pdf>
-Package pdftex.def Info: assets/pricing_comparison/plain-prices.pdf  used on input line 818.
+ [23 <../draft_1118/assets/pricing_comparison/raw-distribution.pdf>]
+<../draft_1118/assets/pricing_comparison/plain-prices.pdf, id=759, 731.13103pt x 449.27802pt>
+File: ../draft_1118/assets/pricing_comparison/plain-prices.pdf Graphic file (type pdf)
+<use ../draft_1118/assets/pricing_comparison/plain-prices.pdf>
+Package pdftex.def Info: ../draft_1118/assets/pricing_comparison/plain-prices.pdf  used on input line 596.
 (pdftex.def)             Requested size: 469.75186pt x 288.66122pt.
-<assets/pricing_comparison/plain-welfare.pdf, id=652, 803.40103pt x 463.73201pt>
-File: assets/pricing_comparison/plain-welfare.pdf Graphic file (type pdf)
-<use assets/pricing_comparison/plain-welfare.pdf>
-Package pdftex.def Info: assets/pricing_comparison/plain-welfare.pdf  used on input line 824.
+<../draft_1118/assets/pricing_comparison/plain-welfare.pdf, id=762, 803.40103pt x 463.73201pt>
+File: ../draft_1118/assets/pricing_comparison/plain-welfare.pdf Graphic file (type pdf)
+<use ../draft_1118/assets/pricing_comparison/plain-welfare.pdf>
+Package pdftex.def Info: ../draft_1118/assets/pricing_comparison/plain-welfare.pdf  used on input line 606.
 (pdftex.def)             Requested size: 469.76093pt x 271.15121pt.
- (./assets/pricing_comparison/plain-averages.tex) [18] [19 <./assets/pricing_comparison/plain-prices.pdf> <./assets/pricing_comparison/plain-welfare.pdf>]
-No file mason_draft.bbl.
-[20] [21] [22] [23] [24]
-<assets/current/gamma-first.pdf, id=842, 1011.78pt x 433.62pt>
-File: assets/current/gamma-first.pdf Graphic file (type pdf)
-<use assets/current/gamma-first.pdf>
-Package pdftex.def Info: assets/current/gamma-first.pdf  used on input line 1093.
-(pdftex.def)             Requested size: 422.78331pt x 181.19284pt.
-<assets/current/gamma-terminal.pdf, id=843, 1011.78pt x 433.62pt>
-File: assets/current/gamma-terminal.pdf Graphic file (type pdf)
-<use assets/current/gamma-terminal.pdf>
-Package pdftex.def Info: assets/current/gamma-terminal.pdf  used on input line 1106.
-(pdftex.def)             Requested size: 422.78331pt x 181.19284pt.
- [25] [26 <./assets/current/gamma-first.pdf> <./assets/current/gamma-terminal.pdf>] (./mason_draft.aux)
+ [24 <../draft_1118/assets/pricing_comparison/trimmed-distribution.pdf>] [25 <../draft_1118/assets/pricing_comparison/plain-prices.pdf> <../draft_1118/assets/pricing_comparison/plain-welfare.pdf>] (./mason_draft.bbl [26]) [27] [28] [29] [30]
+
+Package natbib Warning: There were undefined citations.
+
+[31] (./mason_draft.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `mason_draft.out' has not changed.
-(rerunfilecheck)             Checksum: EC18862629AEB16A1B1B502CF2B364F2;9364.
+(rerunfilecheck)             Checksum: B5ECCB0BD42C0C33E4A8C1C7418CF73C;3630.
  ) 
 Here is how much of TeX's memory you used:
- 17620 strings out of 467525
- 283980 string characters out of 5418982
- 741249 words of memory out of 5000000
- 45936 multiletter control sequences out of 15000+600000
- 647897 words of font info for 170 fonts, out of 8000000 for 9000
+ 17718 strings out of 467525
+ 287653 string characters out of 5418982
+ 741887 words of memory out of 5000000
+ 45984 multiletter control sequences out of 15000+600000
+ 653259 words of font info for 213 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 83i,13n,131p,1008b,471s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </Users/tate/Library/texlive/2026/texmf-var/fonts/pk/ljfour/public/bbm/bbm12.600pk></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on mason_draft.pdf (26 pages, 440227 bytes).
+ 83i,14n,131p,1322b,575s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </Users/tate/Library/texlive/2026/texmf-var/fonts/pk/ljfour/public/bbm/bbm12.600pk></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
+Output written on mason_draft.pdf (31 pages, 547512 bytes).
 PDF statistics:
- 1134 PDF objects out of 1200 (max. 8388607)
- 612 compressed objects within 7 object streams
- 203 named destinations out of 1000 (max. 500000)
- 35291 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 1130 PDF objects out of 1200 (max. 8388607)
+ 559 compressed objects within 6 object streams
+ 175 named destinations out of 1000 (max. 500000)
+ 49381 words of extra memory for PDF output out of 51595 (max. 10000000)
 

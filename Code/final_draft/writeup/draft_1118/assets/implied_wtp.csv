@@ -1,0 +1,5 @@
+term,mean_wtp,median_wtp,population_sd,interpretation
+inside_constant,0.021763,0.009996,0.042088,"Other flavor vs outside, at zero history and control residual"
+beta_berry,-2.195997,-1.008655,4.246853,Berry flavor premium relative to other
+beta_plain,-1.747167,-0.802501,3.378857,Plain flavor premium relative to other
+novelty,-1.125369,-0.516899,6.510542,"Per unit novelty / switching intensity"

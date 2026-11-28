@@ -496,11 +496,11 @@ Because we do not observe consumption directly, I assume outside option takeup i
 \begin{equation}
   y_{i0t} = \max{7-Q_{it}, 0}
 \end{equation}
-stating the consumer takes the outside option if they do not purchase enough yogurt within a week to consume one per day. If the consumer purchases zero yogurt in a week, the outside option would be $y_{i0t}=7$. Further, to control for endogeneity in prices, I implement a control function ala \cite{train_2009}. In this process, I instrument for prices by using the mean price in all markets the consumer is not in, and then recover the first stage residual to put into the consumer demand function.
+stating the consumer takes the outside option if they do not purchase enough yogurt within a week to consume one per day. If the consumer purchases zero yogurt in a week, the outside option is assumed to be $y_{i0t}=7$. Further, to control for endogeneity in prices, I implement a control function ala \cite{train_2009}. In this process, I instrument for prices by using the mean price in all markets the consumer is not in, and then recover the first stage residual to put into the consumer demand function.
 
 \begin{align}
-  p_{mjt} &= \beta p_{-mjt} + \phi_m + \lambda_t + \rho_{jt} \\
-  \hat{\rho}_{jt} &= p_{mjt} - \beta p_{-mjt} - \phi_m - \lambda_t 
+  p_{mjt} &= \lambda p_{-mjt} + \phi_m + \tau_t + \rho_{jt} \\
+  \hat{\rho}_{jt} &= p_{mjt} - \lambda p_{-mjt} - \phi_m - \tau_t 
 \end{align}
 
 This leaves us with a demand function of the form 

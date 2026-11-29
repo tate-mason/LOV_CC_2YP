@@ -1,0 +1,29 @@
+{
+  "calibration": {
+    "beta": -0.7588675441546724,
+    "alpha": -3.3775044695782355,
+    "gamma_mean": -0.8406667619123048,
+    "gamma_sd": 2.036572950618956
+  },
+  "estimates_include_price_control": true,
+  "calibration_description": "Stylized binary calibration using estimated switching-preference heterogeneity.",
+  "novelty_mapping": "Estimated continuous flavor novelty is on [0,1]. Binary q(h) is -1 after plain and +1 after outside.",
+  "utility": "Plain intercept plus mean alpha times price plus gamma times q(h). No first-stage residual enters this binary utility.",
+  "initial_state_weights": {
+    "inside": 0.5,
+    "outside": 0.5
+  },
+  "marginal_cost": 0,
+  "periods_equally_weighted": true,
+  "posterior_learning": false,
+  "pairing_method": "consecutive_store_weeks",
+  "provenance": "Store-week plain price menus from the retained estimation panel in unchanged price units.",
+  "settings": {
+    "points_per_quintile": 25,
+    "max_discount": 1.0,
+    "price_environments": 100,
+    "tolerance": 1e-08,
+    "grid_points": 1001,
+    "allow_same_price_fallback": false
+  }
+}

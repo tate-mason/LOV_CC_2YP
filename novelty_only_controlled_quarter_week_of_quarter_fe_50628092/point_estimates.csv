@@ -1,0 +1,9 @@
+parameter,estimate,at_bound
+inside_constant,0.31712474519267053,False
+beta_berry,-1.656295090671632,False
+beta_plain,-1.0759922893473428,False
+mu_log_minus_alpha,0.6907420066933174,False
+mean_novelty,-0.8406667619123048,False
+sd_novelty,2.0365729506189556,False
+sd_log_minus_alpha,1.0260556588190037,False
+price_control,0.2755654933365317,False

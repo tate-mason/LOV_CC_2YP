@@ -12,7 +12,7 @@ set -euo pipefail
 umask 077
 
 usage() {
-    echo "Usage: sbatch $0 {controlled|no_control} BASELINE_FIT_DIR [PANEL_FILE_OR_DIR] [--quarterly-first-stage-fe]" >&2
+    echo "Usage: sbatch $0 {controlled|no_control} BASELINE_FIT_DIR [PANEL_FILE_OR_DIR] [--quarterly-first-stage-fe | --quarter-week-of-quarter-fe]" >&2
     exit 1
 }
 
@@ -23,12 +23,12 @@ mode=$1
 fit_dir=$2
 shift 2
 panel=""
-quarterly_fe=0
+time_fe_option=""
 for argument in "$@"; do
     case "$argument" in
-        --quarterly-first-stage-fe)
-            [[ "$mode" == controlled && "$quarterly_fe" == 0 ]] || usage
-            quarterly_fe=1
+        --quarterly-first-stage-fe|--quarter-week-of-quarter-fe)
+            [[ "$mode" == controlled && -z "$time_fe_option" ]] || usage
+            time_fe_option=$argument
             ;;
         --*) usage ;;
         *)
@@ -46,7 +46,7 @@ if [[ "$(uname -s)" != Linux || ! -d "$server_root" || -z "${SLURM_JOB_ID:-}" ]]
 fi
 
 ml Python/3.12.3-GCCcore-13.3.0
-python3 - "$project_dir" "$mode" "$fit_dir" "$panel" "$quarterly_fe" <<'PY'
+python3 - "$project_dir" "$mode" "$fit_dir" "$panel" "$time_fe_option" <<'PY'
 import json
 import os
 from pathlib import Path
@@ -76,8 +76,10 @@ require_data_path(panel)
 if not panel.is_file():
     raise SystemExit(f'Full panel file is missing: {panel}. Pass the full path to merged_panel.parquet.')
 
-quarterly_fe = sys.argv[5] == '1'
-output_mode = f'{mode}_quarterly_fe' if quarterly_fe else mode
+time_fe_option = sys.argv[5]
+output_suffix = {'': '', '--quarterly-first-stage-fe': '_quarterly_fe',
+                 '--quarter-week-of-quarter-fe': '_quarter_week_of_quarter_fe'}[time_fe_option]
+output_mode = mode + output_suffix
 output = fit_dir.parent / f"novelty_only_{output_mode}_{os.environ['SLURM_JOB_ID']}"
 require_data_path(output)
 command = [
@@ -97,8 +99,8 @@ for name in ('first_year', 'last_year', 'capacity', 'flavor_spec', 'draws', 'sta
         command.extend(['--' + name.replace('_', '-'), str(settings[name])])
 if mode == 'no_control':
     command.append('--no-price-control')
-if quarterly_fe:
-    command.append('--quarterly-first-stage-fe')
+if time_fe_option:
+    command.append(time_fe_option)
 
 print(f'Running novelty-only estimation ({mode}). Output: {output}', flush=True)
 subprocess.run(command, check=True)

@@ -37,7 +37,10 @@ def run(args):
     frame = base.prepare_data(settings)
     first_stage = None
     if not args.no_price_control:
-        if getattr(args, "quarterly_first_stage_fe", False):
+        if getattr(args, "quarter_week_of_quarter_fe", False):
+            print('Price-control first stage: DMA, year-quarter and week-of-quarter effects, plus novelty controls.',
+                  flush=True)
+        elif getattr(args, "quarterly_first_stage_fe", False):
             print('Price-control first stage: DMA and calendar year-quarter fixed effects, plus novelty controls.',
                   flush=True)
         frame, first_stage = base.add_price_controls(frame)
@@ -98,7 +101,10 @@ if __name__ == '__main__':
     p.add_argument('--starts',type=int,default=3)
     p.add_argument('--maxiter',type=int,default=600)
     p.add_argument('--seed',type=int,default=306)
-    p.add_argument('--quarterly-first-stage-fe', action='store_true',
+    first_stage_time = p.add_mutually_exclusive_group()
+    first_stage_time.add_argument('--quarterly-first-stage-fe', action='store_true',
                    help='Use calendar year-quarter fixed effects in the price-control first stage.')
+    first_stage_time.add_argument('--quarter-week-of-quarter-fe', action='store_true',
+                                  help='Use year-quarter and recurring week-of-quarter first-stage effects.')
     p.add_argument('--no-price-control',action='store_true')
     run(p.parse_args())

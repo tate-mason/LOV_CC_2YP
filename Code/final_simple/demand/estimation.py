@@ -156,14 +156,15 @@ def absorb_effects(values, groups, tolerance=1e-10, maxiter=2000):
 # Run one price equation per flavor, removing week and DMA means and controlling for all
 # one history index per selected flavor.
 def add_price_controls(frame):
-    """OLS by flavor with the IV, flavor Xi, DMA effects and either calendar-week or calendar year-quarter effects.
+    """OLS by flavor with the IV, flavor Xi, DMA effects and the selected calendar effects.
 
     Refit this function in every household bootstrap sample. Return residuals
     in DOLLARS (no arbitrary rescaling) for the choice-model control function.
     """
     result = frame.copy()
     reports = []
-    quarterly = frame.attrs.get("quarterly_first_stage_fe", False)
+    seasonal_week = frame.attrs.get("quarter_week_of_quarter_fe", False)
+    quarterly = frame.attrs.get("quarterly_first_stage_fe", False) or seasonal_week
     for flavor in FLAVORS:
         columns = ["price_" + flavor, "iv_" + flavor] + ["xi_" + f for f in FLAVORS]
         covered = np.isfinite(result["price_" + flavor]) & (result["price_" + flavor] > 0)
@@ -175,7 +176,11 @@ def add_price_controls(frame):
         if not np.isfinite(values).all():
             raise ValueError(f"Nonfinite first-stage inputs for {flavor}.")
         time = sample["week"].dt.to_period("Q") if quarterly else sample["week"]
-        within = absorb_effects(values, [time, sample["dma_cd"]])
+        groups = [time, sample["dma_cd"]]
+        if seasonal_week:
+            week_of_quarter = (sample["week"] - time.dt.start_time).dt.days // 7 + 1
+            groups = [time, week_of_quarter, sample["dma_cd"]]
+        within = absorb_effects(values, groups)
         y, z, controls = within[:, 0], within[:, 1], within[:, 2:]
         # Partial out Xi before estimating the excluded instrument's coefficient.
         # This tolerates redundant Xi columns, but NOT a redundant instrument.
@@ -556,6 +561,7 @@ def prepare_data(settings, initial_state_collector=None):
     if weekly.empty:
         raise ValueError("No households with at least two usable purchase weeks.")
     weekly.attrs["quarterly_first_stage_fe"] = getattr(settings, "quarterly_first_stage_fe", False)
+    weekly.attrs["quarter_week_of_quarter_fe"] = getattr(settings, "quarter_week_of_quarter_fe", False)
     return weekly
 
 # Record history BEFORE this week's purchases. Then add the current basket to the stock
@@ -973,6 +979,8 @@ def bootstrap_standard_errors(frame, settings, estimate, initial, names):
             if not settings.no_price_control:
                 sample.attrs["quarterly_first_stage_fe"] = getattr(
                     settings, "quarterly_first_stage_fe", frame.attrs.get("quarterly_first_stage_fe", False))
+                sample.attrs["quarter_week_of_quarter_fe"] = getattr(
+                    settings, "quarter_week_of_quarter_fe", frame.attrs.get("quarter_week_of_quarter_fe", False))
                 sample, _ = add_price_controls(sample)
             fit = estimate(sample, initial)
             record.update(converged=bool(fit.success), objective=float(fit.fun),
@@ -1374,8 +1382,11 @@ def read_command_line(settings):
         default=no_price_control,
         help="Disable the price control using the within-flavor other-DMA price instrument",
     )
-    parser.add_argument("--quarterly-first-stage-fe", action="store_true",
+    first_stage_time = parser.add_mutually_exclusive_group()
+    first_stage_time.add_argument("--quarterly-first-stage-fe", action="store_true",
                         help="Use calendar year-quarter fixed effects in the price-control first stage")
+    first_stage_time.add_argument("--quarter-week-of-quarter-fe", action="store_true",
+                                  help="Use year-quarter and recurring week-of-quarter first-stage effects")
     parser.add_argument("--household-dma-column", default="dma_cd")
     parser.add_argument(
         "--se-method", choices=["hessian", "bootstrap", "none"], default="hessian"

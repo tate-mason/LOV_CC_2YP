@@ -94,6 +94,8 @@ def run(args):
     est, prepared, markets, _ = reconstruct(settings, fit)
     archived = pd.read_csv(args.fit_dir/'first_stage.csv').set_index('flavor')
     archived_time = 'quarterly' if saved.get('quarterly_first_stage_fe') else 'weekly'
+    if saved.get('quarter_week_of_quarter_fe'):
+        archived_time = 'quarterly_plus_week_of_quarter'
     rows = []
     for flavor in FLAVORS:
         print(f'Comparing time fixed effects for {flavor}', flush=True)

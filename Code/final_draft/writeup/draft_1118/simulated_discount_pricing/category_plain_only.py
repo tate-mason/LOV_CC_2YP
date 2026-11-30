@@ -75,11 +75,12 @@ def evaluate(policy, menus, gamma, history, alpha, beta):
     return paths(first, menus, gamma, history, alpha, beta, terminal)
 
 
-def report(environments, params, cap, grid, nodes, output):
+def report(environments, params, cap, grid, nodes, output, *, retained_quantiles=(.05, .95)):
     alpha = -np.exp(params.mu_log_minus_alpha + .5 * params.sd_log_minus_alpha**2)
     beta = params.inside_constant + np.array([0., params.beta_berry, params.beta_plain])
     x, w = np.polynomial.legendre.leggauss(nodes)
-    quantiles = .05 + .90 * (np.arange(5)[:, None] + (x+1)/2) / 5
+    lower, upper = retained_quantiles
+    quantiles = lower + (upper-lower) * (np.arange(5)[:, None] + (x+1)/2) / 5
     gamma = params.mean_novelty + params.sd_novelty * ndtri(quantiles)
     weights = w / 2
     outcomes = np.zeros((2, 5, 2, len(METRICS)))
@@ -193,7 +194,7 @@ def format_old_results(output, effects, quintiles, prices, discounts, counts):
     (output/'discount-summary.tex').write_text('\n'.join(lines) + '\n')
 
 
-def demand_assets(output, estimates):
+def demand_assets(output, estimates, *, no_trim=False):
     from build_observed_discount_results import plot_gamma, write_table, write_wtp
 
     p = estimates['estimate']
@@ -213,7 +214,8 @@ def demand_assets(output, estimates):
                 'The outcome is weekly yogurt purchase. The category refit exports point estimates.',
                 title='Random-Coefficient Category Demand Estimates')
     write_wtp(output, estimates, title='Implied Willingness to Pay from Category Demand Estimates')
-    plot_gamma(p.mean_novelty, p.sd_novelty, output, title='Category demand fit')
+    plot_gamma(p.mean_novelty, p.sd_novelty, output, title='Category demand fit',
+               retain_full_distribution=no_trim)
 
 
 def baseline_assets(output, environments, direct_prices):
@@ -259,6 +261,8 @@ def main():
     parser.add_argument('--max-discount', type=float, default=1.)
     parser.add_argument('--grid-points', type=int, default=101)
     parser.add_argument('--points-per-quintile', type=int, default=21)
+    parser.add_argument('--no-trim', action='store_true',
+                        help='Price over the entire fitted switching distribution.')
     args = parser.parse_args()
     if not 0 <= args.max_discount <= 1 or args.grid_points < 3 or args.points_per_quintile < 1:
         parser.error('Require a discount cap in [0, 1], at least three grid points, and positive quadrature size.')
@@ -299,16 +303,17 @@ def main():
     if audit != saved_audit:
         raise ValueError('Reconstructed sample audit differs from the fitted sample.')
     args.output.mkdir(parents=True)
-    demand_assets(args.output, estimates)
+    retained_quantiles = (0., 1.) if args.no_trim else (.05, .95)
+    demand_assets(args.output, estimates, no_trim=args.no_trim)
     print(f'Solving {len(environments):,} distinct menu/history combinations.', flush=True)
     notes = report(environments, params, args.max_discount, args.grid_points,
-                   args.points_per_quintile, args.output)
+                   args.points_per_quintile, args.output, retained_quantiles=retained_quantiles)
     baseline_assets(args.output, environments, direct_prices)
     notes.update(initialization='first actual observed shopping week', pricing_weeks='second and third actual observed shopping weeks',
                  history_transition='any yogurt switches to yogurt history; no yogurt switches to outside history',
                  focal_flavor='plain', fixed_prices=['other', 'berry'], information_updates=False,
                  objective='plain revenue at zero marginal cost', max_discount=args.max_discount,
-                 gamma_retained_quantiles=[.05, .95], published_pooled_history_weights='equal',
+                 gamma_retained_quantiles=retained_quantiles, published_pooled_history_weights='equal',
                  fitted_history_counts={'no yogurt':audit['initial_outside'], 'yogurt':audit['initial_inside']},
                  flavor_mapping_sha256=mapping_hash,
                  category_estimate_sha256=hashlib.sha256((args.category_results/'point_estimates.csv').read_bytes()).hexdigest(),

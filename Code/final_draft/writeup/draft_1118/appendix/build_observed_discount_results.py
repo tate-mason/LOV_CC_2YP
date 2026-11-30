@@ -96,24 +96,32 @@ def write_wtp(output, estimates, *, title=None):
     write_table(output, 'implied_wtp', rows, note, title=title)
 
 
-def plot_gamma(mean, sd, output, *, title='Controlled demand fit'):
-    cuts = norm.ppf(np.linspace(.05, .95, 6), mean, sd)
-    for trimmed in (False, True):
+def plot_gamma(mean, sd, output, *, title='Controlled demand fit', retain_full_distribution=False):
+    central = (.0005, .9995)
+    retained = (0., 1.) if retain_full_distribution else (.05, .95)
+    percentiles = np.linspace(*retained, 6)
+    if retain_full_distribution:
+        percentiles[[0, -1]] = central  # Finite display limits; pricing includes the tails.
+    cuts = norm.ppf(percentiles, mean, sd)
+    shaded_title = ' · no trimming' if retain_full_distribution else ' · central 90%'
+    for shaded in (False, True):
         fig, ax = plt.subplots(figsize=(7.6, 3.4), layout='constrained')
-        edges = cuts if trimmed else norm.ppf([.0005, .9995], mean, sd)
+        edges = cuts if shaded else norm.ppf(central, mean, sd)
         x = np.linspace(edges[0], edges[-1], 600)
-        ax.plot(x, norm.pdf(x, mean, sd) / (.90 if trimmed else 1), color='#254B62')
-        if trimmed:
+        normalizer = .90 if shaded and not retain_full_distribution else 1.
+        ax.plot(x, norm.pdf(x, mean, sd) / normalizer, color='#254B62')
+        if shaded:
             for i, (lo, hi) in enumerate(zip(cuts[:-1], cuts[1:])):
                 segment = np.linspace(lo, hi, 100)
-                ax.fill_between(segment, norm.pdf(segment, mean, sd)/.90,
+                ax.fill_between(segment, norm.pdf(segment, mean, sd)/normalizer,
                                 color='#749EAF', alpha=.30 if i % 2 else .52)
                 ax.text((lo+hi)/2, .012, f'Q{i+1}', ha='center', va='bottom')
         ax.axvline(0., color='0.45', ls='--', lw=.8)
         ax.set(xlabel=r'Switching utility $\gamma_i$', ylabel='Density',
-               title=title + (' · central 90%' if trimmed else ''))
+               title=title + (shaded_title if shaded else ''))
         ax.set_ylim(bottom=0)
-        save(fig, output, 'trimmed-distribution' if trimmed else 'raw-distribution')
+        stem = 'untrimmed-distribution' if retain_full_distribution else 'trimmed-distribution'
+        save(fig, output, stem if shaded else 'raw-distribution')
 
 
 def plot_prices(discounts, output):

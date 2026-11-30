@@ -382,7 +382,7 @@ In my estimation sample, I subset to single-person households to separate switch
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.67\textheight, keepaspectratio]{assets/category_f276557/flavor_shares.pdf}
+  \includegraphics[width=\linewidth,height=0.67\textheight, keepaspectratio]{assets/plain_only_20261130/flavor_shares.pdf}
   \caption{Overall flavor shares of household consumption basket}
   \label{fig:flavor-shares}
 \end{figure}
@@ -391,7 +391,7 @@ Figure \ref{fig:flavor-shares} shows the large variety of flavors which are cons
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.67\textheight, keepaspectratio]{assets/category_f276557/flavor_hhi_histogram.pdf}
+  \includegraphics[width=\linewidth,height=0.67\textheight, keepaspectratio]{assets/plain_only_20261130/flavor_hhi_histogram.pdf}
   \caption{Household flavor concentration}
   \label{fig:flavor-hhi}
 \end{figure}
@@ -402,7 +402,7 @@ The distribution of consumption basket concentration is presented in figure \ref
 \input{../1108_writeup/assets/results/summary_statistics/full_panel_vs_yogurt.tex}
 \label{tab:summ-stat}
 \fi
-\input{assets/category_f276557/full_panel_vs_yogurt.tex}
+\input{assets/plain_only_20261130/full_panel_vs_yogurt.tex}
 \FloatBarrier
 
 CHECK THIS TABLE FOR VALIDITY MAY BE OLD
@@ -410,7 +410,7 @@ Table \ref{tab:summ-stat} compares the full population of single-person househol
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{assets/category_f276557/aggregated_flavors/flavor_transitions.pdf}
+  \includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf}
   \caption{Flavor switching paths (aggregated flavor categories)}
   \label{fig:flavor-heat}
 \end{figure}
@@ -549,7 +549,7 @@ Because the consumer makes multiple consumption decisions within a week, I assum
 \section{Results}
 \label{sec:results}
 
-\input{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/demand-estimates.tex}
+\input{assets/plain_only_20261130/demand-estimates.tex}
 
 Table~\ref{tab:demand-estimates} reports estimates for 15,752 households and 2,034,618 household-weeks. The estimated switching coefficient has a mean of $-0.84$ and a standard deviation of $2.04$. On average, consumers derive less utility from a flavor that was less represented in the previous basket.
 
@@ -561,13 +561,13 @@ The marginal willingness to pay for a utility term $\theta\in\{\beta_j,\gamma_i\
   \frac{\theta_i}{|\alpha_i|}.
 \end{align}
 
-\input{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/implied_wtp.tex}
+\input{assets/plain_only_20261130/implied_wtp.tex}
 
 Table~\ref{tab:implied-wtp} reports the fitted distribution of willingness to pay. The mean willingness to pay is negative for berry and plain relative to other yogurt. Mean willingness to pay for novelty is also negative, with substantial dispersion across households.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/raw-distribution.pdf}
+\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/plain_only_20261130/raw-distribution.pdf}
 \caption{Fitted switching-utility distribution.}
 \label{fig:gamma-distribution}
 \end{figure}
@@ -593,27 +593,27 @@ The calibration evaluates both initial histories, previously plain and previousl
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/trimmed-distribution.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/plain_only_20261130/trimmed-distribution.pdf}
   \caption{Trimmed distribution of switching types $\gamma_i$.}
 \label{fig:trimmed}
 \end{figure}
 
 Figure~\ref{fig:trimmed} shows the fitted distribution after trimming at the 5th and 95th percentiles. Under common-discount pricing, the firm observes the consumer's purchase history and knows the population distribution of switching types. Under targeted discount pricing, the firm also observes the consumer's switching quintile. Type weights remain fixed across pricing periods.
 
-\input{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/discount-summary}
+\input{assets/plain_only_20261130/discount-summary}
 
 Table 5 reports changes in consumer surplus, firm profit, and total welfare under quintile-targeted pricing relative to common-discount pricing. Targeting increases profits under both initial histories, but the effects on consumer surplus differ. Initially inside consumers experience a 3.19\% reduction in consumer surplus, while initially outside consumers experience an 11.94\% increase. Total welfare similarly declines for initially inside consumers and increases for initially outside consumers. When the two initial histories receive equal weight, targeting increases consumer surplus by 0.19\%, firm profit by 3.32\%, and total welfare by 1.84\%. However, these averages conceal considerable heterogeneity across switching-preference quintiles.
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_percentage_changes.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/plain_only_20261130/welfare_percentage_changes.pdf}
   \caption{Percentage changes in welfare under quintile-targeted discount pricing relative to common-discount pricing.}
   \label{fig:welf-comp}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_offered_prices.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/plain_only_20261130/optimal_offered_prices.pdf}
   \caption{Average offered prices in dollars under common-discount and quintile-targeted discount pricing. The dashed line marks the uniform policy's offered price for each period and purchase history. Both policies use the same observed store-week price environments and weights.}
 \label{fig:pl_price}
 \end{figure}

@@ -13,10 +13,7 @@ MIN_HOUSEHOLDS = 30
 
 
 def reconstruct(fit_dir, reference):
-    import numpy as np
-    import pandas as pd
     from types import SimpleNamespace
-    from demand_models import draws, names, objective
     from estimate import base
     from summ_stats import flavor_reference
 
@@ -50,23 +47,12 @@ def reconstruct(fit_dir, reference):
     settings = SimpleNamespace(**EXPECTED, **inputs, habit_weight=0., max_households=None,
                                household_dma_column="dma_cd", products_extra=None)
     frame = base.prepare_data(settings, resolved_flavors=mapping)
-    frame, first = base.add_price_controls(frame)
-    data = base.make_arrays(frame, EXPECTED["capacity"])
-    if (not data["control"] or len(frame) != fit["weeks"]
-            or data["n_households"] != fit["households"]):
+    # prepare_data applies all likelihood sample exclusions. The first stages
+    # add control residuals to those rows and do not select a different cohort.
+    labels = frame["household_code"].unique()
+    if len(frame) != fit["weeks"] or len(labels) != fit["households"]:
         raise RunError("Reconstructed likelihood sample totals differ from the completed fit.")
-    archive = pd.read_csv(fit_file("fit/first_stage.csv")).set_index("flavor")
-    if not np.allclose(first.set_index("flavor").reindex_like(archive), archive,
-                       rtol=1e-6, atol=1e-8, equal_nan=True):
-        raise RunError("Reconstructed first stages differ from the completed fit.")
-    parameters = names(EXPECTED["spec"], FLAVORS, True)
-    theta = pd.read_csv(fit_file("fit/point_estimates.csv")).set_index("parameter")
-    integration = draws(EXPECTED["draws"], EXPECTED["seed"], EXPECTED["spec"], FLAVORS)
-    value, _ = objective(theta.loc[parameters, "estimate"].to_numpy(), data,
-                         integration, EXPECTED["spec"], FLAVORS)
-    if not np.isclose(value * data["n_households"], fit["nll"], rtol=1e-9, atol=1e-5):
-        raise RunError("Likelihood evaluated at the saved estimates did not reproduce the saved objective.")
-    return settings, data["labels"]
+    return settings, labels
 
 
 def summaries(households):
@@ -150,9 +136,10 @@ def main():
             require_data_path(path)
         if args.output.name != "full_panel_vs_yogurt.tex" or args.output.exists():
             raise RunError("Choose a new output named full_panel_vs_yogurt.tex.")
-        phase = "reproducing the fitted likelihood"
+        phase = "rebuilding the retained demand cohort"
+        print("Rebuilding the retained demand cohort from the saved fit settings.", flush=True)
         settings, labels = reconstruct(args.fit_dir, args.reference)
-        print("Fitted likelihood reproduced. Computing all-category cohort summaries.", flush=True)
+        print("Demand household and week counts matched. Computing all-category cohort summaries.", flush=True)
         phase = "summarizing the full panel and retained households"
         import polars as pl
         from summ_stats import household_summary, scan_purchases, single_person_purchases

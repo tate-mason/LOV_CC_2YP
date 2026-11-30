@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex mason_draft"] 1795997478.2338 "mason_draft.aux" "mason_draft.bbl" "mason_draft" 1795998154.42977 0
+["bibtex mason_draft"] 1795999171.58465 "mason_draft.aux" "mason_draft.bbl" "mason_draft" 1795999173.14829 0
   "./final_bib/final_bib.bib" 1795987467.02792 43258 52115515e45e5e3ef85e87536c6373ca ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/economic/aer.bst" 1389482635 26812 2ae6e48450a8c17a93d98067b7084a7a ""
-  "mason_draft.aux" 1795998154.12951 14266 01b5f8abfda289ebc0cf09522409914b "pdflatex"
+  "mason_draft.aux" 1795999172.83911 14266 e3f1afb055f5fd5116214f8cff0de98d "pdflatex"
   (generated)
   "mason_draft.bbl"
   "mason_draft.blg"
   (rewritten before read)
-["pdflatex"] 1795998152.98773 "mason_draft.tex" "mason_draft.pdf" "mason_draft" 1795998154.42994 0
+["pdflatex"] 1795999171.68951 "mason_draft.tex" "mason_draft.pdf" "mason_draft" 1795999173.14845 0
   "../1108_writeup/assets/results/summary_statistics/aggregated_flavors/flavor_transitions.pdf" 1795985276.19331 17363 3083f0e3ef674041dae40ec7452abb36 ""
   "../1108_writeup/assets/results/summary_statistics/flavor_hhi_histogram.pdf" 1795985276.19341 14796 2dd2921f00af7163c5d88f3a686e2494 ""
   "../1108_writeup/assets/results/summary_statistics/flavor_shares.pdf" 1795985276.19348 16808 4f36e5308c1f7949fb5f68caeb2cdbb8 ""
@@ -190,10 +190,10 @@
   "assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_percentage_changes.pdf" 1795986336.84757 17190 995d3ce1b82162f6d0729f22a462a25e ""
   "assets/pricing_comparison/theory-prices.pdf" 1795985276.20698 18802 253c767832ada1bb9505167bd0ee761e ""
   "assets/pricing_comparison/theory-welfare.pdf" 1795985276.2071 20556 59560f95fb1248424b80aa02df75d865 ""
-  "mason_draft.aux" 1795998154.12951 14266 01b5f8abfda289ebc0cf09522409914b "pdflatex"
-  "mason_draft.bbl" 1795997478.3404 3988 ce8bca01ffa50c0745f0da1302382d5c "bibtex mason_draft"
-  "mason_draft.out" 1795998154.1325 3588 940a6e75de7c98018cf59c85fd0e6ac1 "pdflatex"
-  "mason_draft.tex" 1795998151.95189 51245 f502215dbeebf28980cb18eb059d3b14 ""
+  "mason_draft.aux" 1795999172.83911 14266 e3f1afb055f5fd5116214f8cff0de98d "pdflatex"
+  "mason_draft.bbl" 1795999171.68667 3988 ce8bca01ffa50c0745f0da1302382d5c "bibtex mason_draft"
+  "mason_draft.out" 1795999172.84207 3588 940a6e75de7c98018cf59c85fd0e6ac1 "pdflatex"
+  "mason_draft.tex" 1795999169.02538 51409 ab41af7ce8f4a9c813120b18dfa8aacf ""
   (generated)
   "mason_draft.aux"
   "mason_draft.log"

@@ -1,0 +1,5 @@
+stage,households,purchase_lines,household_weeks
+All-category panel with single-person records,37827,128522558,5931272
+Matched yogurt before positive-price filter,18950,689457,286492
+Matched yogurt with positive finite prices,18950,689457,286492
+Matched yogurt after two-purchase-week rule,15106,682040,282648

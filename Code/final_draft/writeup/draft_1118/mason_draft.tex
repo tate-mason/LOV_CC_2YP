@@ -121,7 +121,7 @@ Estimation of switching preferences has primarily been a marketing exercise. \ci
 
 Learning is another channel which can influence switching. In the advertising literature, \citet{erdem_decision-making_1996} model information diffusion through advertising as a channel by which consumers learn about brand attributes and reduce uncertainty. \citet{ackerberg_empirically_2001} studies how prestige effects of advertising encourage consumption decisions.
 
-I contribute to these literatures by implementing a mechanism by which consumers can either experience utility or disutility for product switching, which faces different consequences depending on their current consumption state thereby influencing dynamic pricing decisions. Further, I compare the welfare effects of targeted and uniform pricing schemes using these mechanisms. I follow the \citet{lattin_model_1987} design, but allow for multi-product baskets as in \citet{dube_multiple_2004}. I contribute by estimating preferences for novelty in consumption basket shares rather than single product or optimal quantities of goods. Further, my construction of switching is a continuous measure of switching in previous consumption shares with persistent heterogeneity in preferences for switching.
+I contribute to these literatures in two ways. First, building on \citet{lattin_model_1987} and \citet{dube_multiple_2004}, I estimate heterogeneous preferences for product switching using a continuous measure of novelty based on previous consumption basket shares. This allows consumers to experience either utility or disutility from choosing products which were less represented in their previous basket, while accounting for persistent heterogeneity in these preferences. Second, I examine how switching preferences interact with purchase histories to influence dynamic pricing incentives. By comparing pricing under observed and unobserved switching types, I characterize how this information about consumer preferences impacts optimal prices, firm profits, and consumer welfare. Collectively, these exercises connect heterogeneous preferences for switching to the distributional consequences of history-dependent price discrimination. 
 
 
 % ============================================================
@@ -268,12 +268,12 @@ From equation \ref{eq:pi-gamma}, profit will display different responses to chan
 For each purchase path $(h_0,h_1)\in\{(0,0),(0,j),(j,j),(j,0)\}$ such that $p_2^*(h_1)\ne0$,
 
 \begin{align}
-  R(h_0,h_1)&=\frac{p_1^*(h_0)}{p_2^*(h_1)}, \label{eq:p-ratio-raw} \\
+  R(h_0,h_1)&=\frac{p_1^*(h_0)}{p_2^*(h_1)}, \label{eq:p-ratio} \\
  \frac{dR(h_0,h_1)}{d\gamma} &=\frac{p_2^*(h_1)\frac{dp_1^*(h_0)}{d\gamma}-p_1^*(h_0)\frac{dp_2^*(h_1)}{d\gamma}}{[p_2^*(h_1)]^2}
-  \label{eq:p-ratio}
+  \label{eq:p-ratio-der}
 \end{align}
 
-Equation \ref{eq:p-ratio-raw} describes the change in relative timing of pricing responses as $\gamma$ changes. If $R>1$ the firm has higher period-one prices relative to period-two, if $R<1$, period-one prices were lower relative to period-two, and if $R=1$ prices were equal across periods. Consider the consumption path $(0,j)$, representing an initially outside consumer who purchased inside in period-one. From equation \ref{eq:p1-gamma}, period-one price will increase while \ref{eq:p2-gamma} shows prices will decrease with $\gamma$. Therefore, for any $p_1^*, \ p_2^* > 0$, $R$ increases with $\gamma$, implying consumers are priced higher in the first period relative to the second period as $\gamma$ increases.
+Equation \ref{eq:p-ratio-der} describes the change in relative timing of pricing responses as $\gamma$ changes. If $R>1$ the firm has higher period-one prices relative to period-two, if $R<1$, period-one prices were lower relative to period-two, and if $R=1$ prices were equal across periods. Consider the consumption path $(0,j)$, representing an initially outside consumer who purchased inside in period-one. From equation \ref{eq:p1-gamma}, period-one price will increase while \ref{eq:p2-gamma} shows prices will decrease with $\gamma$. Therefore, for any $p_1^*, \ p_2^* > 0$, $R$ increases with $\gamma$, implying consumers are priced higher in the first period relative to the second period as $\gamma$ increases.
 
 \subsection{Numerical Supply Results}
 The benchmark uses $\beta=2$, $\alpha=-1$, and zero marginal cost. All offers are optimized over nonnegative prices.
@@ -294,7 +294,7 @@ Figure \ref{fig:supply-prices} visualizes the relationship between optimal per-p
 \label{fig:supply-history-profit}
 \end{figure}
 
-Figure~\ref{fig:supply-history-profit} illustrates how profitability varies with switching preferences and realized purchase histories. For switching-averse consumers, profits are highest following consecutive inside purchases, exhibiting the value of retaining consumers who prefer repeated consumption. Alternatively, consumers with positive switching preferences yield positive profits following an outside period one purchase. These consumers become more profitable as switching to the inside good in the terminal period provides positive utility. The differences in profit responses illustrates the importance of the continuation-profit term in the first-period pricing decision. Switching-averse consumers are beneficial to retain, while novelty-seeking consumers make the outside state more profitable in the first period. Switching preferences alter both the profitability of indiviual purchase histories as well as the firm's incentive to influence future consumption states. 
+Figure~\ref{fig:supply-history-profit} illustrates how profitability varies with switching preferences and realized purchase histories. For switching-averse consumers, profits are highest following consecutive inside purchases, exhibiting the value of retaining consumers who prefer repeated consumption. Alternatively, consumers with positive switching preferences provide conditional profitability  increases following an outside period one purchase. These consumers become more profitable as switching to the inside good in the terminal period provides positive utility. The differences in profit responses illustrates the importance of the continuation-profit term in the first-period pricing decision. Switching-averse consumers are beneficial to retain, while novelty-seeking consumers make the outside state more profitable in the first period. Switching preferences alter both the profitability of indiviual purchase histories as well as the firm's incentive to influence future consumption states. 
 
 \begin{figure}[htbp]
 \centering

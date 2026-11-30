@@ -321,13 +321,12 @@ def read_flavors(path, products_extra=None):
                 f"Flavor recovery source not found: {products_extra}; using CSV reference only.",
                 flush=True,
             )
-    text = frame["flavor_descr"].fillna("")
-    if "product_descr" in frame.columns:
-        text = text + " " + frame["product_descr"].fillna("")
-    text = text.str.lower()
     from flavor_specs import classify_descriptor
     specification = "five" if len(FLAVORS) == 5 else "three"
-    frame["flavor"] = text.map(lambda value: classify_descriptor(value, specification))
+    descriptors = frame["flavor_descr"].fillna("")
+    products = frame.get("product_descr", pd.Series("", index=frame.index)).fillna("")
+    frame["flavor"] = [classify_descriptor(label, specification, product)
+                       for label, product in zip(descriptors, products)]
     # Match summ_stats: retain missing labels and use the first CSV row per UPC.
     conflicts = (frame.groupby("upc")["flavor"].nunique() > 1).sum()
     if conflicts:

@@ -10,6 +10,8 @@ import sys as _policy_sys
 _policy_root = next(p for p in _PolicyPath(__file__).resolve().parents if (p / "Code/privacy/server_data_policy.py").is_file())
 _policy_sys.path.insert(0, str(_policy_root / "Code/privacy"))
 from server_data_policy import server_only, require_server
+_policy_sys.path.insert(0, str(_policy_root / "Code/final_simple"))
+from flavor_specs import classification_expression
 
 from pathlib import Path
 import argparse
@@ -352,17 +354,13 @@ def flavor_reference(path, detailed=False, output=None, *, audit=False):
     frame = frame.with_columns(normalized_upc_expr())
     if frame.select((pl.col("upc").is_null() | (pl.col("upc") == "")).any()).collect(engine="streaming").item():
         raise ValueError(f"{path}: flavor reference contains missing UPCs.")
-    text = pl.col("flavor_descr").fill_null("")
-    if "product_descr" in names:
-        text = text + pl.lit(" ") + pl.col("product_descr").fill_null("")
-    text = text.str.to_lowercase()
+    descriptor = pl.col("flavor_descr").fill_null("").str.to_lowercase().str.strip_chars()
+    descriptor = descriptor.str.replace_all(r"\s+", " ")
     if detailed:
-        flavor = (pl.col("flavor_descr").fill_null("").str.to_lowercase().str.strip_chars()
-                  .str.replace_all(r"\s+", " ").replace({"": "unknown", "unflavored": "plain"}))
+        flavor = descriptor.replace({"": "unknown", "unflavored": "plain"})
     else:
-        flavor = (pl.when(text.str.contains("plain|unflavored")).then(pl.lit("plain"))
-                  .when(text.str.contains("berry|straw|blue|rasp|black|cran|cherry|wildberry"))
-                  .then(pl.lit("berry")).otherwise(pl.lit("other")))
+        product = pl.col("product_descr") if "product_descr" in names else None
+        flavor = classification_expression(descriptor, product_description=product)
     frame = frame.with_columns(flavor.alias("flavor"))
     conflicting = frame.group_by("upc").agg(pl.col("flavor").n_unique().alias("n")).filter(pl.col("n") > 1)
     count = conflicting.select(pl.len()).collect(engine="streaming").item()

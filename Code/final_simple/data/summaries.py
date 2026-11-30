@@ -388,15 +388,12 @@ def flavor_reference(path, detailed=False, output=None, flavor_spec="three"):
     frame = frame.with_columns(normalized_upc_expr())
     if frame.select((pl.col("upc").is_null() | (pl.col("upc") == "")).any()).collect(engine="streaming").item():
         raise ValueError(f"{path}: flavor reference contains missing UPCs.")
-    text = pl.col("flavor_descr").fill_null("")
-    if "product_descr" in names:
-        text = text + pl.lit(" ") + pl.col("product_descr").fill_null("")
-    text = text.str.to_lowercase()
     if detailed:
         flavor = (pl.col("flavor_descr").fill_null("").str.to_lowercase().str.strip_chars()
                   .str.replace_all(r"\s+", " ").replace({"": "unknown", "unflavored": "plain"}))
     else:
-        flavor = classification_expression(text, flavor_spec)
+        product = pl.col("product_descr") if "product_descr" in names else None
+        flavor = classification_expression(pl.col("flavor_descr"), flavor_spec, product)
     frame = frame.with_columns(flavor.alias("flavor"))
     conflicting = frame.group_by("upc").agg(pl.col("flavor").n_unique().alias("n")).filter(pl.col("n") > 1)
     count = conflicting.select(pl.len()).collect(engine="streaming").item()

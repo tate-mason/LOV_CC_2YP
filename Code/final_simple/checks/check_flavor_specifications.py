@@ -31,6 +31,22 @@ assert classify_descriptor('vanilla','three')=='other'
 assert classify_descriptor('strawberry cheesecake','three')=='berry'
 assert classify_descriptor('peach','three')=='other'
 
+three_cases = [
+    ('st', '', 'berry'), ('bb patch', '', 'berry'), ('bb path', '', 'berry'),
+    ('st&bn', '', 'berry'), ('rby cheesecake', '', 'berry'), ('plain/bb acai', '', 'berry'),
+    ('strb parfait smoothie', '', 'berry'), ('black forest cak', '', 'berry'),
+    ('berries n cream', '', 'berry'), ('it+0% fat plusmx-bry smoothie', '', 'berry'),
+    ('cherry', '', 'berry'), ('pomegranate', '', 'other'), ('açaí', '', 'other'),
+    ('goji', '', 'other'), ('rhubarb', '', 'other'), ('st rhubarb', '', 'berry'),
+    ('unknown', 'blueberry yogurt', 'berry'), ('vanilla', 'ST 6 ounce', 'other'),
+    ('plain', '', 'plain'), ('pln', '', 'plain'), ('banana', '', 'other'),
+    ('blue label vanilla', '', 'other'), ('stew', '', 'other'),
+]
+for descriptor, product, expected in three_cases:
+    assert classify_descriptor(descriptor, 'three', product) == expected
+    observed = pl.select(classification_expression(pl.lit(descriptor), 'three', pl.lit(product))).item()
+    assert observed == expected, (descriptor, product, observed)
+
 est=module('expanded_estimation',base/'demand/estimation.py')
 price=module('expanded_split_pricing',base/'demand/split_pricing.py')
 # Aggregate multinomial counts for two abstract choice sets. No purchase histories

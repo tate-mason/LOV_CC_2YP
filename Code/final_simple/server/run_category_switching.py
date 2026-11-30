@@ -135,8 +135,11 @@ def run(args):
     if fit.get('spec') != 'novelty_only' or fit.get('habit') is not False:
         raise ValueError('Use the prior novelty_only fit as the input/provenance source.')
     saved = dict(fit['settings'])
+    if (args.sample is None) != (args.flavors is None):
+        raise ValueError('Pass the rebuilt sample and its flavor mapping together.')
     for key in ['sample', 'panel', 'flavors']:
-        saved[key] = Path(saved[key]); require_data_path(saved[key])
+        saved[key] = getattr(args, key) or Path(saved[key])
+        require_data_path(saved[key])
     if args.output.exists():
         raise FileExistsError('Output already exists; use a new directory.')
     args.output.mkdir(parents=True)
@@ -204,6 +207,7 @@ def run(args):
             category_history='yogurt versus no yogurt, not flavor switching',
             price_control=False,observation_unit='observed shopping week',learning=False,
             population_distribution_same_across_initial_states=True,
+            refit_on_rebuilt_sample=args.sample is not None,
             input_parameter_sha256=hashlib.sha256((args.fit_dir/'point_estimates.csv').read_bytes()).hexdigest()),indent=2)+'\n')
         if table.at_bound.any():
             raise RuntimeError('New fit has boundary parameters. Estimates saved; pricing withheld for review.')
@@ -228,6 +232,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fit-dir',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--sample', type=Path, help='Rebuilt matched sample; the prior fit supplies starting values.')
+    parser.add_argument('--flavors', type=Path, help='Resolved flavor mapping from the same rebuild.')
+    parser.add_argument('--panel', type=Path, help='Full shopping panel corresponding to the rebuilt sample.')
     parser.add_argument('--previous-results',type=Path)
     parser.add_argument('--quick-draws',type=int,default=32)
     parser.add_argument('--draws',type=int,default=128)

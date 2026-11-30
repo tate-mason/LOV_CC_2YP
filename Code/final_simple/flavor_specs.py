@@ -6,8 +6,20 @@ SPECIFICATIONS = {
     'five': ['other', 'berry', 'plain', 'other_fruits', 'desserts'],
 }
 PLAIN = r'plain|unflavored'
-# Preserve the original three-group berry rule exactly.
-BERRY = r'berry|straw|blue|rasp|black|cran|cherry|wildberry'
+# Berry blends and berry-flavored desserts belong in berry in the three-group model.
+# Short catalog codes are descriptor-only: e.g. ST in generic product text is ambiguous.
+BERRY = (r'berr(?:y|ies)|cherr(?:y|ies|i|[ -]jub|\b)|black\s+forest|'
+         r'straw[ -]*ber|blue[ -]*ber|black[ -]*ber|rasp[ -]*ber|cran[ -]*ber|'
+         r'currants?|'
+         r'juneber|serviceber|loganber|mulber|elderber|bilber|boysenber|'
+         r'marionber|huckleber|cloudber|lingonber|'
+         r'\b(?:strawb|strawbry|strawbrry|strwbry|bluebry|raspbry|cranbry|'
+         r'blkbry|blackbry|chrry|cher|cheri)\b')
+BERRY_CODES = (r'\b(?:st|stb|strb|strw|strwb|bb|bbp|wbb|blub|blby|rby|rbs|rasp|'
+               r'blkby|crby|cran|chjb|mx[ -]?bry|bry|berr|berrs|melonber)\b|'
+               r'\b(?:plus|0pct)(?:strb|strawb|mx[ -]?bry|rby)\b|'
+               r'\b(?:ic\s+str|ions\s+chch)\b')
+PLAIN_CODE = r'\bpln\b'
 EXPANDED_BERRY = r'berr(?:y|ies)|straw|blue|rasp|cran'
 DESSERT = (r'vanilla|chocolat|\bpie\b|cheesecake|cake|cookie|cookies|brownie|'
            r'pudding|custard|caramel|toffee|butterscotch|fudge|tiramisu|'
@@ -29,29 +41,43 @@ def categories(specification='three'):
         raise ValueError('Unknown flavor specification: '+str(specification)) from None
 
 
-def classify_descriptor(text, specification='three'):
-    """Classify a descriptor; dessert beats fruit, plain retains first priority."""
+def classify_descriptor(text, specification='three', product_description=''):
+    """Classify a flavor descriptor, with product text as supporting evidence."""
     categories(specification)
-    text = str(text or '').lower()
+    descriptor = str(text or '').lower()
+    text = descriptor + ' ' + str(product_description or '').lower()
+    if specification == 'three':
+        if re.search(BERRY, text) or re.search(BERRY_CODES, descriptor):
+            return 'berry'
+        if re.search(PLAIN, text) or re.search(PLAIN_CODE, descriptor):
+            return 'plain'
+        return 'other'
     if re.search(PLAIN, text):
         return 'plain'
-    if specification == 'five' and re.search(DESSERT, text):
+    if re.search(DESSERT, text):
         return 'desserts'
-    if re.search(BERRY if specification == 'three' else EXPANDED_BERRY, text):
+    if re.search(EXPANDED_BERRY, text):
         return 'berry'
-    if specification == 'five' and re.search(OTHER_FRUIT, text):
+    if re.search(OTHER_FRUIT, text):
         return 'other_fruits'
     return 'other'
 
 
-def classification_expression(text, specification='three'):
+def classification_expression(text, specification='three', product_description=None):
     """Equivalent Polars expression for server-side reference classification."""
     import polars as pl
     categories(specification)
-    expression = pl.when(text.str.contains(PLAIN)).then(pl.lit('plain'))
-    if specification == 'five':
-        expression = expression.when(text.str.contains(DESSERT)).then(pl.lit('desserts'))
-    expression = expression.when(text.str.contains(BERRY if specification == 'three' else EXPANDED_BERRY)).then(pl.lit('berry'))
-    if specification == 'five':
-        expression = expression.when(text.str.contains(OTHER_FRUIT)).then(pl.lit('other_fruits'))
-    return expression.otherwise(pl.lit('other'))
+    descriptor = text.fill_null('').str.to_lowercase()
+    text = descriptor
+    if product_description is not None:
+        text = descriptor + pl.lit(' ') + product_description.fill_null('').str.to_lowercase()
+    if specification == 'three':
+        berry = text.str.contains(BERRY) | descriptor.str.contains(BERRY_CODES)
+        plain = text.str.contains(PLAIN) | descriptor.str.contains(PLAIN_CODE)
+        return (pl.when(berry).then(pl.lit('berry'))
+                .when(plain).then(pl.lit('plain')).otherwise(pl.lit('other')))
+    return (pl.when(text.str.contains(PLAIN)).then(pl.lit('plain'))
+            .when(text.str.contains(DESSERT)).then(pl.lit('desserts'))
+            .when(text.str.contains(EXPANDED_BERRY)).then(pl.lit('berry'))
+            .when(text.str.contains(OTHER_FRUIT)).then(pl.lit('other_fruits'))
+            .otherwise(pl.lit('other')))

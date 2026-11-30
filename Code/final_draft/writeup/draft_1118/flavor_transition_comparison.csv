@@ -1,0 +1,11 @@
+row_type,previous_flavor,current_flavor,old_pair_count,corrected_pair_count,old_starting_flavor_total,corrected_starting_flavor_total,old_row_percent_rounded,corrected_row_percent_rounded,change_pp_from_rounded_values,status
+cell,plain,plain,,,,,80,83,3,Displayed shares verified; paired counts and row denominators were not exported
+cell,plain,berry,,,,,2,7,5,Displayed shares verified; paired counts and row denominators were not exported
+cell,plain,other,,,,,18,10,-8,Displayed shares verified; paired counts and row denominators were not exported
+cell,berry,plain,,,,,2,2,0,Displayed shares verified; paired counts and row denominators were not exported
+cell,berry,berry,,,,,53,80,27,Displayed shares verified; paired counts and row denominators were not exported
+cell,berry,other,,,,,45,18,-27,Displayed shares verified; paired counts and row denominators were not exported
+cell,other,plain,,,,,2,2,0,Displayed shares verified; paired counts and row denominators were not exported
+cell,other,berry,,,,,6,21,15,Displayed shares verified; paired counts and row denominators were not exported
+cell,other,other,,,,,92,76,-16,Displayed shares verified; paired counts and row denominators were not exported
+eligible_total,all,all,,40382,,,,,,Corrected count from exported grouped yogurt dynamics table; old total unavailable

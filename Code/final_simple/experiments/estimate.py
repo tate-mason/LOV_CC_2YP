@@ -18,7 +18,7 @@ from demand_models import SPECS, names, draws, objective, alpha_moments
 
 
 @server_only
-def run(args):
+def run(args, *, resolved_flavors=None, validate_inputs=None, diagnostics=None):
     for path in [args.sample, args.flavors, args.output]:
         require_data_path(path)
     if args.panel is not None:
@@ -34,7 +34,7 @@ def run(args):
         stock_measure=base.DEFAULT_STOCK_MEASURE, stock_retention=base.DEFAULT_STOCK_RETENTION)
     # Price controls are reconstructed in memory; no research inputs are exported.
     settings.price_instrument = args.price_instrument = base.DEFAULT_PRICE_INSTRUMENT
-    frame = base.prepare_data(settings)
+    frame = base.prepare_data(settings, resolved_flavors=resolved_flavors)
     first_stage = None
     if not args.no_price_control:
         if getattr(args, "quarter_week_of_quarter_fe", False):
@@ -45,6 +45,8 @@ def run(args):
                   flush=True)
         frame, first_stage = base.add_price_controls(frame)
     data = base.make_arrays(frame, args.capacity)
+    if validate_inputs is not None:
+        validate_inputs(frame, data, first_stage)
     parameters = names(args.spec, flavors, data['control'])
     integration = draws(args.draws, args.seed, args.spec, flavors)
     bounds = [(0., 3.) if n.startswith('sd_') else (-6., 3.) if n == 'mu_log_minus_alpha' else (-20., 20.) for n in parameters]
@@ -83,6 +85,12 @@ def run(args):
         gamma='heterogeneous normal novelty', inference=inference,
         settings={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()})
     (args.output/'fit.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    if diagnostics is not None:
+        diagnostics.update(message=str(best.message), starts=[
+            dict(converged=bool(f.success), status=int(f.status), message=str(f.message),
+                 iterations=int(f.nit), evaluations=int(f.nfev),
+                 nll=float(f.fun*data['n_households']))
+            for f in fits])
 
 
 if __name__ == '__main__':

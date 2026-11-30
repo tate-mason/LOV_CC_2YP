@@ -373,7 +373,7 @@ def add_within_flavor_instruments(weekly, market_prices):
 # Build one row per household-week. Counts come from all stores; prices use the exposure
 # store. History is built before unusable weeks are removed.
 @server_only
-def prepare_data(settings, initial_state_collector=None):
+def prepare_data(settings, initial_state_collector=None, *, resolved_flavors=None):
     """Use only the merged purchase table, including its existing prices.
 
     Each flavor's instrument averages same-week price means from other DMAs,
@@ -389,7 +389,12 @@ def prepare_data(settings, initial_state_collector=None):
     if "household_size" not in names:
         raise ValueError("Estimation requires household_size to restrict purchases to single-person households.")
     base = base.filter(pl.col("panel_year").is_between(settings.first_year, settings.last_year))
-    if "flavor" not in names:
+    if resolved_flavors is not None:
+        if "flavor" in names:
+            base = base.drop("flavor")
+        base = base.with_columns(normalized_upc_expr()).join(
+            resolved_flavors.lazy(), on="upc", how="left", validate="m:1")
+    elif "flavor" not in names:
         products_extra = getattr(settings, "products_extra", None) or DATA_DIR / "RMS/combined/products_extra.parquet"
         flavor = read_flavors(settings.flavors, products_extra)
         base = base.with_columns(normalized_upc_expr()).join(pl.from_pandas(flavor).lazy(), on="upc", how="left")
@@ -406,6 +411,10 @@ def prepare_data(settings, initial_state_collector=None):
     base = base.select(columns).with_columns(
         pl.col("purchase_date").cast(pl.String).str.slice(0, 10).str.to_date())
     base = base.filter(pl.col("price").is_finite() & (pl.col("price") > 0))
+    if resolved_flavors is not None and base.select(
+        (~pl.col("flavor").is_in(FLAVORS)).fill_null(True).any()
+    ).collect(engine="streaming").item():
+        raise ValueError("Corrected mapping does not cover the original eligible quote universe.")
     base = base.with_columns((pl.col("purchase_date") + pl.duration(
         days=(6 - pl.col("purchase_date").dt.weekday()) % 7)).alias("week"))
     # Keep the full merged table for prices/IVs, even in a household-limited run.

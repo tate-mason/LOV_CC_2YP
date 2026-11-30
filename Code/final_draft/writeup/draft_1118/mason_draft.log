@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  30 NOV 2026 08:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  30 NOV 2026 11:47
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -620,70 +620,69 @@ File: assets/pricing_comparison/theory-welfare.pdf Graphic file (type pdf)
 Package pdftex.def Info: assets/pricing_comparison/theory-welfare.pdf  used on input line 361.
 (pdftex.def)             Requested size: 469.76093pt x 271.15121pt.
  [12 <./assets/pricing_comparison/theory-prices.pdf>] [13 <./assets/pricing_comparison/theory-welfare.pdf>]
-<yogurt_overnight_results.71RAI1/summary/flavor_shares.pdf, id=497, 505.89pt x 361.35pt>
-File: yogurt_overnight_results.71RAI1/summary/flavor_shares.pdf Graphic file (type pdf)
-<use yogurt_overnight_results.71RAI1/summary/flavor_shares.pdf>
-Package pdftex.def Info: yogurt_overnight_results.71RAI1/summary/flavor_shares.pdf  used on input line 385.
+<assets/plain_only_20261130/flavor_shares.pdf, id=497, 505.89pt x 361.35pt>
+File: assets/plain_only_20261130/flavor_shares.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/flavor_shares.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/flavor_shares.pdf  used on input line 385.
 (pdftex.def)             Requested size: 469.76265pt x 335.54477pt.
-<yogurt_overnight_results.71RAI1/summary/flavor_hhi_histogram.pdf, id=499, 505.89pt x 361.35pt>
-File: yogurt_overnight_results.71RAI1/summary/flavor_hhi_histogram.pdf Graphic file (type pdf)
-<use yogurt_overnight_results.71RAI1/summary/flavor_hhi_histogram.pdf>
-Package pdftex.def Info: yogurt_overnight_results.71RAI1/summary/flavor_hhi_histogram.pdf  used on input line 394.
+<assets/plain_only_20261130/flavor_hhi_histogram.pdf, id=499, 505.89pt x 361.35pt>
+File: assets/plain_only_20261130/flavor_hhi_histogram.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/flavor_hhi_histogram.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/flavor_hhi_histogram.pdf  used on input line 394.
 (pdftex.def)             Requested size: 469.76265pt x 335.54477pt.
- (../1108_writeup/assets/results/summary_statistics/full_panel_vs_yogurt.tex) [14] [15{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./yogurt_overnight_results.71RAI1/summary/flavor_shares.pdf>] [16 <./yogurt_overnight_results.71RAI1/summary/flavor_hhi_histogram.pdf>]
-<yogurt_overnight_results.71RAI1/summary/aggregated_flavors/flavor_transitions.pdf, id=603, 433.62pt x 433.62pt>
-File: yogurt_overnight_results.71RAI1/summary/aggregated_flavors/flavor_transitions.pdf Graphic file (type pdf)
-<use yogurt_overnight_results.71RAI1/summary/aggregated_flavors/flavor_transitions.pdf>
-Package pdftex.def Info: yogurt_overnight_results.71RAI1/summary/aggregated_flavors/flavor_transitions.pdf  used on input line 410.
+ (./assets/plain_only_20261130/full_panel_vs_yogurt.tex) [14] [15 <./assets/plain_only_20261130/flavor_shares.pdf>] [16 <./assets/plain_only_20261130/flavor_hhi_histogram.pdf>]
+<assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf, id=601, 433.62pt x 433.62pt>
+File: assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf  used on input line 413.
 (pdftex.def)             Requested size: 435.80899pt x 435.80899pt.
- [17 <./yogurt_overnight_results.71RAI1/summary/aggregated_flavors/flavor_transitions.pdf>] [18] [19] (./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/first-stage.tex) [20] [21] (./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/demand-estimates.tex) (./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/implied_wtp.tex)
-<assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/raw-distribution.pdf, id=710, 557.68304pt x 254.14902pt>
-File: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/raw-distribution.pdf Graphic file (type pdf)
-<use assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/raw-distribution.pdf>
-Package pdftex.def Info: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/raw-distribution.pdf  used on input line 567.
+ [17 <./assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf>] [18] [19] (./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/first-stage.tex) [20] [21] (./assets/plain_only_20261130/demand-estimates.tex) (./assets/plain_only_20261130/implied_wtp.tex)
+<assets/plain_only_20261130/raw-distribution.pdf, id=709, 557.68304pt x 254.14902pt>
+File: assets/plain_only_20261130/raw-distribution.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/raw-distribution.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/raw-distribution.pdf  used on input line 570.
 (pdftex.def)             Requested size: 469.76953pt x 214.0848pt.
- [22]
-LaTeX Font Info:    Trying to load font information for U+bbm on input line 585.
+ [22] [23{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./assets/plain_only_20261130/raw-distribution.pdf>]
+LaTeX Font Info:    Trying to load font information for U+bbm on input line 588.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
 File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
-) [23 <./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/raw-distribution.pdf>]
-<assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/trimmed-distribution.pdf, id=776, 557.68304pt x 254.14902pt>
-File: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/trimmed-distribution.pdf Graphic file (type pdf)
-<use assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/trimmed-distribution.pdf>
-Package pdftex.def Info: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/trimmed-distribution.pdf  used on input line 593.
+)
+<assets/plain_only_20261130/trimmed-distribution.pdf, id=777, 557.68304pt x 254.14902pt>
+File: assets/plain_only_20261130/trimmed-distribution.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/trimmed-distribution.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/trimmed-distribution.pdf  used on input line 596.
 (pdftex.def)             Requested size: 469.76953pt x 214.0848pt.
- (./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/discount-summary.tex)
-<assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_percentage_changes.pdf, id=778, 731.13103pt x 384.23503pt>
-File: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_percentage_changes.pdf Graphic file (type pdf)
-<use assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_percentage_changes.pdf>
-Package pdftex.def Info: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_percentage_changes.pdf  used on input line 606.
+ (./assets/plain_only_20261130/discount-summary.tex [24 <./assets/plain_only_20261130/trimmed-distribution.pdf>])
+<assets/plain_only_20261130/welfare_percentage_changes.pdf, id=833, 731.13103pt x 384.23503pt>
+File: assets/plain_only_20261130/welfare_percentage_changes.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/welfare_percentage_changes.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/welfare_percentage_changes.pdf  used on input line 609.
 (pdftex.def)             Requested size: 469.75186pt x 246.8711pt.
-<assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_offered_prices.pdf, id=779, 644.40701pt x 413.14302pt>
-File: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_offered_prices.pdf Graphic file (type pdf)
-<use assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_offered_prices.pdf>
-Package pdftex.def Info: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_offered_prices.pdf  used on input line 613.
+<assets/plain_only_20261130/optimal_offered_prices.pdf, id=834, 644.40701pt x 413.14302pt>
+File: assets/plain_only_20261130/optimal_offered_prices.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/optimal_offered_prices.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/optimal_offered_prices.pdf  used on input line 616.
 (pdftex.def)             Requested size: 469.77408pt x 301.18213pt.
- [24 <./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/trimmed-distribution.pdf>] [25 <./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_percentage_changes.pdf>] [26 <./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_offered_prices.pdf>] (./mason_draft.bbl [27]
-[28]) [29] (./appendix/supply_derivations.tex [30] [31] [32] [33] [34]) (./appendix/observed_discount_results.tex [35] (./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/baseline-summary.tex)
-<assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/observed_baseline_price_distribution.pdf, id=1004, 658.86104pt x 254.14902pt>
-File: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/observed_baseline_price_distribution.pdf Graphic file (type pdf)
-<use assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/observed_baseline_price_distribution.pdf>
-Package pdftex.def Info: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/observed_baseline_price_distribution.pdf  used on input line 25.
+ [25] [26 <./assets/plain_only_20261130/welfare_percentage_changes.pdf>] [27 <./assets/plain_only_20261130/optimal_offered_prices.pdf>] (./mason_draft.bbl [28]) [29] (./appendix/supply_derivations.tex [30] [31] [32] [33] [34]) (./appendix/observed_discount_results.tex [35] (./assets/plain_only_20261130/baseline-summary.tex)
+<assets/plain_only_20261130/observed_baseline_price_distribution.pdf, id=1009, 658.86104pt x 254.14902pt>
+File: assets/plain_only_20261130/observed_baseline_price_distribution.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/observed_baseline_price_distribution.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/observed_baseline_price_distribution.pdf  used on input line 25.
 (pdftex.def)             Requested size: 469.75502pt x 181.20714pt.
  [36
 
- <./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/observed_baseline_price_distribution.pdf>]
-<assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_discounts.pdf, id=1058, 644.40701pt x 413.14302pt>
-File: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_discounts.pdf Graphic file (type pdf)
-<use assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_discounts.pdf>
-Package pdftex.def Info: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_discounts.pdf  used on input line 50.
+ <./assets/plain_only_20261130/observed_baseline_price_distribution.pdf>]
+<assets/plain_only_20261130/optimal_discounts.pdf, id=1065, 644.40701pt x 413.14302pt>
+File: assets/plain_only_20261130/optimal_discounts.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/optimal_discounts.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/optimal_discounts.pdf  used on input line 50.
 (pdftex.def)             Requested size: 469.77408pt x 301.18213pt.
-<assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_by_initial_history.pdf, id=1061, 650.43pt x 209.58301pt>
-File: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_by_initial_history.pdf Graphic file (type pdf)
-<use assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_by_initial_history.pdf>
-Package pdftex.def Info: assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_by_initial_history.pdf  used on input line 66.
-(pdftex.def)             Requested size: 469.76817pt x 151.36974pt.
- [37 <./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_discounts.pdf>]) [38 <./assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_by_initial_history.pdf>] (./mason_draft.aux)
+<assets/plain_only_20261130/welfare_by_initial_history.pdf, id=1068, 658.86104pt x 307.40784pt>
+File: assets/plain_only_20261130/welfare_by_initial_history.pdf Graphic file (type pdf)
+<use assets/plain_only_20261130/welfare_by_initial_history.pdf>
+Package pdftex.def Info: assets/plain_only_20261130/welfare_by_initial_history.pdf  used on input line 66.
+(pdftex.def)             Requested size: 469.76508pt x 219.18047pt.
+ [37 <./assets/plain_only_20261130/optimal_discounts.pdf>]) [38 <./assets/plain_only_20261130/welfare_by_initial_history.pdf>] (./mason_draft.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -692,18 +691,18 @@ Package rerunfilecheck Info: File `mason_draft.out' has not changed.
 (rerunfilecheck)             Checksum: 940A6E75DE7C98018CF59C85FD0E6AC1;3588.
  ) 
 Here is how much of TeX's memory you used:
- 17803 strings out of 467525
- 294293 string characters out of 5418982
- 741187 words of memory out of 5000000
- 46055 multiletter control sequences out of 15000+600000
- 653262 words of font info for 214 fonts, out of 8000000 for 9000
+ 17793 strings out of 467525
+ 290783 string characters out of 5418982
+ 741197 words of memory out of 5000000
+ 46049 multiletter control sequences out of 15000+600000
+ 652700 words of font info for 211 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  83i,14n,131p,2177b,599s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/tate/Library/texlive/2026/texmf-var/fonts/pk/ljfour/public/bbm/bbm12.600pk></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on mason_draft.pdf (38 pages, 568329 bytes).
+Output written on mason_draft.pdf (38 pages, 564545 bytes).
 PDF statistics:
- 1305 PDF objects out of 1440 (max. 8388607)
+ 1308 PDF objects out of 1440 (max. 8388607)
  613 compressed objects within 7 object streams
  171 named destinations out of 1000 (max. 500000)
- 47356 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 45308 words of extra memory for PDF output out of 51595 (max. 10000000)
 

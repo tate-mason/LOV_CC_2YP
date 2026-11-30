@@ -1,0 +1,390 @@
+row_type,detailed_label,old_category,corrected_category,packages_reassigned,purchase_lines_reassigned,detailed_labels_in_flow
+flow_total,,plain,berry,10727,5039,12
+flow_total,,plain,other,0,0,0
+flow_total,,berry,plain,0,0,0
+flow_total,,berry,other,43,18,3
+flow_total,,other,plain,770,541,1
+flow_total,,other,berry,467004,230321,367
+label,.go-gurt st,other,berry,63,49,1
+label,ande! creamy st,other,berry,106,88,1
+label,anee st,other,berry,56,25,1
+label,anics bb,other,berry,2,2,1
+label,anics st,other,berry,3,3,1
+label,arms bb,other,berry,4,2,1
+label,arms st,other,berry,10,7,1
+label,banana & strb,other,berry,79,72,1
+label,bb,other,berry,85401,41523,1
+label,bb & acai,other,berry,1,1,1
+label,bb & cream,other,berry,907,478,1
+label,bb & peach & st,other,berry,3,2,1
+label,bb & rby & st,other,berry,498,449,1
+label,bb & st,other,berry,1410,1316,1
+label,bb & vanilla & s,other,berry,99,72,1
+label,bb acai,other,berry,1641,924,1
+label,bb blast,other,berry,19,18,1
+label,bb bliss,other,berry,1506,642,1
+label,bb bonanza,other,berry,2,1,1
+label,bb cardamom,other,berry,12,6,1
+label,bb cheesecake,other,berry,647,502,1
+label,bb cream,other,berry,3,3,1
+label,bb crumb pie,other,berry,197,135,1
+label,bb crumble,other,berry,94,61,1
+label,bb lemon,other,berry,7,6,1
+label,bb mss,other,berry,481,276,1
+label,bb oat,other,berry,742,420,1
+label,bb parfait/grano,other,berry,355,278,1
+label,bb patch,other,berry,20140,8060,1
+label,bb patch & st,other,berry,389,361,1
+label,bb pomegranate,other,berry,16,16,1
+label,bb power/cp&ssw,other,berry,291,173,1
+label,bb/chch cookie bites,other,berry,8,7,1
+label,bb/granola,other,berry,1546,951,1
+label,bbp & st watermelonator,other,berry,17,15,1
+label,bcp & rby n cream,other,berry,12,8,1
+label,belle bb,other,berry,44,24,1
+label,bello st & bn & bello st,other,berry,1,1,1
+label,berries,other,berry,4,4,1
+label,berries & cream,other,berry,91,47,1
+label,berries n cream,other,berry,4587,2116,1
+label,bn & st,other,berry,214,93,1
+label,bn split & st mi,other,berry,86,60,1
+label,bn st,other,berry,53,28,1
+label,burstin'melonber,other,berry,237,178,1
+label,burstn bb & swirln st,other,berry,1,1,1
+label,byp&bbp,other,berry,190,181,1
+label,cherries & red berries,other,berry,27,23,1
+label,chia bb,other,berry,9,4,1
+label,chia st,other,berry,8,2,1
+label,chocolate covered st,other,berry,319,172,1
+label,chocolate rby,other,berry,38,16,1
+label,chocolate rby mo,other,berry,2192,930,1
+label,chocolate rby pa,other,berry,956,885,1
+label,chocolate rby truffle,other,berry,350,135,1
+label,classic st,other,berry,539,266,1
+label,classic st & bb,other,berry,56,49,1
+label,classic st & pea,other,berry,55,49,1
+label,classic st & peaches & cream,other,berry,37,33,1
+label,classic st & peaches n cream,other,berry,4,4,1
+label,classic st & st bn split,other,berry,17,14,1
+label,coconut caramel & st,other,berry,1,1,1
+label,coconut/blue diamond almond,berry,other,10,1,1
+label,cool ctcdy & st,other,berry,95,93,1
+label,cranapple,berry,other,29,13,1
+label,creamy bb & cream,other,berry,439,242,1
+label,creamy classic st & pea,other,berry,26,23,1
+label,creamy royal rby,other,berry,934,465,1
+label,creamy st,other,berry,3379,1313,1
+label,creamy st & bn,other,berry,1591,598,1
+label,creamy st & st banana,other,berry,17,15,1
+label,ctcdy & st & kiw,other,berry,170,140,1
+label,deep forest bb,other,berry,5,2,1
+label,e mx-bry,other,berry,598,446,1
+label,e st,other,berry,1086,868,1
+label,e strb,other,berry,3822,3016,1
+label,e strb & pomegrana,other,berry,667,595,1
+label,e strb banana,other,berry,74,66,1
+label,e strb smoothie,other,berry,2,2,1
+label,english creme & st,other,berry,13,10,1
+label,er power bb,other,berry,7,4,1
+label,er power rby,other,berry,1,1,1
+label,free st,other,berry,6,2,1
+label,garden bb,other,berry,804,554,1
+label,grape & st,other,berry,5,5,1
+label,h-p & st,other,berry,697,660,1
+label,harvest peach & st,other,berry,13,13,1
+label,honey & st,other,berry,2,2,1
+label,honey bb,other,berry,17,17,1
+label,honey st,other,berry,411,346,1
+label,ick & creamy bb pie,other,berry,2076,894,1
+label,ick & creamy st,other,berry,4434,1788,1
+label,ions chch,other,berry,74,63,1
+label,ions st,other,berry,27,25,1
+label,it carb cntrl strb n cream smo,other,berry,50,40,1
+label,it+0% fat plusmx-bry smoothie,other,berry,776,686,1
+label,it+0% fat plusstrb & banana sm,other,berry,520,466,1
+label,it+0% fat plusstrb smoothie,other,berry,366,310,1
+label,jammin st,other,berry,27,21,1
+label,jammin st&rockin bb,other,berry,7,7,1
+label,la vie en st,other,berry,28,23,1
+label,lemon rby,other,berry,16,10,1
+label,lmd & bb,other,berry,4,3,1
+label,m bb,other,berry,3,2,1
+label,m st,other,berry,1,1,1
+label,maraschino cherr,other,berry,166,85,1
+label,merry mx-bry smo,other,berry,8,7,1
+label,mixed berries,other,berry,71,52,1
+label,mixed berries st pft/granola,other,berry,1,1,1
+label,mt bb,other,berry,33,29,1
+label,mx-bry,other,berry,97,88,1
+label,mx-bry smoothie,other,berry,283,155,1
+label,n - ic str,other,berry,230,144,1
+label,n bb,other,berry,88,47,1
+label,n rby & vanilla,other,berry,54,36,1
+label,n rby white chocol,other,berry,28,13,1
+label,n red rby,other,berry,106,83,1
+label,n st,other,berry,102,76,1
+label,n st & bn,other,berry,191,165,1
+label,n st & vanilla,other,berry,51,40,1
+label,n st cheesecake,other,berry,24,18,1
+label,n st rhubarb pie,other,berry,37,26,1
+label,n st shortcake,other,berry,24,24,1
+label,n st white chocola,other,berry,24,23,1
+label,n yo-lite bb,other,berry,85,35,1
+label,n yo-lite bb buckle,other,berry,12,11,1
+label,n yo-lite bb cheesecake,other,berry,12,9,1
+label,n yo-lite rby,other,berry,138,84,1
+label,n yo-lite rby & vanilla,other,berry,49,38,1
+label,n yo-lite rby cheesecake,other,berry,177,57,1
+label,n yo-lite st,other,berry,61,42,1
+label,n yo-lite st & bn,other,berry,88,49,1
+label,n yo-lite st cheesecake,other,berry,82,47,1
+label,n yo-lite st rhubarb pie,other,berry,90,58,1
+label,n yo-lite st vanilla,other,berry,87,49,1
+label,newbury bb,other,berry,462,140,1
+label,northwest rby,other,berry,144,54,1
+label,ns rby & grains,other,berry,10,5,1
+label,ns st & grains,other,berry,2,2,1
+label,onsin select bb,other,berry,202,83,1
+label,onsin select rby,other,berry,186,56,1
+label,onsin select st,other,berry,126,69,1
+label,onsin select st & bn,other,berry,162,46,1
+label,orange & creme & st & creme,other,berry,8,8,1
+label,oregon bb,other,berry,125,67,1
+label,oregon st,other,berry,299,143,1
+label,oregon st shortcake,other,berry,11,8,1
+label,oregon strb smoothie,other,berry,21,14,1
+label,pacific coast st,other,berry,94,54,1
+label,peach & st,other,berry,382,361,1
+label,peach & st & bn,other,berry,357,264,1
+label,peach & st & st,other,berry,24,24,1
+label,peach & st vanil,other,berry,12,12,1
+label,peach rby a la mode,other,berry,4,4,1
+label,per shots mx-bry,other,berry,44,37,1
+label,per shots strb & banana,other,berry,72,51,1
+label,plain/apple cranberry,plain,berry,33,26,1
+label,plain/bb,plain,berry,2154,987,1
+label,plain/bb acai,plain,berry,1476,653,1
+label,plain/blackberry,plain,berry,4,3,1
+label,plain/cherry,plain,berry,547,204,1
+label,plain/cherry pomegranate,plain,berry,1692,924,1
+label,plain/mixed berries,plain,berry,66,44,1
+label,plain/raspberry,plain,berry,2,2,1
+label,plain/rby,plain,berry,1041,437,1
+label,plain/rby pomegranate,plain,berry,3,3,1
+label,plain/st,plain,berry,3454,1615,1
+label,plain/st goji,plain,berry,255,141,1
+label,pln,other,plain,770,541,1
+label,pmg-acai bb smoo,other,berry,2,2,1
+label,pomegranate bb,other,berry,200,80,1
+label,pomegranate berr,other,berry,2103,958,1
+label,pomegranate cher,other,berry,188,49,1
+label,pomegranate rby,other,berry,424,235,1
+label,pomegranate st,other,berry,14,7,1
+label,pomegranite berr,other,berry,110,29,1
+label,radiant rby,other,berry,76,48,1
+label,rainier rby,other,berry,3,3,1
+label,rbs/brownie bites,other,berry,217,159,1
+label,rby,other,berry,48276,22209,1
+label,rby & bb,other,berry,6,4,1
+label,rby & cream,other,berry,467,272,1
+label,rby & creme,other,berry,73,34,1
+label,rby & dark chocolate,other,berry,80,78,1
+label,rby & orange,other,berry,5,5,1
+label,rby & st & bn,other,berry,27,26,1
+label,rby cheesecake,other,berry,7844,3548,1
+label,rby chocolate,other,berry,1003,554,1
+label,rby chocolate chip,other,berry,139,87,1
+label,rby cream,other,berry,11,9,1
+label,rby currant,other,berry,70,48,1
+label,rby goji & bb acai,other,berry,2440,1908,1
+label,rby lemon,other,berry,256,115,1
+label,rby lime,other,berry,2,1,1
+label,rby lmd,other,berry,720,378,1
+label,rby mousse,other,berry,3416,1399,1
+label,rby mss,other,berry,300,162,1
+label,rby n cream,other,berry,324,182,1
+label,rby n cream & bcp,other,berry,13,10,1
+label,rby rainbow,other,berry,15,14,1
+label,rby rhapsody,other,berry,890,518,1
+label,rby rush,other,berry,5,3,1
+label,rby smoothie,other,berry,118,99,1
+label,rby white grape,other,berry,18,10,1
+label,rby white tea,other,berry,2,2,1
+label,rby/c&dcc,other,berry,14,10,1
+label,rby/dark chocolate pieces,other,berry,6,3,1
+label,rby/granola,other,berry,951,507,1
+label,rby/t-a,other,berry,56,30,1
+label,red rby,other,berry,15190,6295,1
+label,rockin bb,other,berry,10,9,1
+label,rockin rby,other,berry,9,4,1
+label,rockin rby & swingin st bn,other,berry,1,1,1
+label,rockin rby smoot,other,berry,105,85,1
+label,rockin rby&swingin strb banana,other,berry,36,36,1
+label,royal st & bn,other,berry,46,42,1
+label,s+ mx-bry,other,berry,8,3,1
+label,san juan st,other,berry,4,2,1
+label,scaders rby smoothie,other,berry,8,2,1
+label,scaders strb smoothie,other,berry,6,3,1
+label,seedless rby,other,berry,272,144,1
+label,soaring st,other,berry,2,2,1
+label,splendid st,other,berry,458,247,1
+label,spooky st sundae,other,berry,2,1,1
+label,st,other,berry,108763,54261,1
+label,st & bb,other,berry,379,282,1
+label,st & bn,other,berry,42482,17846,1
+label,st & bn & bb,other,berry,18,12,1
+label,st & bn & peach,other,berry,19,18,1
+label,st & bn & peache,other,berry,55,52,1
+label,st & bn & rby,other,berry,89,80,1
+label,st & bn & st,other,berry,20,17,1
+label,st & bn menage,other,berry,2,2,1
+label,st & bn slam,other,berry,68,59,1
+label,st & bn sprint,other,berry,6,5,1
+label,st & bn supreme,other,berry,460,204,1
+label,st & bn/grape nuts cereal,other,berry,86,26,1
+label,st & cereal,other,berry,853,641,1
+label,st & cereal & pineapple,other,berry,9,8,1
+label,st & cream,other,berry,536,282,1
+label,st & creme,other,berry,123,69,1
+label,st & guanabana,other,berry,4,3,1
+label,st & guava,other,berry,2,1,1
+label,st & h-p,other,berry,728,685,1
+label,st & key lime,other,berry,8,8,1
+label,st & key lime pie,other,berry,6,6,1
+label,st & kiwi,other,berry,2774,1244,1
+label,st & mango,other,berry,20,18,1
+label,st & mango tango,other,berry,39,33,1
+label,st & peach,other,berry,2397,2130,1
+label,st & peach & van,other,berry,2,2,1
+label,st & peach & vanilla,other,berry,2,2,1
+label,st & pom,other,berry,6,3,1
+label,st & pomegranate,other,berry,115,68,1
+label,st & rby,other,berry,128,122,1
+label,st & rhubarb,other,berry,9,6,1
+label,st & st & bn,other,berry,301,280,1
+label,st & st & vanill,other,berry,165,145,1
+label,st & st banana,other,berry,3,3,1
+label,st & vanilla,other,berry,217,153,1
+label,st acai,other,berry,2,2,1
+label,st blast,other,berry,6,6,1
+label,st bn,other,berry,223,191,1
+label,st bn & peach,other,berry,763,690,1
+label,st bn & vanilla,other,berry,1183,1099,1
+label,st bn bash,other,berry,86,68,1
+label,st bn bash & rby,other,berry,197,166,1
+label,st bn bliss,other,berry,63,24,1
+label,st bn split,other,berry,88,79,1
+label,st buckwheat & qi,other,berry,1,1,1
+label,st cheesecake,other,berry,12275,5461,1
+label,st cheesecake & bb n cream,other,berry,3,2,1
+label,st cheesecake bliss,other,berry,63,23,1
+label,st cheesecake mss,other,berry,775,359,1
+label,st cheesecake/grm crumble,other,berry,332,221,1
+label,st cream,other,berry,306,151,1
+label,st creme,other,berry,749,293,1
+label,st crush,other,berry,15,4,1
+label,st fruit cup,other,berry,119,50,1
+label,st fruit cup & s,other,berry,9,8,1
+label,st fruit cup & st,other,berry,4,3,1
+label,st ice castle & vn flurries,other,berry,9,8,1
+label,st lmd,other,berry,303,150,1
+label,st mango,other,berry,2543,1017,1
+label,st mist,other,berry,9113,2898,1
+label,st mousse,other,berry,80,53,1
+label,st mss,other,berry,761,361,1
+label,st n cream,other,berry,359,299,1
+label,st orange sunris,other,berry,3376,1554,1
+label,st parfait cc/granola,other,berry,255,126,1
+label,st parfait/grano,other,berry,400,340,1
+label,st parfait/granola,other,berry,28,23,1
+label,st patch,other,berry,678,481,1
+label,st punch,other,berry,13,11,1
+label,st rby,other,berry,1245,598,1
+label,st rhubarb,other,berry,639,339,1
+label,st riptide & bik,other,berry,345,272,1
+label,st sensation,other,berry,1115,558,1
+label,st shortcake,other,berry,6833,3059,1
+label,st slide,other,berry,10,10,1
+label,st smash,other,berry,87,78,1
+label,st splash & berr,other,berry,488,384,1
+label,st sundae,other,berry,153,123,1
+label,st sunrise/c&hpg,other,berry,29,22,1
+label,st sunrise/honey oats,other,berry,44,38,1
+label,st&bn/granola,other,berry,45,21,1
+label,st-x,other,berry,86,77,1
+label,st-x & banana split smoothie,other,berry,63,61,1
+label,st-x & grape inv,other,berry,10,9,1
+label,st-x & sst-kw sm,other,berry,45,42,1
+label,st-x & strikin strb kiwi,other,berry,44,39,1
+label,st-x & sw smoothie,other,berry,14,14,1
+label,st-x & totally vanilla,other,berry,4,2,1
+label,st-x & ww smoothie,other,berry,15,14,1
+label,st-x smoothie,other,berry,257,224,1
+label,st-x&stk st kiwi&swingin st bn,other,berry,5,5,1
+label,st/candy pieces,other,berry,234,160,1
+label,st/cereal,other,berry,6,5,1
+label,st/cereal/phbooc,other,berry,1,1,1
+label,st/chocolate graham,other,berry,25,16,1
+label,st/dark chocolate chips,other,berry,14,12,1
+label,st/dark chocolate pieces,other,berry,6,4,1
+label,st/granola,other,berry,4609,2666,1
+label,st/kskc,other,berry,3,3,1
+label,st/nab oreo cke,other,berry,88,60,1
+label,st/nestle cc pie,other,berry,981,453,1
+label,st/sprinkles,other,berry,12,8,1
+label,st/zpddc,other,berry,21,10,1
+label,stealthy st,other,berry,5,5,1
+label,strawbana smoothie,berry,other,4,4,1
+label,strb,other,berry,2076,1555,1
+label,strb & banana,other,berry,205,173,1
+label,strb & banana sm,other,berry,553,265,1
+label,strb & banana smoothie,other,berry,212,87,1
+label,strb banana,other,berry,166,70,1
+label,strb banana & cereal smoothie,other,berry,5,4,1
+label,strb banana bash,other,berry,17,13,1
+label,strb banana cream smoothie,other,berry,14,14,1
+label,strb banana smoo,other,berry,151,72,1
+label,strb banana smoothie,other,berry,94,43,1
+label,strb banana split,other,berry,5,4,1
+label,strb banana splsh smoothie,other,berry,1,1,1
+label,strb blend smoot,other,berry,16,9,1
+label,strb kiwi,other,berry,65,63,1
+label,strb kiwi blend,other,berry,7,3,1
+label,strb kiwi blend smoothie,other,berry,50,21,1
+label,strb kiwi smoothie,other,berry,389,182,1
+label,strb milkshake,other,berry,6,5,1
+label,strb parfait smoothie,other,berry,349,220,1
+label,strb smoothie,other,berry,2344,1100,1
+label,strb splsh smoothie,other,berry,19,16,1
+label,strikin strb kiwi,other,berry,16,11,1
+label,summer st,other,berry,55,22,1
+label,summertime st,other,berry,37,15,1
+label,super st & blazi,other,berry,37,29,1
+label,super star st &,other,berry,26,22,1
+label,surfin strb smoothie,other,berry,2,2,1
+label,sweet strb smoot,other,berry,13,6,1
+label,swingin strb ban,other,berry,186,146,1
+label,swiss creme & berries,other,berry,13,10,1
+label,t razzmatazz rby,other,berry,1,1,1
+label,t st patch,other,berry,17,10,1
+label,ural bb,other,berry,2,2,1
+label,ural st,other,berry,20,10,1
+label,v-c & rby n crea,other,berry,4,4,1
+label,vanilla & st & b,other,berry,115,115,1
+label,vanilla chch/rby,other,berry,286,150,1
+label,vanilla rby acai/t-a,other,berry,4,4,1
+label,vanilla/bb granola,other,berry,9,3,1
+label,vanilla/st granola,other,berry,7,3,1
+label,vers bb & creme,other,berry,1,1,1
+label,vers rby & creme,other,berry,2,2,1
+label,vers st & creme,other,berry,57,23,1
+label,vers st & creme & ora,other,berry,13,12,1
+label,vp/bb&granola,other,berry,14,13,1
+label,w-m & st bn burs,other,berry,115,96,1
+label,washington rby,other,berry,125,61,1
+label,wbb,other,berry,84,51,1
+label,white chocolate rby,other,berry,1849,727,1
+label,wild bb,other,berry,312,244,1
+label,wild berries,other,berry,638,286,1
+label,wild quebec bb,other,berry,84,60,1
+label,xl orange strb bana,other,berry,1,1,1

@@ -5,10 +5,11 @@
 I use the price-controlled demand estimates to calibrate the plain-yogurt
 pricing exercise. The demand estimation uses 15,752 households and 2,034,618
 household-weeks. In the first stage, I use the same-week price for the same
-flavor in other DMAs, giving each DMA equal weight. The estimated mean price
-coefficient is $-3.9774$. The estimated switching parameter has a mean of
-$-0.9072$ and a standard deviation of $2.0441$. The plain intercept is
-$-1.6409$. The control function enters demand estimation. Its residual
+flavor in other DMAs, giving each DMA equal weight, and include DMA,
+year-quarter, and recurring week-of-quarter fixed effects. The estimated mean price
+coefficient is $-3.3775$. The estimated switching parameter has a mean of
+$-0.8407$ and a standard deviation of $2.0366$. The plain intercept is
+$-0.7589$. The control function enters demand estimation. Its residual
 does not appear separately in the binary pricing utility.
 
 I use one observed plain-yogurt menu price per store and week. I pair prices
@@ -18,10 +19,10 @@ representative pairs and use the same pairs for both pricing policies.
 Table~\ref{tab:simulated-baseline-prices} and
 Figure~\ref{fig:simulated-baseline-prices} describe these prices.
 
-\input{assets/simulated_discount_50625498/baseline-summary}
+\input{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/baseline-summary}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{assets/simulated_discount_50625498/observed_baseline_price_distribution.pdf}
+\includegraphics[width=\linewidth]{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/observed_baseline_price_distribution.pdf}
 \caption{Observed plain-yogurt prices and the baseline price environments used in the exercise.}
 \label{fig:simulated-baseline-prices}
 \end{figure}
@@ -41,30 +42,29 @@ price pair. The targeted policy can also choose a different discount for
 each quintile. Discounts range from zero to 100\%. At each history, the firm
 keeps its type weights fixed. It solves the period-two pricing decisions
 first and uses each type's expected continuation profit when choosing the
-period-one price. Figure~\ref{fig:simulated-discounts} gives the discounts
-behind the prices reported in Figure~\ref{fig:pl_price}.
+period-one price. Figure~\ref{fig:simulated-discounts} shows the discounts
+underlying the offered prices in Figure~\ref{fig:pl_price}.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/simulated_discount_50625498/optimal_discounts.pdf}
+\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/optimal_discounts.pdf}
 \caption{Average discounts under common and quintile-targeted pricing, weighted across the same observed baseline price environments.}
 \label{fig:simulated-discounts}
 \end{figure}
 
 Table~\ref{tab:observed-discount-summary} reports welfare changes in dollars
-and percentages by initial history. Figure~\ref{fig:simulated-welfare-dollars}
-reports dollar changes by quintile. I use zero marginal cost, so profit
+and percentages by initial history. Figure~\ref{fig:simulated-welfare-by-history}
+shows percentage changes by initial history and for both histories pooled. I use zero marginal cost, so profit
 equals revenue. The estimated demand model measures novelty using previous
 flavor shares, while this exercise uses the binary switching term $q(h)$.
 The estimates therefore calibrate switching heterogeneity in the pricing
 model.
 
-\input{assets/simulated_discount_50625498/discount-summary}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/simulated_discount_50625498/welfare_dollar_changes.pdf}
-\caption{Dollar changes per modeled consumer over two periods under quintile-targeted pricing relative to common-discount pricing.}
-\label{fig:simulated-welfare-dollars}
+\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/welfare_by_initial_history.pdf}
+\caption{Percentage changes over two periods under quintile-targeted pricing relative to common-discount pricing. The pooled comparison gives equal weight to both initial histories.}
+\label{fig:simulated-welfare-by-history}
 \end{figure}
 \FloatBarrier

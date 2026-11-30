@@ -27,6 +27,7 @@ FLAVOR_FILE = (
     / "../nielsen_extracts/nielsen_extracts/RMS/Reference_Documentation/2006-2020_Documentation/Latest_Flavor_2010.csv"
 )
 FLAVORS = ["other", "berry", "plain"]
+YOGURT_MODULES = [3603, 3612]
 
 # Add labels ONLY after checking the codebook for the years you use.
 # Income and head age are often coded categories, not dollars or exact ages.
@@ -91,6 +92,8 @@ def scan_purchases(path, first_year, last_year):
             pl.col(source).cast(pl.String) if source else pl.lit(None, dtype=pl.String)
         )
         expressions.append(expression.alias(target))
+    if "product_module_code" in names:
+        expressions.append(pl.col("product_module_code"))
     # Price is optional: it is audited, not used to drop demographic observations.
     price_column = next((c for c in ["price", "price_rms"] if c in names), None)
     expressions.append(
@@ -126,15 +129,18 @@ def single_person_purchases(scan):
     return scan.filter(pl.col("household_size").cast(pl.Float64, strict=False) == 1)
 
 
+def shopping_week():
+    date = pl.col("purchase_date")
+    return (date + pl.duration(days=(6 - date.dt.weekday()) % 7)).alias("week")
+
+
 def repeated_yogurt_households(scan):
     """Keep households with two distinct Saturday-ending purchase weeks.
 
     Apply after year selection; multiple lines/trips in one week count once.
     Summaries precede the estimation-only menu and IV exclusions.
     """
-    week = pl.col("purchase_date") + pl.duration(
-        days=(6 - pl.col("purchase_date").dt.weekday()) % 7
-    )
+    week = shopping_week()
     ids = (
         scan.group_by("household_code")
         .agg(week.min().alias("first_week"), week.max().alias("last_week"))
@@ -171,6 +177,7 @@ def household_summary(scan):
         pl.col("panel_year").max().alias("last_year"),
         pl.col("trip_code_uc").n_unique().alias("trips"),
         pl.col("purchase_date").n_unique().alias("shopping_days"),
+        shopping_week().drop_nulls().n_unique().alias("shopping_weeks"),
         pl.col("upc").n_unique().alias("distinct_upcs"),
         pl.len().alias("purchase_lines"),
         pl.col("quantity").sum().alias("packages"),
@@ -252,7 +259,8 @@ def demographic_tables(households, output, prefix):
     households = as_lazy(households)
     count = households.select(pl.len()).collect(engine="streaming").item()
     race_table = None
-    for column, labels in [("race", RACE_LABELS), ("hispanic_origin", HISPANIC_LABELS),
+    for column, labels in [("race", RACE_LABELS), ("race_original", RACE_LABELS),
+                           ("hispanic_origin", HISPANIC_LABELS),
                            ("income", INCOME_LABELS), ("household_size", {}),
                            ("head_age", AGE_LABELS), ("female_head_age", AGE_LABELS),
                            ("male_head_age", AGE_LABELS)]:
@@ -261,8 +269,12 @@ def demographic_tables(households, output, prefix):
                  .collect(engine="streaming").to_pandas())
         table["category"] = table["code"].map(labels).fillna(table["code"])
         table["percent_all_households"] = 100 * table["households"] / count
+        label = {
+            "race": "mutually exclusive race and Hispanic origin",
+            "race_original": "recorded race",
+        }.get(column, column.replace("_", " "))
         save_table(table, output, f"{prefix}_{column}",
-                   f"{prefix.replace('_', ' ').title()}: {column.replace('_', ' ')} (unweighted)")
+                   f"{prefix.replace('_', ' ').title()}: {label} (unweighted)")
         if column == "race":
             race_table = table
     specs = [
@@ -281,7 +293,7 @@ def demographic_tables(households, output, prefix):
     ]
     values = households.select([expr.alias(str(i)) for i, (_, expr) in enumerate(specs)]).collect(engine="streaming").row(0)
     rows = [(name, value) for (name, _), value in zip(specs, values)]
-    rows.extend((f"Race: {row.category} (% of all households)", row.percent_all_households)
+    rows.extend((f"Race and Hispanic origin: {row.category} (% of all households)", row.percent_all_households)
                 for row in race_table.itertuples())
     save_table(pd.DataFrame(rows, columns=["metric", "value"]), output, f"{prefix}_overview",
                f"{prefix.replace('_', ' ').title()}: Household purchase summary (unweighted)")
@@ -330,7 +342,7 @@ def recover_flavor_reference(reference_path, products_path, output):
     return output
 
 
-def flavor_reference(path, detailed=False, output=None):
+def flavor_reference(path, detailed=False, output=None, *, audit=False):
     """Use first reference row per normalized UPC; keep missing descriptors."""
     frame = scan_reference(path)
     names = frame.collect_schema().names()
@@ -361,7 +373,12 @@ def flavor_reference(path, detailed=False, output=None):
             frame.join(conflicting.select("upc"), on="upc", how="semi").sink_csv(output / name, engine="streaming")
     blanks = frame.select((pl.col("flavor_descr").fill_null("").str.strip_chars() == "").sum()).collect(engine="streaming").item()
     print(f"Flavor-reference rows with blank descriptors: {blanks:,}", flush=True)
-    return frame.select("upc", "flavor").unique(subset="upc", keep="first", maintain_order=True).collect(engine="streaming")
+    resolved = frame.select("upc", "flavor").unique(subset="upc", keep="first", maintain_order=True)
+    if audit:
+        resolved = (resolved.join(conflicting, on="upc", how="left")
+                    .with_columns(pl.col("n").is_not_null().alias("conflicting_upc"))
+                    .drop("n"))
+    return resolved.collect(engine="streaming")
 
 
 def yogurt_weeks(scan, reference, flavors=FLAVORS, output=None):
@@ -381,8 +398,7 @@ def yogurt_weeks(scan, reference, flavors=FLAVORS, output=None):
         raise ValueError("Purchased UPCs still lack flavor labels; see unmatched_purchase_upcs.csv.")
     if audit["invalid_quantity_lines"][0]:
         raise ValueError("Nonpositive or missing quantities; audit the matched sample first.")
-    week = pl.col("purchase_date") + pl.duration(days=(6 - pl.col("purchase_date").dt.weekday()) % 7)
-    grouped = (joined.with_columns(week.alias("week"))
+    grouped = (joined.with_columns(shopping_week())
                .group_by(["household_code", "week", "flavor"]).agg(pl.col("quantity").sum()))
     return grouped, audit
 
@@ -541,6 +557,93 @@ def make_figures(shares, transitions, output):
     plt.close(fig)
 
 
+def sample_stage(scan, stage):
+    counts = scan.with_columns(shopping_week()).select(
+        pl.col("household_code").n_unique().alias("households"),
+        pl.len().alias("purchase_lines"),
+        pl.struct("household_code", "week").filter(pl.col("week").is_not_null())
+          .n_unique().alias("household_weeks"),
+    )
+    return counts.with_columns(pl.lit(stage).alias("stage")).select(
+        "stage", "households", "purchase_lines", "household_weeks"
+    ).collect(engine="streaming")
+
+
+def shopping_comparison(full, cohort, output):
+    measures = [
+        ("Households", pl.len()),
+        ("Mean panel years with recorded shopping", pl.col("observed_years").mean()),
+        ("Mean observed shopping weeks", pl.col("shopping_weeks").mean()),
+        ("Mean all-category trips", pl.col("trips").mean()),
+        ("Mean all-category trips per observed shopping week",
+         (pl.col("trips") / pl.col("shopping_weeks")).filter(pl.col("shopping_weeks") > 0).mean()),
+        ("Mean distinct all-category UPCs", pl.col("distinct_upcs").mean()),
+    ]
+    expressions = [expr.alias(str(i)) for i, (_, expr) in enumerate(measures)]
+    table = pd.DataFrame({
+        "Measure": [name for name, _ in measures],
+        "All": full.select(expressions).collect(engine="streaming").row(0),
+        "Repeat matched yogurt": cohort.select(expressions).collect(engine="streaming").row(0),
+    })
+    save_table(table, output, "full_panel_vs_yogurt",
+               "All-category shopping for single-person records, overall and for repeat matched yogurt buyers")
+
+
+def observed_week_transitions(sources, cohort_ids, known_upcs, output):
+    # Match the observed-week estimator's identification of raw yogurt purchases.
+    # Work within each household partition before combining aggregate counts.
+    audits, counts = [], []
+    known = known_upcs.with_columns(pl.lit(True).alias("_known_yogurt"))
+    for source in sources:
+        lines = source.join(cohort_ids, on="household_code", how="semi")
+        module = (pl.col("product_module_code").cast(pl.Int64, strict=False)
+                  .is_in(YOGURT_MODULES).fill_null(False))
+        lines = lines.join(known, on="upc", how="left")
+        yogurt = module | pl.col("_known_yogurt").fill_null(False)
+        valid = (pl.col("quantity").is_finite() & (pl.col("quantity") > 0)).fill_null(False)
+        weeks = (lines.with_columns(shopping_week()).filter(pl.col("week").is_not_null())
+                 .group_by("household_code", "week")
+                 .agg((yogurt & valid).any().alias("bought"), (yogurt & ~valid).any().alias("invalid"))
+                 .sort("household_code", "week")
+                 .with_columns(pl.when(pl.col("invalid")).then(None)
+                               .otherwise(pl.col("bought")).alias("current"))
+                 .with_columns(pl.col("current").shift().over("household_code").alias("previous")))
+        audits.append(weeks.select(
+            pl.len().alias("observed_shopping_weeks"),
+            pl.col("invalid").sum().alias("weeks_with_invalid_yogurt_quantity"),
+        ).collect(engine="streaming"))
+        counts.append(weeks.drop_nulls(["previous", "current"])
+                      .group_by("previous", "current").len(name="pairs")
+                      .collect(engine="streaming"))
+    table = (pl.DataFrame({"previous": [False, False, True, True], "current": [False, True, False, True]})
+             .join(pl.concat(counts).group_by("previous", "current").agg(pl.col("pairs").sum()),
+                   on=["previous", "current"], how="left")
+             .with_columns(pl.col("pairs").fill_null(0))
+             .with_columns(pl.col("pairs").sum().over("previous").alias("row_pairs"))
+             .with_columns(pl.when(pl.col("row_pairs") > 0)
+                           .then(100 * pl.col("pairs") / pl.col("row_pairs")).alias("percent_of_previous"))
+             .sort("previous", "current").drop("row_pairs"))
+    save_table(table, output, "observed_shopping_week_transitions",
+               "Yogurt purchase transitions between consecutive observed shopping weeks for repeat matched buyers")
+    save_table(pl.concat(audits).select(pl.all().sum()), output, "observed_shopping_week_audit",
+               "Observed shopping weeks for repeat matched yogurt buyers")
+
+
+def audit_flavor_mapping(source, detailed, grouped, output):
+    detailed = detailed.rename({"flavor": "detailed_label", "conflicting_upc": "detailed_conflict"})
+    grouped = grouped.rename({"flavor": "resolved_group", "conflicting_upc": "grouped_conflict"})
+    counts = (source.group_by("upc")
+              .agg(pl.len().alias("purchase_lines"), pl.col("quantity").sum().alias("packages")))
+    table = (counts.join(detailed.lazy(), on="upc", how="left")
+             .join(grouped.lazy(), on="upc", how="left")
+             .group_by("detailed_label", "resolved_group", "detailed_conflict", "grouped_conflict")
+             .agg(pl.col("purchase_lines").sum(), pl.col("packages").sum())
+             .with_columns((100 * pl.col("packages") / pl.col("packages").sum()).alias("percent_packages"))
+             .sort(["packages", "detailed_label", "resolved_group", "detailed_conflict", "grouped_conflict"],
+                   descending=[True, False, False, False, False]))
+    save_table(table, output, "flavor_mapping_audit", "Matched yogurt packages by resolved flavor and UPC conflict status")
+
+
 @server_only
 def run(args, output, work):
     # Keep purchase-level estimation samples out of this code checkout.
@@ -558,7 +661,8 @@ def run(args, output, work):
         flavor_path = recovered_path
     else:
         print(f"Flavor recovery source not found: {products_extra}; using the CSV reference.", flush=True)
-    sources = {}
+    stages = []
+    household_tables = {}
     prepared_eligible = None
     print("Summary sample: single-person purchase records (household_size == 1).", flush=True)
     source_partitions = {}
@@ -569,24 +673,37 @@ def run(args, output, work):
         if prefix == "matched_yogurt":
             # Preserve all-household retail coverage in the prepared estimation
             # input. est.py restricts demand records while retaining these quotes.
+            known_upcs = source.select("upc").unique().collect(engine="streaming").lazy()
             covered_all = source.filter(pl.col("price").is_finite() & (pl.col("price") > 0))
             prepared_eligible = (repeated_yogurt_households(covered_all)
                                  .select("household_code").unique().collect(engine="streaming"))
         source = single_person_purchases(source)
         if prefix == "matched_yogurt":
+            stages.append(sample_stage(source, "Matched yogurt before positive-price filter"))
             covered = (pl.col("price").is_finite() & (pl.col("price") > 0)).fill_null(False)
             audit = source.select(pl.len().alias("purchase_lines_before_price_filter"),
                                   (~covered).sum().alias("purchase_lines_without_price_coverage"))
             save_table(audit, output, "yogurt_price_coverage", "Yogurt matched-price coverage")
             source = source.filter(covered)
+            stages.append(sample_stage(source, "Matched yogurt with positive finite prices"))
             source = repeated_yogurt_households(source)
         parts = partition_purchases(source, work, prefix, args.household_batches)
         source_partitions[prefix] = parts
         source = pl.concat(parts)
-        sources[prefix] = source
         households = household_batches(source, work, prefix, args.household_batches, partitions=parts)
         if households.select(pl.len()).collect(engine="streaming").item() == 0:
             raise ValueError(f"Empty {prefix} sample in selected years.")
+        stage = {
+            "full_panel": "All-category panel with single-person records",
+            "matched_yogurt": "Matched yogurt after two-purchase-week rule",
+        }[prefix]
+        stages.append(households.select(
+            pl.lit(stage).alias("stage"),
+            pl.len().alias("households"),
+            pl.col("purchase_lines").sum(),
+            pl.col("shopping_weeks").sum().alias("household_weeks"),
+        ).collect(engine="streaming"))
+        household_tables[prefix] = households
         demographic_tables(households, output, prefix)
         households.sink_csv(output / f"{prefix}_households.csv", engine="streaming")
         # Exact distinct-trip counts for one year at a time bound aggregation state.
@@ -600,10 +717,29 @@ def run(args, output, work):
                 pl.col("quantity").sum().alias("packages")).collect(engine="streaming"))
         coverage = pl.concat(coverage_rows)
         save_table(coverage, output, f"{prefix}_year_coverage", "Sample coverage by year")
+    save_table(pl.concat(stages, how="vertical_relaxed"), output, "summary_sample_flow",
+               "Sample flow for single-person records, before estimation-specific exclusions")
+    full = household_tables["full_panel"]
+    cohort_ids = (household_tables["matched_yogurt"].select("household_code")
+                  .collect(engine="streaming").lazy())
+    cohort = full.join(cohort_ids, on="household_code", how="semi")
+    shopping_comparison(full, cohort, output)
+    demographic_tables(cohort, output, "repeat_yogurt_shopping")
+    full_parts = source_partitions["full_panel"]
+    if "product_module_code" in full_parts[0].collect_schema().names():
+        observed_week_transitions(full_parts, cohort_ids, known_upcs, output)
+    else:
+        print("Observed-week transitions skipped: full panel lacks product_module_code.", flush=True)
     for detailed in [True, False]:
         folder = output if detailed else output / "aggregated_flavors"
         folder.mkdir(parents=True, exist_ok=True)
-        reference = flavor_reference(flavor_path, detailed=detailed, output=output)
+        audit_reference = flavor_reference(flavor_path, detailed=detailed, output=output, audit=True)
+        reference = audit_reference.select("upc", "flavor")
+        if detailed:
+            detailed_audit_reference = audit_reference
+        else:
+            audit_flavor_mapping(pl.concat(source_partitions["matched_yogurt"]),
+                                 detailed_audit_reference, audit_reference, output)
         flavors = sorted(reference["flavor"].unique().to_list()) if detailed else FLAVORS
         if detailed:
             reference.write_csv(output / "detailed_flavor_reference.csv")
@@ -629,6 +765,9 @@ def run(args, output, work):
     # resolved mapping so estimation can consume labels without reclassifying.
     reference.write_csv(output / "estimation_flavor_reference.csv")
     print(f"Saved estimation flavor mapping to {output / 'estimation_flavor_reference.csv'}", flush=True)
+    if getattr(args, "summaries_only", False):
+        print(f"Saved summaries to {output}", flush=True)
+        return
     # Retain every original purchase column needed downstream, including store
     # and DMA fields that demographic projections do not otherwise need.
     eligible = prepared_eligible
@@ -666,6 +805,8 @@ def main():
     parser.add_argument("--household-batches", type=int, default=16,
                         help="Household disk partitions; more batches reduce aggregation memory (default 16).")
     parser.add_argument("--no-figures", action="store_true")
+    parser.add_argument("--summaries-only", action="store_true",
+                        help="Skip writing the prepared estimation parquet.")
     parser.add_argument("--hhi-only", action="store_true",
                         help="Plot HHI from existing yogurt_household_flavors.csv in --output; skip raw data and all summaries.")
     args = parser.parse_args()

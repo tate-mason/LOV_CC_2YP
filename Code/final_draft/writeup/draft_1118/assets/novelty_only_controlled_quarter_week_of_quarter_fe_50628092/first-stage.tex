@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{First-Stage Estimates for the Price Control}
+\label{tab:first-stage-price-control}
+\begin{tabular}{lrrrrr}
+\toprule
+Flavor & IV coefficient & Std.\ error & $F$ statistic & Partial $R^2$ & Observations \\
+\midrule
+Plain & 0.3404 & 0.0047 & 5,251.5 & 0.0039 & 1,828,493 \\
+Berry & 0.2946 & 0.0044 & 4,429.2 & 0.0024 & 1,874,455 \\
+Other & 0.4150 & 0.0055 & 5,797.8 & 0.0031 & 2,008,788 \\
+\bottomrule
+\end{tabular}\par
+  \vspace{0.3em}
+  \parbox{\linewidth}{%
+  \raggedright\footnotesize
+\textit{Note:} Each first-stage regression instruments the local flavor price using the mean same-flavor price across other DMAs in the same calendar week, weighting each DMA equally. Regressions include DMA, year-quarter, and recurring week-of-quarter fixed effects, along with the three flavor-specific novelty controls. Standard errors are clustered at the household level. The reported F-statistics are the squared household-clustered t-statistics for the excluded instrument. Partial ($R^2$) measures the instrument's explanatory power conditional on the included controls and fixed effects.
+  }
+\end{table}

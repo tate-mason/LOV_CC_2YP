@@ -11,15 +11,29 @@
 #SBATCH --mail-type=END,FAIL            # Mail events (BEGIN, END, FAIL, ALL)
 
 # Refuse empirical execution on this computer, even with local path overrides.
-if [[ "$(uname -s)" != "Linux" || ! -d /scratch/dtm63837/Kilts_Panel ]]; then
-    echo "Server-only empirical workflow. Copy back results only, never research records." >&2
+server_root=/scratch/dtm63837/Kilts_Panel
+if [[ "$(uname -s)" != "Linux" || ! -d "$server_root" || -z "${SLURM_JOB_ID:-}" ]]; then
+    echo "Submit with sbatch on the research server. Copy back aggregate results only." >&2
     exit 1
 fi
 
 set -euo pipefail
-git pull
+umask 077
 ml Python/3.13.5-GCCcore-14.3.0 # Load Python
+export MPLBACKEND=Agg
+export POLARS_MAX_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 
-pip install -qqq -r /scratch/dtm63837/Kilts_Panel/LOV_CC_2YP/shell_files/requirements.txt
+# Install only the dependencies used by the summary workflow.
+python3 -m pip install -q 'polars>=2.0' numpy pandas pyarrow matplotlib jinja2
 
-python /scratch/dtm63837/Kilts_Panel/LOV_CC_2YP/Code/final_draft/data_code/summ_stats.py --household-batches 16
+data_dir="$server_root/Data"
+script="$server_root/LOV_CC_2YP/Code/final_draft/data_code/summ_stats.py"
+output=$(mktemp -d "$data_dir/summary_audit_${SLURM_JOB_ID}.XXXXXX")
+printf 'Summary output directory: %s\n' "$output"
+
+python3 -B -u "$script" \
+    --data-dir "$data_dir" \
+    --output "$output" \
+    --first-year 2006 --last-year 2015 \
+    --household-batches 16 \
+    --summaries-only

@@ -6,11 +6,15 @@
 \toprule
 Flavor & IV coefficient & Std.\ error & $F$ statistic & Partial $R^2$ & Observations \\
 \midrule
-Plain & -60.407 & 0.162 & 139,374.8 & 0.800 & 1,828,493 \\
-Berry & -115.599 & 0.129 & 798,509.7 & 0.694 & 1,874,455 \\
-Other & -160.273 & 0.432 & 137,579.3 & 0.222 & 2,008,788 \\
+Plain & 0.34 & 0.005 & 5,797.8 & 0.004 & 1,828,493 \\
+Berry & 0.29 & 0.004 & 4,429.2 & 0.002 & 1,874,455 \\
+Other & 0.42 & 0.006 & 5,251.5 & 0.003 & 2,008,788 \\
 \bottomrule
 \end{tabular}
 \par\smallskip\footnotesize
-\textit{Note:} Each equation uses the same-week price of its own flavor in other DMAs, averaging within each DMA before giving each DMA equal weight. The regressions include DMA and week fixed effects and the three flavor novelty terms. Standard errors are clustered by household. The $F$ statistic is the squared clustered $t$ statistic on the excluded instrument.
+  \vspace{0.3em}
+  \parbox{\linewidth}{%
+  \raggedright\footnotesize
+\textit{Note:} Each first-stage regression instruments the local flavor price using the mean same-flavor price across other DMAs in the same calendar week, weighting each DMA equally. Regressions include DMA, year-quarter, and recurring week-of-quarter fixed effects, along with the three flavor-specific novelty controls. Standard errors are clustered at the household level. The reported F-statistics are the squared household-clustered t-statistics for the excluded instrument. Partial \(R^2\) measures the instrument's explanatory power conditional on the included controls and fixed effects.
+  }
 \end{table}

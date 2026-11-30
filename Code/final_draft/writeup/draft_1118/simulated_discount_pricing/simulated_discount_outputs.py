@@ -59,7 +59,7 @@ def plot_baseline(menus, selected, output):
     save(fig, output, 'observed_baseline_price_distribution')
 
 
-def plot_policy(policy, output, column, ylabel, stem):
+def plot_policy(policy, output, column, ylabel, stem, *, relative_to_common=False):
     fig, axes = plt.subplots(2, 2, figsize=(8.8, 5.6), sharex=True, sharey=True, layout='constrained')
     for axis, decision, title in zip(axes.flat, DECISIONS, TITLES):
         data = policy[policy.decision == decision]
@@ -70,7 +70,14 @@ def plot_policy(policy, output, column, ylabel, stem):
         for quintile in QUINTILES:
             group = groups[groups.quintile == quintile]
             values.append(np.average(group[column], weights=group.environment_weight))
-        axis.axhline(common_value, linestyle='--', color='0.4', label='Common-discount pricing')
+        if relative_to_common:
+            values = (100 * (np.asarray(values) - common_value) / abs(common_value)
+                      if common_value != 0 else np.full(len(values), np.nan))
+            if common_value == 0:
+                title += '\nRelative change undefined'
+            common_value = 0
+        baseline_label = 'Uniform discount' if relative_to_common else 'Common-discount pricing'
+        axis.axhline(common_value, linestyle='--', color='0.4', label=baseline_label)
         axis.plot(QUINTILES, values, 'o-', color='#31586f', label='Quintile-targeted discount pricing')
         axis.set_title(title)
     axes[0, 0].legend(frameon=False, fontsize=8)
@@ -80,7 +87,7 @@ def plot_policy(policy, output, column, ylabel, stem):
 
 
 def plot_welfare(summary, output, difference, ylabel, stem):
-    fig, axes = plt.subplots(2, 3, figsize=(10, 5.2), sharex=True, sharey='col', layout='constrained')
+    fig, axes = plt.subplots(2, 3, figsize=(10, 5.2), sharex=True, sharey='row', layout='constrained')
     for row, (history, state) in zip(axes, [('j', 'Initially inside'), ('0', 'Initially outside')]):
         points = summary[summary.history == history].set_index('quintile').reindex(QUINTILES)
         for axis, (metric, name) in zip(row, [('consumer_surplus', 'Consumer surplus'),
@@ -127,6 +134,8 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
 
     plot_baseline(menus, environments, output)
     plot_policy(policy, output, 'discount_percent', 'Discount from observed baseline (%)', 'optimal_discounts')
+    plot_policy(policy, output, 'discount_percent', 'Change relative to uniform discount (%)',
+                'discount_difference_from_uniform', relative_to_common=True)
     plot_policy(policy, output, 'price', 'Offered price ($)', 'optimal_offered_prices')
     plot_welfare(by_group, output, 'pct', 'Change relative to common-discount pricing (%)',
                  'welfare_percentage_changes')

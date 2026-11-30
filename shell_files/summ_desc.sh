@@ -37,3 +37,20 @@ python3 -B -u "$script" \
     --first-year 2006 --last-year 2015 \
     --household-batches 16 \
     --summaries-only
+
+# Build a portable archive from an explicit list of aggregate outputs.
+bundle="$output/summary_aggregates.tar.gz"
+tar -czf "$bundle" -C "$output" \
+    full_panel_vs_yogurt.tex \
+    summary_sample_flow.csv \
+    observed_shopping_week_transitions.csv \
+    observed_shopping_week_audit.csv \
+    flavor_mapping_audit.csv \
+    flavor_shares.pdf \
+    flavor_hhi_histogram.pdf \
+    aggregated_flavors/flavor_transitions.pdf \
+    full_panel_head_age.tex full_panel_income.tex \
+    full_panel_race_original.tex full_panel_hispanic_origin.tex \
+    repeat_yogurt_shopping_head_age.tex repeat_yogurt_shopping_income.tex \
+    repeat_yogurt_shopping_race_original.tex repeat_yogurt_shopping_hispanic_origin.tex
+printf 'Aggregate archive to copy back: %s\n' "$bundle"

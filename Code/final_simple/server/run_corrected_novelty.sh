@@ -10,8 +10,21 @@
 
 set -euo pipefail
 umask 077
-if [[ "$(uname -s)" != Linux || -z "${SLURM_JOB_ID:-}" || $# != 3 ]]; then
-    echo "Submit with sbatch: $0 ORIGINAL_FIT_DIR CORRECTED_SUPPLEMENTED_DESCRIPTOR_CSV NEW_OUTPUT_DIR" >&2
+if [[ "$(uname -s)" != Linux || -z "${SLURM_JOB_ID:-}" ]]; then
+    echo "Submit this job with sbatch on Sapelo." >&2
+    exit 1
+fi
+if [[ $# == 0 ]]; then
+    root=/scratch/dtm63837/Kilts_Panel
+    baseline="$root/rebuilds/run_49942107"
+    fit="$baseline/fits/novelty_only_controlled_quarter_week_of_quarter_fe_50628092"
+    reference="$baseline/data/summary_outputs/recovered_flavor_reference.csv"
+    if [[ ! -f "$reference" ]]; then
+        reference="$root/nielsen_extracts/nielsen_extracts/RMS/Reference_Documentation/2006-2020_Documentation/Latest_Flavor_2010.csv"
+    fi
+    set -- "$fit" "$reference" "$root/novelty_corrected_mapping_controlled"
+elif [[ $# != 3 ]]; then
+    echo "Usage: sbatch $0 [ORIGINAL_FIT_DIR DESCRIPTOR_CSV NEW_OUTPUT_DIR]" >&2
     exit 1
 fi
 script_dir="$(git rev-parse --show-toplevel)/Code/final_simple/server"

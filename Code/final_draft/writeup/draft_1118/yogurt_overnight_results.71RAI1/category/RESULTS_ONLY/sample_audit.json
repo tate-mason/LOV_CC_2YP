@@ -1,0 +1,18 @@
+{
+  "observation_unit": "observed shopping week; all trips within week pooled",
+  "timing": "consecutive observed shopping weeks; no adjacency requirement",
+  "observed_weeks": 3014425,
+  "scoring_weeks": 2326375,
+  "cohort_households": 15808,
+  "fitted_households": 15581,
+  "initial_inside": 3269,
+  "initial_outside": 12312,
+  "excluded_unknown_initial": 0,
+  "zero_yogurt_scoring_weeks": 1806031,
+  "category_only_scoring_weeks": 316772,
+  "market_price_fallback_cells": 7686192,
+  "excluded_price_coverage_weeks": 677252,
+  "cohort": "existing single-person matched-yogurt cohort; not expanded to never-yogurt households",
+  "price_exposure": "mean quoted UPC price per flavor/store/week; same-week DMA fallback",
+  "history": "previous actual observed shopping week, constructed before price exclusions"
+}

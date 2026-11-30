@@ -1,0 +1,23 @@
+{
+  "model": "category_switching_with_flavor_tastes",
+  "converged": true,
+  "habit": false,
+  "nll": 1040873.3464247069,
+  "draws": 128,
+  "seed": 306,
+  "gradient_max": 9.53459038662297e-06,
+  "flavors": [
+    "other",
+    "berry",
+    "plain"
+  ],
+  "likelihood": "one Bernoulli yogurt/no-yogurt outcome per observed shopping week",
+  "package_counts_used_as_choices": false,
+  "category_history": "yogurt versus no yogurt, not flavor switching",
+  "price_control": false,
+  "observation_unit": "observed shopping week",
+  "learning": false,
+  "population_distribution_same_across_initial_states": true,
+  "refit_on_rebuilt_sample": true,
+  "input_parameter_sha256": "c07348b719f79bdd2481fdb890c09ffe1c8c1c571a02ecbf9d4d4dbaa5dc9d58"
+}

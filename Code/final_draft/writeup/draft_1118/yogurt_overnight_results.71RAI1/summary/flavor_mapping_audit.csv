@@ -1,0 +1,1181 @@
+detailed_label,resolved_group,detailed_conflict,grouped_conflict,purchase_lines,packages,percent_packages
+st,berry,False,False,54261,108763.0,7.678188573538372
+bb,berry,False,False,41523,85401.0,6.0289343100939705
+plain,plain,False,False,42581,78165.0,5.518104593019932
+vanilla,other,False,False,37535,72167.0,5.094672221127991
+peach,other,False,False,34149,65748.0,4.641519104226629
+rby,berry,False,False,22209,48276.0,3.408072888538735
+cherry,berry,False,False,19142,42547.0,3.003630731391531
+st & bn,berry,False,False,17846,42482.0,2.999042017791502
+h-p,other,False,False,14022,36730.0,2.592976161985826
+black cherry,berry,False,False,17019,33940.0,2.396014455153796
+klp,other,False,False,13067,29799.0,2.103678101035002
+orange creme,other,False,False,10734,27514.0,1.9423671690955082
+pineapple,other,False,False,11030,24609.0,1.7372869689711188
+blackberry,berry,False,False,10052,22253.0,1.5709637498685158
+mixed berry,berry,False,False,10013,21906.0,1.5464670788037436
+very cherry,berry,False,False,8036,21886.0,1.5450551669268116
+bb patch,berry,False,False,8060,20140.0,1.421795260070638
+french vanilla,other,False,False,7187,17152.0,1.2108556256569802
+boston cream pie,other,False,False,6820,16265.0,1.1482373339150411
+very vanilla,other,False,False,5573,15435.0,1.0896429910223584
+red rby,berry,False,False,6295,15190.0,1.07234707052994
+lemon cream pie,other,False,False,6731,14757.0,1.0417791783943597
+key lime,other,False,False,6973,13906.0,0.9817023280308983
+chocolate mousse,other,False,False,4294,12432.0,0.8776444227010016
+st cheesecake,berry,False,False,5461,12275.0,0.8665609144670845
+white chocolate,other,False,False,4931,11917.0,0.8412876918699996
+pomegranate,other,False,False,5440,11557.0,0.8158732780852216
+lemon,other,False,False,5070,11039.0,0.7793047604726799
+coffee,other,False,False,2959,9855.0,0.6957195773582988
+mango,other,False,False,4672,9714.0,0.6857655986259275
+honey,other,False,False,5612,9633.0,0.6800473555243524
+st mist,berry,False,False,2898,9113.0,0.6433376467241174
+rby cheesecake,berry,False,False,3548,7844.0,0.5537518381327748
+apricot mango,other,False,False,3444,7756.0,0.5475394258742735
+cherry & vanilla,berry,False,False,3536,7663.0,0.5409740356465392
+pina colada,other,False,False,2986,7633.0,0.538856167831141
+bn cream pie,other,False,False,3434,7318.0,0.5166185557694603
+ick & creamy klp,other,False,False,2348,6879.0,0.48562709007080035
+st shortcake,berry,False,False,3059,6833.0,0.4823796927538565
+pineapple upside,other,False,False,2954,6739.0,0.4757437069322756
+apple turnover,other,False,False,2932,6403.0,0.4520235873998161
+natural vanilla,other,False,False,4298,5885.0,0.4154550697872743
+creamy vanilla,other,False,False,2083,5744.0,0.40550109105490295
+blood orange,other,False,False,2668,5228.0,0.3690737646300544
+coconut,other,False,False,2441,4936.0,0.34845985122684553
+assorted,other,False,False,2351,4875.0,0.3441535200022026
+vanilla/m&mc,other,False,False,1761,4731.0,0.3339877544882914
+ckncr/nab oreo c,other,False,False,1968,4664.0,0.3292578497005688
+l-c,other,False,False,1727,4631.0,0.3269281951036308
+st/granola,berry,False,False,2666,4609.0,0.3253750920390055
+berries n cream,berry,False,False,2116,4587.0,0.3238219889743802
+bacon,other,False,False,2020,4582.0,0.32346901100514713
+lemon burst,other,False,False,1948,4558.0,0.3217747167528286
+ick & creamy st,berry,False,False,1788,4434.0,0.31302086311584953
+lemon meringue,other,False,False,1921,4305.0,0.30391403150963736
+blackberry harve,berry,False,False,1717,4098.0,0.28930074358339003
+red velvet cake,other,False,False,1916,4089.0,0.28866538323877056
+blackberry pomeg,berry,False,False,2369,3985.0,0.28132344147872357
+e strb,berry,False,False,3016,3822.0,0.26981635968172685
+bn,other,False,False,1767,3755.0,0.2650864548940043
+apple cinnamon,other,False,False,1962,3500.0,0.24708457846311982
+plain/st,berry,False,False,1615,3454.0,0.24383718114617595
+ick & creamy cherry cobbler,berry,False,False,1552,3431.0,0.24221348248770402
+rby mousse,berry,False,False,1399,3416.0,0.24115454858000493
+creamy st,berry,False,False,1313,3379.0,0.23854251160768053
+st orange sunris,berry,False,False,1554,3376.0,0.2383307248261407
+boysenberry,berry,False,False,1240,3203.0,0.22611768709067795
+e vanilla,other,False,False,2534,3148.0,0.22223492942911463
+liver,other,False,False,1486,3090.0,0.2181403849860115
+chocolate underg,other,False,False,1228,3062.0,0.21616370835830653
+e blueberry,berry,False,False,2276,3038.0,0.214469414105988
+ick & creamy peaches n cream,other,False,False,1233,2984.0,0.2106572520382713
+ick & creamy lemon meringue,other,False,False,1181,2923.0,0.20635092081362835
+st & kiwi,berry,False,False,1244,2774.0,0.1958321773304841
+ick & creamy cinnamon roll,other,False,False,1171,2651.0,0.1871489192873516
+vanilla creme mo,other,False,False,789,2630.0,0.1856664118165729
+v-c,other,False,False,1549,2622.0,0.18510164706580004
+ick & creamy mixed berry,berry,False,False,1147,2620.0,0.18496045587810683
+passion fruit,other,False,False,1244,2616.0,0.18467807350272042
+st mango,berry,False,False,1017,2543.0,0.1795245951519182
+plain/caramelized almonds,plain,False,False,1145,2520.0,0.17790089649344626
+rby goji & bb acai,berry,False,False,1908,2440.0,0.1722532489857178
+st & peach,berry,False,False,2130,2397.0,0.16921763845031376
+ick & creamy french vanilla,other,False,False,953,2384.0,0.1682998957303079
+black cherry burst,berry,False,False,746,2365.0,0.1669585794472224
+tp fruit pineapple mango,other,False,False,1099,2359.0,0.16653500588414274
+strb smoothie,berry,False,False,1100,2344.0,0.16547607197644368
+black forest cak,berry,False,False,1108,2312.0,0.16321701297335228
+pear,other,False,False,1213,2305.0,0.16272284381642604
+t-c-v,other,False,False,1311,2305.0,0.16272284381642604
+acl/ta&dcc,other,False,False,943,2233.0,0.15763996105947045
+unknown,other,False,False,1172,2227.0,0.1572163874963908
+vanilla bean,other,False,False,1387,2226.0,0.1571457919025442
+chocolate rby mo,berry,False,False,930,2192.0,0.1547455417117596
+vanilla/nestle c,other,False,False,926,2164.0,0.15276886508405466
+marionberry,berry,False,False,862,2155.0,0.1521335047394352
+plain/bb,berry,False,False,987,2154.0,0.1520629091455886
+pomegranate berr,berry,False,False,958,2103.0,0.14846253385941172
+ick & creamy bb pie,berry,False,False,894,2076.0,0.14655645282555335
+strb,berry,False,False,1555,2076.0,0.14655645282555335
+triple berry tor,berry,False,False,1005,2033.0,0.1435208422901493
+apple pie,other,False,False,965,1962.0,0.1385085551270403
+honey vanilla,other,False,False,1207,1956.0,0.13808498156396068
+pineapple & coco,other,False,False,819,1933.0,0.13646128290548876
+peaches n cream,other,False,False,686,1887.0,0.13321388558854488
+white chocolate rby,berry,False,False,727,1849.0,0.13053125302237387
+key lime crumble/gc&wc,other,False,False,804,1841.0,0.12996648827160104
+vanilla/hrsh res,other,False,False,759,1779.0,0.12558956145311148
+bn cream,other,False,False,852,1743.0,0.12304812007463367
+orange cream,other,False,False,810,1722.0,0.12156561260385496
+plain/cherry pomegranate,berry,False,False,924,1692.0,0.11944774478845678
+cherry pomegrana,berry,False,False,772,1686.0,0.11902417122537715
+cafe latte,other,False,False,653,1681.0,0.11867119325614411
+plain/crunchy granola,plain,False,False,774,1678.0,0.1184594064746043
+plain/honey,plain,False,False,746,1676.0,0.1183182152869111
+bb acai,berry,False,False,924,1641.0,0.11584736950227989
+maple,other,False,False,533,1632.0,0.11521200915766044
+creamy blackberry harve,berry,False,False,732,1594.0,0.11252937659148943
+creamy st & bn,berry,False,False,598,1591.0,0.1123175898099496
+bb/granola,berry,False,False,951,1546.0,0.10914078808685235
+bb bliss,berry,False,False,642,1506.0,0.10631696433298812
+plain/bb acai,berry,False,False,653,1476.0,0.10419909651758996
+peaches & cream,other,False,False,712,1458.0,0.10292837582835106
+ick & creamy orange cream,other,False,False,543,1457.0,0.10285778023450445
+apricot,other,False,False,821,1429.0,0.10088110360679949
+bb & st,berry,False,False,1316,1410.0,0.09953978732371399
+orange bliss,other,False,False,511,1402.0,0.09897502257294113
+key lime pie,other,False,False,649,1367.0,0.09650417678830994
+amaretto cheesec,other,False,False,699,1354.0,0.09558643406830407
+caramel,other,False,False,575,1246.0,0.08796210993287065
+st rby,berry,False,False,598,1245.0,0.08789151433902405
+blueberry,berry,False,False,903,1240.0,0.08753853636979102
+st bn & vanilla,berry,False,False,1099,1183.0,0.08351458752053449
+vanilla/cereal,other,False,False,763,1181.0,0.08337339633284128
+st sensation,berry,False,False,558,1115.0,0.07871408713896531
+blackberry creme,berry,False,False,570,1104.0,0.07793753560665265
+e st,berry,False,False,868,1086.0,0.07666681491741376
+cherry cheesecake mousse,berry,False,False,350,1058.0,0.07469013828970879
+plain/rby,berry,False,False,437,1041.0,0.0734900131943165
+plain/peach,plain,False,False,486,1038.0,0.07327822641277668
+huckleberry,berry,False,False,496,1032.0,0.07285465284969704
+rby chocolate,berry,False,False,554,1003.0,0.07080738062814548
+st/nestle cc pie,berry,False,False,453,981.0,0.06925427756352015
+chocolate rby pa,berry,False,False,885,956.0,0.067489387717355
+lemon torte parf,other,False,False,863,955.0,0.0674187921235084
+rby/granola,berry,False,False,507,951.0,0.06713640974812199
+e blueberry & strb,berry,False,False,735,937.0,0.06614807143426951
+creamy royal rby,berry,False,False,465,934.0,0.06593628465272969
+bb & cream,berry,False,False,478,907.0,0.06403020361887134
+apple cinnamon oat,other,False,False,402,898.0,0.06339484327425189
+peach smoothie,other,False,False,383,897.0,0.06332424768040527
+caramel macchiato,other,False,False,567,896.0,0.06325365208655867
+rby rhapsody,berry,False,False,518,890.0,0.06283007852347904
+peach passion smoothie,other,False,False,380,857.0,0.06050042392654105
+st & cereal,berry,False,False,641,853.0,0.06021804155115463
+cherry cheesecak,berry,False,False,415,851.0,0.06007685036346142
+chocolate cherry mousse,berry,False,False,411,848.0,0.059865063581921604
+creamy klp,other,False,False,388,844.0,0.059582681206535176
+black chjb,berry,False,False,371,833.0,0.05880612967422252
+dulce de leche m,other,False,False,407,828.0,0.058453151704989485
+bn creme,other,False,False,370,810.0,0.05718243101575059
+garden bb,berry,False,False,554,804.0,0.05675885745267095
+bn maple oat,other,False,False,396,802.0,0.05661766626497774
+peach passion,other,False,False,467,802.0,0.05661766626497774
+blackberry pie,berry,False,False,384,798.0,0.05633528388959132
+plain/chocolate coconut cc,plain,False,False,496,792.0,0.05591171032651168
+orange mango,other,False,False,367,785.0,0.055417541169585444
+it+0% fat plusmx-bry smoothie,berry,False,False,686,776.0,0.05478218082496599
+st cheesecake mss,berry,False,False,359,775.0,0.05471158523111939
+pln,plain,False,False,541,770.0,0.05435860726188636
+e peach,other,False,False,613,768.0,0.05421741607419315
+st bn & peach,berry,False,False,690,763.0,0.05386443810496012
+st mss,berry,False,False,361,761.0,0.05372324691726691
+banana berry smoothie,berry,False,False,419,758.0,0.05351146013572709
+st creme,berry,False,False,293,749.0,0.05287609979110764
+prune,other,False,False,580,748.0,0.05280550419726104
+bb oat,berry,False,False,420,742.0,0.0523819306341814
+st & h-p,berry,False,False,685,728.0,0.051393592320328925
+rby lmd,berry,False,False,378,720.0,0.050828827569556076
+h-p & st,berry,False,False,660,697.0,0.049205128911084146
+luscious lemon,other,False,False,341,688.0,0.048569768566464694
+pineapple & coconut,other,False,False,451,681.0,0.048075599409538455
+coconut cream pie,other,False,False,292,679.0,0.04793440822184524
+st patch,berry,False,False,481,678.0,0.04786381262799864
+cranberry rby,berry,False,False,505,676.0,0.04772262144030543
+black cherry jubilee,berry,False,False,316,669.0,0.047228452283379185
+e strb & pomegrana,berry,False,False,595,667.0,0.04708726109568598
+vanilla/almond,other,False,False,316,663.0,0.04680487872029956
+bb cheesecake,berry,False,False,502,647.0,0.045675349218753866
+st rhubarb,berry,False,False,339,639.0,0.04511058446798102
+cherry vanilla,berry,False,False,294,638.0,0.045039988874134414
+creamy peaches n cream,other,False,False,317,638.0,0.045039988874134414
+wild berries,berry,False,False,286,638.0,0.045039988874134414
+tangerine,other,False,False,330,630.0,0.044475224123361565
+chocolate mint mousse,other,False,False,333,621.0,0.04383986377874212
+e mx-bry,berry,False,False,446,598.0,0.04221616512027019
+black cherry mss,berry,False,False,323,590.0,0.04165140036949734
+it+0% fat pluspeach passion fr,other,False,False,474,580.0,0.040945444431031285
+vanilla cherry,berry,False,False,291,579.0,0.04087484883718468
+plain/dcs/r,plain,False,False,309,577.0,0.04073365764949147
+strb & banana sm,berry,False,False,265,553.0,0.039039363397172934
+plain/cherry,berry,False,False,204,547.0,0.0386157898340933
+vanilla & cereal,other,False,False,406,546.0,0.03854519424024669
+classic st,berry,False,False,266,539.0,0.03805102508332045
+st & cream,berry,False,False,282,536.0,0.03783923830178063
+st & mixed berry,berry,False,False,492,534.0,0.037698047114087425
+blueberries & cream,berry,False,False,250,532.0,0.03755685592639421
+plain/honeyed apricot,plain,False,False,280,524.0,0.03699209117562137
+it+0% fat plusstrb & banana sm,berry,False,False,466,520.0,0.03670970880023494
+e klp,other,False,False,433,512.0,0.0361449440494621
+sc cc/sp c&pp,other,False,False,286,511.0,0.036074348455615496
+peach cobbler,other,False,False,400,509.0,0.03593315726792228
+creamy latte mousse,other,False,False,261,500.0,0.03529779692330283
+bb & rby & st,berry,False,False,449,498.0,0.03515660573560962
+plain/mg-g,plain,False,False,240,489.0,0.03452124539099017
+coconut creme,other,False,False,268,488.0,0.034450649797143566
+st splash & berr,berry,False,False,384,488.0,0.034450649797143566
+tp,other,False,False,148,488.0,0.034450649797143566
+peachy pistachio/p&dc,other,False,False,296,482.0,0.03402707623406393
+bb mss,berry,False,False,276,481.0,0.03395648064021732
+apple & cinnamon,other,False,False,192,475.0,0.03353290707713769
+lemon meringue mss,other,False,False,245,474.0,0.03346231148329108
+creme caramel pa,other,False,False,410,472.0,0.033321120295597875
+rby & cream,berry,False,False,272,467.0,0.032968142326364844
+vanilla honey,other,False,False,374,467.0,0.032968142326364844
+newbury bb,berry,False,False,140,462.0,0.03261516435713182
+st & bn supreme,berry,False,False,204,460.0,0.032473973169438605
+splendid st,berry,False,False,247,458.0,0.03233278198174539
+te/htc&g,other,False,False,263,455.0,0.032120995200205574
+tp peach,other,False,False,210,454.0,0.03205039960635897
+vanilla/nbpc,other,False,False,232,448.0,0.031626826043279335
+creamy bb & cream,berry,False,False,242,439.0,0.030991465698659886
+peach & cereal,other,False,False,333,439.0,0.030991465698659886
+vanilla cupcake mss,other,False,False,224,439.0,0.030991465698659886
+pomegranate smoo,other,False,False,357,430.0,0.030356105354040434
+pomegranate rby,berry,False,False,235,424.0,0.029932531790960802
+black cherry & pomegranate,berry,False,False,263,421.0,0.029720745009420985
+cherry cheesecake,berry,False,False,223,415.0,0.02929717144634135
+apple pie a la m,other,False,False,260,414.0,0.029226575852494743
+triple berry cre,berry,False,False,368,414.0,0.029226575852494743
+honey st,berry,False,False,346,411.0,0.02901478907095493
+st parfait/grano,berry,False,False,340,400.0,0.028238237538642266
+caramel apple pie,other,False,False,198,398.0,0.028097046350949055
+bb patch & st,berry,False,False,361,389.0,0.027461686006329603
+strb kiwi smoothie,berry,False,False,182,389.0,0.027461686006329603
+peach & st,berry,False,False,361,382.0,0.026967516849403364
+orange & creme,other,False,False,113,379.0,0.026755730067863547
+st & bb,berry,False,False,282,379.0,0.026755730067863547
+chocolate,other,False,False,256,370.0,0.026120369723244094
+orange vanilla,other,False,False,156,370.0,0.026120369723244094
+it+0% fat plusstrb smoothie,berry,False,False,310,366.0,0.025837987347857673
+peach passion fruit,other,False,False,199,364.0,0.025696796160164462
+sfpra,other,False,False,174,360.0,0.025414413784778038
+st n cream,berry,False,False,299,359.0,0.025343818190931434
+peach & st & bn,berry,False,False,264,357.0,0.02520262700323822
+cheesecake/gcp,other,False,False,286,356.0,0.025132031409391617
+bb parfait/grano,berry,False,False,278,355.0,0.02506143581554501
+chocolate chip,other,False,False,226,354.0,0.024990840221698403
+cranberry oat,berry,False,False,178,354.0,0.024990840221698403
+chocolate rby truffle,berry,False,False,135,350.0,0.024708457846311982
+strb parfait smoothie,berry,False,False,220,349.0,0.024637862252465375
+vanilla/ddcp,other,False,False,184,348.0,0.02456726665861877
+st riptide & bik,berry,False,False,272,345.0,0.024355479877078954
+per shots peach,other,False,False,273,333.0,0.023508332750919684
+st cheesecake/grm crumble,berry,False,False,221,332.0,0.02343773715707308
+peach & mango,other,False,False,173,329.0,0.023225950375533263
+peach/granola,other,False,False,239,325.0,0.022943568000146842
+rby n cream,berry,False,False,182,324.0,0.022872972406300235
+chocolate covered st,berry,False,False,172,319.0,0.022519994437067207
+wild bb,berry,False,False,244,312.0,0.02202582528014097
+st cream,berry,False,False,151,306.0,0.021602251717061333
+just peachy,other,False,False,156,304.0,0.021461060529368123
+n peach,other,False,False,197,304.0,0.021461060529368123
+n vanilla pear,other,False,False,194,303.0,0.021390464935521516
+st lmd,berry,False,False,150,303.0,0.021390464935521516
+st & st & bn,berry,False,False,280,301.0,0.021249273747828305
+rby mss,berry,False,False,162,300.0,0.0211786781539817
+oregon st,berry,False,False,143,299.0,0.021108082560135095
+blackberry & rby,berry,False,False,168,296.0,0.020896295778595277
+plain/mango,plain,False,False,181,296.0,0.020896295778595277
+bb power/cp&ssw,berry,False,False,173,291.0,0.02054331780936225
+tart cherry,berry,False,False,174,287.0,0.020260935433975825
+vanilla chch/rby,berry,False,False,150,286.0,0.020190339840129218
+plain/key lime,plain,False,False,148,284.0,0.020049148652436007
+mx-bry smoothie,berry,False,False,155,283.0,0.019978553058589404
+ppf,other,False,False,158,282.0,0.019907957464742797
+nutty for nana/dc&hra,other,False,False,161,280.0,0.019766766277049586
+mixed berry medley,berry,False,False,144,279.0,0.01969617068320298
+pomegranate cherry,berry,False,False,126,278.0,0.019625575089356376
+cherry & bb,berry,False,False,202,274.0,0.01934319271396995
+banilla,other,False,False,258,272.0,0.01920200152627674
+seedless rby,berry,False,False,144,272.0,0.01920200152627674
+chocolate haze craze/h&cc,other,False,False,150,269.0,0.018990214744736923
+guava,other,False,False,139,260.0,0.01835485440011747
+st-x smoothie,berry,False,False,224,257.0,0.018143067618577657
+cafe mocha,other,False,False,142,256.0,0.01807247202473105
+rby lemon,berry,False,False,115,256.0,0.01807247202473105
+plain/st goji,berry,False,False,141,255.0,0.018001876430884443
+st parfait cc/granola,berry,False,False,126,255.0,0.018001876430884443
+boysenberry bliss,berry,False,False,162,249.0,0.01757830286780481
+black cherries,berry,False,False,110,248.0,0.017507707273958204
+ckncr,other,False,False,95,247.0,0.017437111680111597
+pina colada blend smoothie,other,False,False,64,247.0,0.017437111680111597
+rby acai berry,berry,False,False,106,244.0,0.017225324898571783
+vanilla chai,other,False,False,111,243.0,0.017154729304725176
+vanilla/candy pieces/m&mc,other,False,False,210,242.0,0.01708413371087857
+wild berry smoot,berry,False,False,106,242.0,0.01708413371087857
+lemon/shortbread cps,other,False,False,132,240.0,0.01694294252318536
+ckncr/nab oreo cke pieces,other,False,False,199,239.0,0.01687234692933875
+burstin'melonber,berry,False,False,178,237.0,0.01673115574164554
+plain/blood orange,plain,False,False,134,236.0,0.016660560147798938
+st/candy pieces,berry,False,False,160,234.0,0.016519368960105724
+n - ic str,berry,False,False,144,230.0,0.016236986584719303
+fig,other,False,False,110,227.0,0.016025199803179485
+peach parfait/crunchy granola,other,False,False,110,224.0,0.015813413021639668
+juicy peach,other,False,False,100,223.0,0.015742817427793064
+st bn,berry,False,False,191,223.0,0.015742817427793064
+cherry chocolate,berry,False,False,128,221.0,0.015601626240099852
+rbs/brownie bites,berry,False,False,159,217.0,0.015319243864713429
+st & vanilla,berry,False,False,153,217.0,0.015319243864713429
+creamy creme caramel,other,False,False,110,215.0,0.015178052677020217
+mixed berry & black cherry,berry,False,False,212,215.0,0.015178052677020217
+bn & st,berry,False,False,93,214.0,0.015107457083173612
+cherry vanilla s,berry,False,False,56,214.0,0.015107457083173612
+marionberry smoothie,berry,False,False,42,214.0,0.015107457083173612
+cherry/granola,berry,False,False,160,213.0,0.015036861489327006
+bn foster,other,False,False,140,212.0,0.014966265895480401
+strb & banana smoothie,berry,False,False,87,212.0,0.014966265895480401
+p-b,other,False,False,99,207.0,0.014613287926247371
+banana creme,other,False,False,106,205.0,0.01447209673855416
+pina colada smoothie,other,False,False,123,205.0,0.01447209673855416
+strb & banana,berry,False,False,173,205.0,0.01447209673855416
+vanill parfait/crunchy granola,other,False,False,89,205.0,0.01447209673855416
+berry bash,berry,False,False,94,202.0,0.014260309957014343
+onsin select bb,berry,False,False,83,202.0,0.014260309957014343
+pomegranate bb,berry,False,False,80,200.0,0.014119118769321133
+bb crumb pie,berry,False,False,135,197.0,0.013907331987781315
+st bn bash & rby,berry,False,False,166,197.0,0.013907331987781315
+vanilla & key lime pie,other,False,False,174,195.0,0.013766140800088105
+acai,other,False,False,92,194.0,0.013695545206241498
+n cherry & vanilla,berry,False,False,141,192.0,0.013554354018548287
+n st & bn,berry,False,False,165,191.0,0.013483758424701682
+black cherry bur,berry,False,False,90,190.0,0.013413162830855075
+byp&bbp,berry,False,False,181,190.0,0.013413162830855075
+onsin select pina colada,other,False,False,76,190.0,0.013413162830855075
+vanilla chocolate chunk,other,False,False,115,189.0,0.01334256723700847
+pomegranate cher,berry,False,False,49,188.0,0.013271971643161865
+vanilla/cck piec,other,False,False,174,188.0,0.013271971643161865
+onsin select rby,berry,False,False,56,186.0,0.013130780455468654
+swingin strb ban,berry,False,False,146,186.0,0.013130780455468654
+chocolate eclair parfait,other,False,False,157,185.0,0.013060184861622047
+triple cherry &,berry,False,False,154,185.0,0.013060184861622047
+homemade apple pie,other,False,False,126,180.0,0.012707206892389019
+vanilla golden cc/c&hpg,other,False,False,99,180.0,0.012707206892389019
+vanilla smoothie,other,False,False,98,180.0,0.012707206892389019
+n plain,plain,False,False,113,177.0,0.012495420110849201
+n yo-lite rby cheesecake,berry,False,False,57,177.0,0.012495420110849201
+wild berry smoothie,berry,False,False,107,177.0,0.012495420110849201
+ord peach,other,False,False,84,173.0,0.01221303773546278
+ctcdy & st & kiw,berry,False,False,140,170.0,0.012001250953922963
+peach & vanilla,other,False,False,163,169.0,0.011930655360076358
+vanilla/cccp,other,False,False,160,168.0,0.01186005976622975
+onsin select klp,other,False,False,85,167.0,0.011789464172383145
+pineapple/passion fruit,other,False,False,77,167.0,0.011789464172383145
+maraschino cherr,berry,False,False,85,166.0,0.01171886857853654
+strb banana,berry,False,False,70,166.0,0.01171886857853654
+st & st & vanill,berry,False,False,145,165.0,0.011648272984689935
+onsin select st & bn,berry,False,False,46,162.0,0.011436486203150117
+coconut creme pie,other,False,False,99,159.0,0.0112246994216103
+vanilla & key li,other,False,False,148,157.0,0.01108350823391709
+n black cherry,berry,False,False,106,156.0,0.011012912640070484
+n yo-lite orange,other,False,False,94,153.0,0.010801125858530667
+pumpkin pie,other,False,False,95,153.0,0.010801125858530667
+st sundae,berry,False,False,123,153.0,0.010801125858530667
+pumpkin,other,False,False,90,152.0,0.010730530264684061
+strb banana smoo,berry,False,False,72,151.0,0.010659934670837454
+cherry pomegranate,berry,False,False,132,150.0,0.01058933907699085
+n yo-lite black cherry,berry,False,False,78,149.0,0.010518743483144244
+plain/dcs/pg,plain,False,False,97,149.0,0.010518743483144244
+peach passion fruit smoothie,other,False,False,62,148.0,0.010448147889297639
+pomegranate berry,berry,False,False,67,147.0,0.010377552295451032
+almond creme,other,False,False,73,146.0,0.010306956701604426
+dulce de leche delight/ch&wcs,other,False,False,98,145.0,0.010236361107757821
+n vanilla,other,False,False,77,145.0,0.010236361107757821
+assorted/dccpwcc,other,False,False,71,144.0,0.010165765513911216
+northwest rby,berry,False,False,54,144.0,0.010165765513911216
+old fashioned vanilla,other,False,False,78,144.0,0.010165765513911216
+ande! creamy vanilla,other,False,False,137,143.0,0.010095169920064609
+raisin & brown sugar,other,False,False,58,140.0,0.009883383138524793
+rby chocolate chip,berry,False,False,87,139.0,0.009812787544678188
+n yo-lite rby,berry,False,False,84,138.0,0.009742191950831581
+passion fruit or,other,False,False,71,135.0,0.009530405169291765
+peanut butter dream/hrpbcmc,other,False,False,86,135.0,0.009530405169291765
+coconut macaroon mousse,other,False,False,67,134.0,0.009459809575445158
+rby cranberry,berry,False,False,86,132.0,0.009318618387751948
+n clementine,other,False,False,76,131.0,0.009248022793905342
+mango pomegranate,other,False,False,44,128.0,0.009036236012365525
+n yo-lite peach,other,False,False,72,128.0,0.009036236012365525
+st & rby,berry,False,False,122,128.0,0.009036236012365525
+mt berry,berry,False,False,88,127.0,0.00896564041851892
+onsin select st,berry,False,False,69,126.0,0.008895044824672314
+white cranberry st,berry,False,False,66,126.0,0.008895044824672314
+n orange cream,other,False,False,96,125.0,0.008824449230825707
+oregon bb,berry,False,False,67,125.0,0.008824449230825707
+peach cobbler/cpc,other,False,False,81,125.0,0.008824449230825707
+washington rby,berry,False,False,61,125.0,0.008824449230825707
+peach & passion fruit,other,False,False,84,123.0,0.008683258043132497
+st & creme,berry,False,False,69,123.0,0.008683258043132497
+onsin select peach,other,False,False,48,122.0,0.008612662449285892
+st fruit cup,berry,False,False,50,119.0,0.008400875667746074
+rby smoothie,berry,False,False,99,118.0,0.008330280073899469
+cherry chiffon,berry,False,False,49,117.0,0.008259684480052862
+vanilla/tt apple,other,False,False,72,117.0,0.008259684480052862
+peach parfait/gr,other,False,False,110,116.0,0.008189088886206257
+per shots blueberry,berry,False,False,98,116.0,0.008189088886206257
+st & pomegranate,berry,False,False,68,115.0,0.008118493292359651
+vanilla & st & b,berry,False,False,115,115.0,0.008118493292359651
+w-m & st bn burs,berry,False,False,96,115.0,0.008118493292359651
+coffee break bliss/bp&c,other,False,False,65,114.0,0.008047897698513046
+wild berry blend smoothie,berry,False,False,37,112.0,0.007906706510819834
+blackberry pomegranate,berry,False,False,76,110.0,0.007765515323126623
+pomegranite berr,berry,False,False,29,110.0,0.007765515323126623
+honey peach,other,False,False,67,108.0,0.007624324135433412
+orange & ginger,other,False,False,76,108.0,0.007624324135433412
+peach mango,other,False,False,52,107.0,0.007553728541586806
+peach parfait smoothie,other,False,False,82,107.0,0.007553728541586806
+ande! creamy st,berry,False,False,88,106.0,0.0074831329477402005
+baked apple pie,other,False,False,74,106.0,0.0074831329477402005
+n red rby,berry,False,False,83,106.0,0.0074831329477402005
+rockin rby smoot,berry,False,False,85,105.0,0.007412537353893594
+apple crisp,other,False,False,73,104.0,0.007341941760046989
+northwest berry,berry,False,False,50,103.0,0.007271346166200383
+n st,berry,False,False,76,102.0,0.007200750572353778
+pomegranate acai,other,False,False,72,102.0,0.007200750572353778
+vanilla pear,other,False,False,28,102.0,0.007200750572353778
+cherry cheesecake parfait,berry,False,False,86,101.0,0.007130154978507172
+citrus blend,other,False,False,52,101.0,0.007130154978507172
+rainbow sherbet,other,False,False,86,101.0,0.007130154978507172
+berry bn,berry,False,False,60,100.0,0.007059559384660566
+verry berry,berry,False,False,92,100.0,0.007059559384660566
+bb & vanilla & s,berry,False,False,72,99.0,0.00698896379081396
+blackberry burst,berry,False,False,59,98.0,0.006918368196967355
+byp&cbyr,other,False,False,96,98.0,0.006918368196967355
+n yo-lite cherry & vanilla,berry,False,False,54,98.0,0.006918368196967355
+mx-bry,berry,False,False,88,97.0,0.006847772603120749
+cool ctcdy & st,berry,False,False,93,95.0,0.0067065814154275375
+tp fruit,other,False,False,77,95.0,0.0067065814154275375
+bb crumble,berry,False,False,61,94.0,0.006635985821580932
+mint,other,False,False,50,94.0,0.006635985821580932
+pacific coast st,berry,False,False,54,94.0,0.006635985821580932
+strb banana smoothie,berry,False,False,43,94.0,0.006635985821580932
+n yo-lite french vanilla b,other,False,False,48,92.0,0.006494794633887721
+onsin select bn cream pie,other,False,False,27,92.0,0.006494794633887721
+vanilla/cps,other,False,False,31,92.0,0.006494794633887721
+berries & cream,berry,False,False,47,91.0,0.006424199040041116
+mocha,other,False,False,47,91.0,0.006424199040041116
+banana berry smo,berry,False,False,49,90.0,0.0063536034461945095
+n peach apricot va,other,False,False,62,90.0,0.0063536034461945095
+n yo-lite st rhubarb pie,berry,False,False,58,90.0,0.0063536034461945095
+st & bn & rby,berry,False,False,80,89.0,0.006283007852347904
+n bb,berry,False,False,47,88.0,0.006212412258501298
+n yo-lite st & bn,berry,False,False,49,88.0,0.006212412258501298
+sc & bp,other,False,False,72,88.0,0.006212412258501298
+st bn split,berry,False,False,79,88.0,0.006212412258501298
+st/nab oreo cke,berry,False,False,60,88.0,0.006212412258501298
+french vanilla mousse,other,False,False,72,87.0,0.006141816664654693
+n yo-lite st vanilla,berry,False,False,49,87.0,0.006141816664654693
+st smash,berry,False,False,78,87.0,0.006141816664654693
+bn split & st mi,berry,False,False,60,86.0,0.006071221070808087
+madagascar vanilla bean,other,False,False,50,86.0,0.006071221070808087
+st & bn/grape nuts cereal,berry,False,False,26,86.0,0.006071221070808087
+st bn bash,berry,False,False,68,86.0,0.006071221070808087
+st-x,berry,False,False,77,86.0,0.006071221070808087
+n yo-lite bb,berry,False,False,35,85.0,0.0060006254769614815
+vanilla & peach,other,False,False,74,85.0,0.0060006254769614815
+mandarin orange,other,False,False,48,84.0,0.005930029883114875
+wbb,berry,False,False,51,84.0,0.005930029883114875
+wild quebec bb,berry,False,False,60,84.0,0.005930029883114875
+mango smoothie,other,False,False,33,83.0,0.00585943428926827
+french vanilla/ch-crnfk,other,False,False,35,82.0,0.005788838695421664
+n yo-lite st cheesecake,berry,False,False,47,82.0,0.005788838695421664
+tp pineapple,other,False,False,29,82.0,0.005788838695421664
+anee wild blackberry,berry,False,False,30,81.0,0.005718243101575059
+double berry cherry,berry,False,False,42,81.0,0.005718243101575059
+vanilla/m&mscp,other,False,False,50,81.0,0.005718243101575059
+caramel cheesecake,other,False,False,46,80.0,0.005647647507728453
+rby & dark chocolate,berry,False,False,78,80.0,0.005647647507728453
+st mousse,berry,False,False,53,80.0,0.005647647507728453
+banana & strb,berry,False,False,72,79.0,0.005577051913881847
+vanilla/bn nut clusters,other,False,False,51,79.0,0.005577051913881847
+mc-gpp,other,False,False,74,77.0,0.005435860726188636
+mango & guava,other,False,False,38,76.0,0.005365265132342031
+radiant rby,berry,False,False,48,76.0,0.005365265132342031
+vapp/cc,other,False,False,66,76.0,0.005365265132342031
+wild berry blend,berry,False,False,35,75.0,0.005294669538495425
+e strb banana,berry,False,False,66,74.0,0.005224073944648819
+ions chch,berry,False,False,63,74.0,0.005224073944648819
+mango mss,other,False,False,40,73.0,0.005153478350802213
+paradise punch &,other,False,False,57,73.0,0.005153478350802213
+rby & creme,berry,False,False,34,73.0,0.005153478350802213
+n yo-lite vanilla,other,False,False,43,72.0,0.005082882756955608
+per shots strb & banana,berry,False,False,51,72.0,0.005082882756955608
+mixed berries,berry,False,False,52,71.0,0.005012287163109002
+bcp,other,False,False,44,70.0,0.0049416915692623966
+honey/banana,other,False,False,32,70.0,0.0049416915692623966
+mixed berry/granola,berry,False,False,22,70.0,0.0049416915692623966
+n yo-lite key lime,other,False,False,27,70.0,0.0049416915692623966
+orange,other,False,False,39,70.0,0.0049416915692623966
+pomegranate & pa,other,False,False,38,70.0,0.0049416915692623966
+rby currant,berry,False,False,48,70.0,0.0049416915692623966
+vanilla/chocolate,other,False,False,38,70.0,0.0049416915692623966
+vers orange & creme,other,False,False,31,70.0,0.0049416915692623966
+bn pudding,other,False,False,37,69.0,0.0048710959754157904
+ctcdy,other,False,False,60,69.0,0.0048710959754157904
+ions mint chch,other,False,False,59,69.0,0.0048710959754157904
+papaya,other,False,False,30,69.0,0.0048710959754157904
+vanilla/m&mcc,other,False,False,28,69.0,0.0048710959754157904
+bn vanilla,other,False,False,37,68.0,0.004800500381569185
+st & bn slam,berry,False,False,59,68.0,0.004800500381569185
+c-o cherry&st ki,berry,False,False,54,67.0,0.004729904787722579
+plain/acr,plain,False,False,29,67.0,0.004729904787722579
+oregon black cherry,berry,False,False,30,66.0,0.004659309193875974
+plain/mixed berries,berry,False,False,44,66.0,0.004659309193875974
+raspberry & cran,berry,False,False,24,66.0,0.004659309193875974
+dark cherry,berry,False,False,24,65.0,0.004588713600029368
+strb kiwi,berry,False,False,63,65.0,0.004588713600029368
+honey/granola,other,False,False,32,64.0,0.004518118006182762
+.go-gurt st,berry,False,False,49,63.0,0.004447522412336157
+mint chch,other,False,False,47,63.0,0.004447522412336157
+oregon marionberry,berry,False,False,38,63.0,0.004447522412336157
+st bn bliss,berry,False,False,24,63.0,0.004447522412336157
+st cheesecake bliss,berry,False,False,23,63.0,0.004447522412336157
+st-x & banana split smoothie,berry,False,False,61,63.0,0.004447522412336157
+wtrmln burst & s,other,False,False,55,63.0,0.004447522412336157
+blackberry rby,berry,False,False,46,62.0,0.004376926818489551
+honey salted caramel,other,False,False,52,62.0,0.004376926818489551
+mb pft/c-grn,other,False,False,34,62.0,0.004376926818489551
+n yo-lite st,berry,False,False,42,61.0,0.004306331224642946
+bn caramel,other,False,False,37,60.0,0.00423573563079634
+lime,other,False,False,52,60.0,0.00423573563079634
+plum honey laven,other,False,False,47,60.0,0.00423573563079634
+honey nana,other,False,False,48,59.0,0.004165140036949734
+n yo-lite lemon,other,False,False,36,59.0,0.004165140036949734
+pch psn frt blen,other,False,False,37,59.0,0.004165140036949734
+spiced apple,other,False,False,35,58.0,0.004094544443103128
+caramel apple,other,False,False,35,57.0,0.004023948849256523
+vers st & creme,berry,False,False,23,57.0,0.004023948849256523
+anee st,berry,False,False,25,56.0,0.003953353255409917
+berry bolt & ver,berry,False,False,49,56.0,0.003953353255409917
+cherry berry smoothie,berry,False,False,32,56.0,0.003953353255409917
+classic st & bb,berry,False,False,49,56.0,0.003953353255409917
+dark chocolate,other,False,False,30,56.0,0.003953353255409917
+lemon cheesecake,other,False,False,41,56.0,0.003953353255409917
+rby/t-a,berry,False,False,30,56.0,0.003953353255409917
+tp citrus,other,False,False,37,56.0,0.003953353255409917
+classic st & pea,berry,False,False,49,55.0,0.0038827576615633116
+st & bn & peache,berry,False,False,52,55.0,0.0038827576615633116
+summer st,berry,False,False,22,55.0,0.0038827576615633116
+anee french vanilla,other,False,False,18,54.0,0.003812162067716706
+cappuccino,other,False,False,29,54.0,0.003812162067716706
+mango passionfruit,other,False,False,37,54.0,0.003812162067716706
+n,other,False,False,37,54.0,0.003812162067716706
+n rby & vanilla,berry,False,False,36,54.0,0.003812162067716706
+bn bread,other,False,False,50,53.0,0.0037415664738701003
+bn st,berry,False,False,28,53.0,0.0037415664738701003
+h-p & cherry ord,berry,False,False,52,52.0,0.0036709708800234946
+vanilla/m & m mars twix cookie,other,False,False,34,52.0,0.0036709708800234946
+marionberry cobbler,berry,False,False,39,51.0,0.003600375286176889
+mixed berry/gran,berry,False,False,30,51.0,0.003600375286176889
+n st & vanilla,berry,False,False,40,51.0,0.003600375286176889
+vanilla/tm&ccd,other,False,False,20,51.0,0.003600375286176889
+wtrmln,other,False,False,20,51.0,0.003600375286176889
+berry bn split,berry,False,False,17,50.0,0.003529779692330283
+it carb cntrl strb n cream smo,berry,False,False,40,50.0,0.003529779692330283
+onsin select lemon,other,False,False,15,50.0,0.003529779692330283
+osm,other,False,False,37,50.0,0.003529779692330283
+strb kiwi blend smoothie,berry,False,False,21,50.0,0.003529779692330283
+n peach cobbler,other,False,False,49,49.0,0.0034591840984836775
+n yo-lite rby & vanilla,berry,False,False,38,49.0,0.0034591840984836775
+blue rby rage & st wtrmln rush,berry,False,False,36,48.0,0.003388588504637072
+vanilla cinnamon,other,False,False,20,47.0,0.003317992910790466
+royal st & bn,berry,False,False,42,46.0,0.0032473973169438604
+summer watermelon smoothie,other,False,False,38,46.0,0.0032473973169438604
+st&bn/granola,berry,False,False,21,45.0,0.0031768017230972547
+st-x & sst-kw sm,berry,False,False,42,45.0,0.0031768017230972547
+anee peach passion fr,other,False,False,21,44.0,0.003106206129250649
+belle bb,berry,False,False,24,44.0,0.003106206129250649
+bn & dark chocolate,other,False,False,42,44.0,0.003106206129250649
+chocolate mint,other,False,False,13,44.0,0.003106206129250649
+maple & brown sugar,other,False,False,29,44.0,0.003106206129250649
+mint & dark chocolate,other,False,False,40,44.0,0.003106206129250649
+per shots mx-bry,berry,False,False,37,44.0,0.003106206129250649
+st sunrise/honey oats,berry,False,False,38,44.0,0.003106206129250649
+st-x & strikin strb kiwi,berry,False,False,39,44.0,0.003106206129250649
+coffeehouse blend,other,False,False,24,43.0,0.0030356105354040434
+french silk chocolate,other,False,False,21,43.0,0.0030356105354040434
+plain/clover honey,plain,False,False,27,43.0,0.0030356105354040434
+rby blackberry,berry,False,False,29,43.0,0.0030356105354040434
+vivela vanilla,other,False,False,30,43.0,0.0030356105354040434
+cherry licious,berry,False,False,38,42.0,0.0029650149415574377
+dark cherry chai,berry,False,False,22,42.0,0.0029650149415574377
+honey cinnamon creme brulee,other,False,False,25,42.0,0.0029650149415574377
+mocha latte,other,False,False,32,42.0,0.0029650149415574377
+tropical fruit,other,False,False,28,42.0,0.0029650149415574377
+california nectarine,other,False,False,24,41.0,0.002894419347710832
+n pina colada,other,False,False,32,41.0,0.002894419347710832
+tp apricot mango,other,False,False,30,41.0,0.002894419347710832
+cherry v-c,berry,False,False,29,40.0,0.0028238237538642263
+n apple pie,other,False,False,28,40.0,0.0028238237538642263
+passionate mango,other,False,False,23,40.0,0.0028238237538642263
+pineapple passion fruit,other,False,False,25,40.0,0.0028238237538642263
+white cranberry,berry,False,False,30,40.0,0.0028238237538642263
+cinnamon roll,other,False,False,24,39.0,0.002753228160017621
+fruit punch charge & tbf,other,False,False,28,39.0,0.002753228160017621
+n yo-lite peach apricot va,other,False,False,29,39.0,0.002753228160017621
+st & mango tango,berry,False,False,33,39.0,0.002753228160017621
+tiramisu,other,False,False,19,39.0,0.002753228160017621
+vanilla & bn,other,False,False,32,39.0,0.002753228160017621
+cherry ord,berry,False,False,28,38.0,0.0026826325661710154
+chocolate rby,berry,False,False,16,38.0,0.0026826325661710154
+lemon tw,other,False,False,14,38.0,0.0026826325661710154
+classic st & peaches & cream,berry,False,False,33,37.0,0.0026120369723244097
+n st rhubarb pie,berry,False,False,26,37.0,0.0026120369723244097
+summertime st,berry,False,False,15,37.0,0.0026120369723244097
+super st & blazi,berry,False,False,29,37.0,0.0026120369723244097
+vanilla/ncacp,other,False,False,36,37.0,0.0026120369723244097
+banana berry ble,berry,False,False,24,36.0,0.002541441378477804
+chillin cherry &,berry,False,False,32,36.0,0.002541441378477804
+maple ginger,other,False,False,26,36.0,0.002541441378477804
+rockin rby&swingin strb banana,berry,False,False,36,36.0,0.002541441378477804
+st & bn & very cherry,berry,False,False,34,36.0,0.002541441378477804
+vanilla/cps/nocp,other,False,False,18,36.0,0.002541441378477804
+.go-gurt mixed berry,berry,False,False,28,35.0,0.0024708457846311983
+n yo-lite orange pomegrana,other,False,False,19,35.0,0.0024708457846311983
+peaches,other,False,False,26,35.0,0.0024708457846311983
+n lemon,other,False,False,22,34.0,0.0024002501907845926
+very berry,berry,False,False,34,34.0,0.0024002501907845926
+anee lemon,other,False,False,18,33.0,0.002329654596937987
+arms vanilla,other,False,False,17,33.0,0.002329654596937987
+cbc,other,False,False,24,33.0,0.002329654596937987
+cranberry apple,berry,False,False,26,33.0,0.002329654596937987
+eamery plain,plain,False,False,32,33.0,0.002329654596937987
+farms vanilla bean,other,False,False,33,33.0,0.002329654596937987
+mt bb,berry,False,False,29,33.0,0.002329654596937987
+plain/apple cranberry,berry,False,False,26,33.0,0.002329654596937987
+tp mss,other,False,False,21,33.0,0.002329654596937987
+triple mountain,other,False,False,27,33.0,0.002329654596937987
+southern pecan cheesecake,other,False,False,14,32.0,0.002259059003091381
+key lime/gc pieces,other,False,False,21,31.0,0.0021884634092447755
+mango pineapple & orange,other,False,False,22,31.0,0.0021884634092447755
+cranapple,other,False,False,13,29.0,0.002047272221551564
+ions vanilla bean,other,False,False,24,29.0,0.002047272221551564
+st bn burst & blue rby ice,berry,False,False,28,29.0,0.002047272221551564
+st sunrise/c&hpg,berry,False,False,22,29.0,0.002047272221551564
+la vie en st,berry,False,False,23,28.0,0.0019766766277049585
+mt huckleberry,berry,False,False,11,28.0,0.0019766766277049585
+n rby white chocol,berry,False,False,13,28.0,0.0019766766277049585
+st parfait/granola,berry,False,False,23,28.0,0.0019766766277049585
+vp/s&granola,other,False,False,23,28.0,0.0019766766277049585
+white chocolate cheesecake,other,False,False,23,28.0,0.0019766766277049585
+cherries & red berries,berry,False,False,23,27.0,0.001906081033858353
+ions st,berry,False,False,25,27.0,0.001906081033858353
+jammin st,berry,False,False,21,27.0,0.001906081033858353
+peach apricot,other,False,False,19,27.0,0.001906081033858353
+rby & st & bn,berry,False,False,26,27.0,0.001906081033858353
+st lmd jolt & wild cherry zing,berry,False,False,20,27.0,0.001906081033858353
+birthday cake,other,False,False,17,26.0,0.0018354854400117473
+caramel macchiato coffee,other,False,False,21,26.0,0.0018354854400117473
+chia st rby cranberry,berry,False,False,13,26.0,0.0018354854400117473
+country orange c,other,False,False,15,26.0,0.0018354854400117473
+creamy classic st & pea,berry,False,False,23,26.0,0.0018354854400117473
+gingered pear,other,False,False,20,26.0,0.0018354854400117473
+it carb cntrl berry n cream sm,berry,False,False,21,26.0,0.0018354854400117473
+pho&cb,other,False,False,17,26.0,0.0018354854400117473
+super star st &,berry,False,False,22,26.0,0.0018354854400117473
+tbp parfait/crunchy streusal,other,False,False,23,26.0,0.0018354854400117473
+vanilla agave,other,False,False,9,26.0,0.0018354854400117473
+caramel spice cake,other,False,False,20,25.0,0.0017648898461651416
+dulce de leche,other,False,False,15,25.0,0.0017648898461651416
+n bn vanilla,other,False,False,23,25.0,0.0017648898461651416
+per shots vanilla,other,False,False,19,25.0,0.0017648898461651416
+pina colada blen,other,False,False,7,25.0,0.0017648898461651416
+pomegranate & cherry,berry,False,False,10,25.0,0.0017648898461651416
+screamin green apple,other,False,False,23,25.0,0.0017648898461651416
+st/chocolate graham,berry,False,False,16,25.0,0.0017648898461651416
+vanilla sundae,other,False,False,13,25.0,0.0017648898461651416
+e natural smoothie,other,False,False,24,24.0,0.001694294252318536
+fruit parfait/granola,other,False,False,18,24.0,0.001694294252318536
+ions cherry chch,berry,False,False,21,24.0,0.001694294252318536
+klp & very vanil,other,False,False,22,24.0,0.001694294252318536
+maple & vanilla,other,False,False,20,24.0,0.001694294252318536
+n st cheesecake,berry,False,False,18,24.0,0.001694294252318536
+n st shortcake,berry,False,False,24,24.0,0.001694294252318536
+n st white chocola,berry,False,False,23,24.0,0.001694294252318536
+peach & st & st,berry,False,False,24,24.0,0.001694294252318536
+anee plum walnut,other,False,False,10,23.0,0.0016236986584719302
+apple cobbler,other,False,False,6,23.0,0.0016236986584719302
+blueberry smooth,berry,False,False,17,23.0,0.0016236986584719302
+coconut caramel,other,False,False,9,23.0,0.0016236986584719302
+n french vanilla b,other,False,False,15,23.0,0.0016236986584719302
+pineapple & bn,other,False,False,14,23.0,0.0016236986584719302
+st/blue diamond almonds,berry,False,False,19,23.0,0.0016236986584719302
+berry blue blast,berry,False,False,22,22.0,0.0015531030646253245
+pacific northwest honey,other,False,False,13,22.0,0.0015531030646253245
+pineapple/toasted coconut,other,False,False,11,22.0,0.0015531030646253245
+triple cherry,berry,False,False,17,22.0,0.0015531030646253245
+vanilla bean smoothie,other,False,False,12,22.0,0.0015531030646253245
+vpba parfait/t-a,other,False,False,11,22.0,0.0015531030646253245
+coconut cream pi,other,False,False,7,21.0,0.0014825074707787188
+mango pineapple,other,False,False,14,21.0,0.0014825074707787188
+oregon strb smoothie,berry,False,False,14,21.0,0.0014825074707787188
+plain/mp&ca,plain,False,False,12,21.0,0.0014825074707787188
+st/zpddc,berry,False,False,10,21.0,0.0014825074707787188
+vanilla/oreo cps,other,False,False,21,21.0,0.0014825074707787188
+acai mixed berry,berry,False,False,8,20.0,0.0014119118769321131
+black currant,berry,False,False,12,20.0,0.0014119118769321131
+creamy peaches & cream,other,False,False,13,20.0,0.0014119118769321131
+er power bn mango,other,False,False,6,20.0,0.0014119118769321131
+honey pear,other,False,False,17,20.0,0.0014119118769321131
+st & bn & st,berry,False,False,17,20.0,0.0014119118769321131
+st & mango,berry,False,False,18,20.0,0.0014119118769321131
+ural st,berry,False,False,10,20.0,0.0014119118769321131
+bb blast,berry,False,False,18,19.0,0.0013413162830855077
+plain/c&dcc,plain,False,False,18,19.0,0.0013413162830855077
+pomegranate yumb,other,False,False,10,19.0,0.0013413162830855077
+st & bn & peach,berry,False,False,18,19.0,0.0013413162830855077
+strb splsh smoothie,berry,False,False,16,19.0,0.0013413162830855077
+tempting blackberry tart,berry,False,False,6,19.0,0.0013413162830855077
+vanilla latte coffee,other,False,False,15,19.0,0.0013413162830855077
+banana,other,False,False,9,18.0,0.001270720689238902
+blackberry lingonberry,berry,False,False,12,18.0,0.001270720689238902
+cby creme brulee,other,False,False,14,18.0,0.001270720689238902
+cherry crisp,berry,False,False,13,18.0,0.001270720689238902
+cranberry & rby,berry,False,False,7,18.0,0.001270720689238902
+honey & orange,other,False,False,18,18.0,0.001270720689238902
+mango tangerine,other,False,False,14,18.0,0.001270720689238902
+orange passion f,other,False,False,13,18.0,0.001270720689238902
+peaches & creme,other,False,False,10,18.0,0.001270720689238902
+plain/orange cinnamon,plain,False,False,7,18.0,0.001270720689238902
+rby white grape,berry,False,False,10,18.0,0.001270720689238902
+st & bn & bb,berry,False,False,12,18.0,0.001270720689238902
+vanilla/zpcpb,other,False,False,10,18.0,0.001270720689238902
+bbp & st watermelonator,berry,False,False,15,17.0,0.0012001250953922963
+classic st & st bn split,berry,False,False,14,17.0,0.0012001250953922963
+coconut smoothie,other,False,False,15,17.0,0.0012001250953922963
+creamy st & st banana,berry,False,False,15,17.0,0.0012001250953922963
+honey bb,berry,False,False,17,17.0,0.0012001250953922963
+parfait/granola,other,False,False,13,17.0,0.0012001250953922963
+pomegranate vani,other,False,False,7,17.0,0.0012001250953922963
+pumpkin spice sm,other,False,False,14,17.0,0.0012001250953922963
+strb banana bash,berry,False,False,13,17.0,0.0012001250953922963
+t st patch,berry,False,False,10,17.0,0.0012001250953922963
+tp burst,other,False,False,10,17.0,0.0012001250953922963
+vanilla/candy pieces,other,False,False,16,17.0,0.0012001250953922963
+vanilla/chch grahams,other,False,False,12,17.0,0.0012001250953922963
+very cherry & very vanilla,berry,False,False,16,17.0,0.0012001250953922963
+bb pomegranate,berry,False,False,16,16.0,0.0011295295015456906
+cherry & berry p,berry,False,False,16,16.0,0.0011295295015456906
+coconut pineapple,other,False,False,9,16.0,0.0011295295015456906
+it+0% fat plusmixed berry smoo,berry,False,False,14,16.0,0.0011295295015456906
+lemon rby,berry,False,False,10,16.0,0.0011295295015456906
+perfectly peach,other,False,False,2,16.0,0.0011295295015456906
+strb blend smoot,berry,False,False,9,16.0,0.0011295295015456906
+strikin strb kiwi,berry,False,False,11,16.0,0.0011295295015456906
+vanilla parfait/,other,False,False,11,16.0,0.0011295295015456906
+vanilla/kelloggs f-flks cereal,other,False,False,11,16.0,0.0011295295015456906
+vanilla/pfpsc,other,False,False,16,16.0,0.0011295295015456906
+vcpp/crunchy streusal,other,False,False,14,16.0,0.0011295295015456906
+vr&a parfait/t-a,other,False,False,8,16.0,0.0011295295015456906
+grape & wtrmln,other,False,False,15,15.0,0.001058933907699085
+honey & lemon,other,False,False,15,15.0,0.001058933907699085
+kiwi passion fruit lime,other,False,False,11,15.0,0.001058933907699085
+pink grapefruit,other,False,False,9,15.0,0.001058933907699085
+rby rainbow,berry,False,False,14,15.0,0.001058933907699085
+st crush,berry,False,False,4,15.0,0.001058933907699085
+st-x & ww smoothie,berry,False,False,14,15.0,0.001058933907699085
+vanilla/chc candies,other,False,False,10,15.0,0.001058933907699085
+italian creme & peaches,other,False,False,11,14.0,0.0009883383138524792
+margarita,other,False,False,10,14.0,0.0009883383138524792
+mon cherry amour,berry,False,False,12,14.0,0.0009883383138524792
+pomegranate st,berry,False,False,7,14.0,0.0009883383138524792
+rby/c&dcc,berry,False,False,10,14.0,0.0009883383138524792
+salted caramel,other,False,False,8,14.0,0.0009883383138524792
+st-x & sw smoothie,berry,False,False,14,14.0,0.0009883383138524792
+st/dark chocolate chips,berry,False,False,12,14.0,0.0009883383138524792
+strb banana cream smoothie,berry,False,False,14,14.0,0.0009883383138524792
+t blue moon bb,berry,False,False,9,14.0,0.0009883383138524792
+vanilla/9wgg,other,False,False,11,14.0,0.0009883383138524792
+vp/bb&granola,berry,False,False,13,14.0,0.0009883383138524792
+anee coconut,other,False,False,11,13.0,0.0009177427200058736
+anics vanilla,other,False,False,4,13.0,0.0009177427200058736
+cinnamon hazelnut,other,False,False,9,13.0,0.0009177427200058736
+dulce de leche caramel & dc,other,False,False,12,13.0,0.0009177427200058736
+english creme & st,berry,False,False,10,13.0,0.0009177427200058736
+harvest peach & st,berry,False,False,13,13.0,0.0009177427200058736
+maraschino cherry & vanilla,berry,False,False,8,13.0,0.0009177427200058736
+mocha mint,other,False,False,12,13.0,0.0009177427200058736
+rby n cream & bcp,berry,False,False,10,13.0,0.0009177427200058736
+st punch,berry,False,False,11,13.0,0.0009177427200058736
+sweet strb smoot,berry,False,False,6,13.0,0.0009177427200058736
+swiss creme & berries,berry,False,False,10,13.0,0.0009177427200058736
+tg tropical frui,other,False,False,11,13.0,0.0009177427200058736
+vanilla/kelloggs krave cereal,other,False,False,11,13.0,0.0009177427200058736
+vers st & creme & ora,berry,False,False,12,13.0,0.0009177427200058736
+autumn carmel apple,other,False,False,8,12.0,0.000847147126159268
+bb cardamom,berry,False,False,6,12.0,0.000847147126159268
+bcp & rby n cream,berry,False,False,8,12.0,0.000847147126159268
+berry bg bash & blue razzberry,berry,False,False,6,12.0,0.000847147126159268
+black cherry & blackberry,berry,False,False,12,12.0,0.000847147126159268
+blackberry smoothie,berry,False,False,4,12.0,0.000847147126159268
+by banana,other,False,False,8,12.0,0.000847147126159268
+coconut cream,other,False,False,9,12.0,0.000847147126159268
+kool key lime&ot,other,False,False,9,12.0,0.000847147126159268
+lemon squeeze,other,False,False,3,12.0,0.000847147126159268
+mighty fruit punch & ssr,other,False,False,10,12.0,0.000847147126159268
+mixed berry burst,berry,False,False,9,12.0,0.000847147126159268
+n yo-lite bb buckle,berry,False,False,11,12.0,0.000847147126159268
+n yo-lite bb cheesecake,berry,False,False,9,12.0,0.000847147126159268
+new york cherry cheesecake,berry,False,False,10,12.0,0.000847147126159268
+papaya orange smoothie,other,False,False,1,12.0,0.000847147126159268
+peach & st vanil,berry,False,False,12,12.0,0.000847147126159268
+peach cream,other,False,False,9,12.0,0.000847147126159268
+pumpkin & spice,other,False,False,9,12.0,0.000847147126159268
+sps&cdrs,other,False,False,12,12.0,0.000847147126159268
+st & very berry,berry,False,False,11,12.0,0.000847147126159268
+st/sprinkles,berry,False,False,8,12.0,0.000847147126159268
+vroom vroom vanilla,other,False,False,9,12.0,0.000847147126159268
+anee apple crumble,other,False,False,11,11.0,0.0007765515323126623
+blackberry lime,berry,False,False,5,11.0,0.0007765515323126623
+bn/nilla wafers pieces,other,False,False,8,11.0,0.0007765515323126623
+cherry ord & french vanilla,berry,False,False,10,11.0,0.0007765515323126623
+chocolate dust,other,False,False,7,11.0,0.0007765515323126623
+chocolate truffl,other,False,False,10,11.0,0.0007765515323126623
+hazelnut coffee,other,False,False,9,11.0,0.0007765515323126623
+lemon meringue pie,other,False,False,6,11.0,0.0007765515323126623
+oregon st shortcake,berry,False,False,8,11.0,0.0007765515323126623
+peaches/9wgg,other,False,False,8,11.0,0.0007765515323126623
+pear mango smoothie,other,False,False,6,11.0,0.0007765515323126623
+rby cream,berry,False,False,9,11.0,0.0007765515323126623
+arms st,berry,False,False,7,10.0,0.0007059559384660566
+arms vanilla bean,other,False,False,2,10.0,0.0007059559384660566
+blackberry & cream,berry,False,False,8,10.0,0.0007059559384660566
+cherry nut,berry,False,False,8,10.0,0.0007059559384660566
+ckncr/nocp & van,other,False,False,10,10.0,0.0007059559384660566
+coconut/blue diamond almond,other,False,False,1,10.0,0.0007059559384660566
+ns rby & grains,berry,False,False,5,10.0,0.0007059559384660566
+original,other,False,False,10,10.0,0.0007059559384660566
+peach & pina colada,other,False,False,9,10.0,0.0007059559384660566
+peach banana smoothie,other,False,False,10,10.0,0.0007059559384660566
+peppermint bark,other,False,False,10,10.0,0.0007059559384660566
+plain & simple,plain,False,False,9,10.0,0.0007059559384660566
+rockin bb,berry,False,False,9,10.0,0.0007059559384660566
+st slide,berry,False,False,10,10.0,0.0007059559384660566
+st-x & grape inv,berry,False,False,9,10.0,0.0007059559384660566
+vanilla/kflc,other,False,False,8,10.0,0.0007059559384660566
+apple,other,False,False,3,9.0,0.000635360344619451
+bgcs&bas,other,False,False,7,9.0,0.000635360344619451
+chia bb,berry,False,False,4,9.0,0.000635360344619451
+mixed berry smoothie,berry,False,False,8,9.0,0.000635360344619451
+orange tango,other,False,False,6,9.0,0.000635360344619451
+ord harvest,other,False,False,4,9.0,0.000635360344619451
+peach & orange &,other,False,False,6,9.0,0.000635360344619451
+peach & pina col,other,False,False,9,9.0,0.000635360344619451
+pecan & cereal smoothie,other,False,False,4,9.0,0.000635360344619451
+purple berry & l,berry,False,False,4,9.0,0.000635360344619451
+rockin rby,berry,False,False,4,9.0,0.000635360344619451
+root beer float mousse,other,False,False,4,9.0,0.000635360344619451
+st & cereal & pineapple,berry,False,False,8,9.0,0.000635360344619451
+st & rhubarb,berry,False,False,6,9.0,0.000635360344619451
+st & veryberry,berry,False,False,7,9.0,0.000635360344619451
+st fruit cup & s,berry,False,False,8,9.0,0.000635360344619451
+st ice castle & vn flurries,berry,False,False,8,9.0,0.000635360344619451
+vanilla parfait/granola,other,False,False,7,9.0,0.000635360344619451
+vanilla/bb granola,berry,False,False,3,9.0,0.000635360344619451
+apple blueberry smoothie,berry,False,False,6,8.0,0.0005647647507728453
+bb/chch cookie bites,berry,False,False,7,8.0,0.0005647647507728453
+blueberry smoothie,berry,False,False,8,8.0,0.0005647647507728453
+bn/chocolate grahams,other,False,False,6,8.0,0.0005647647507728453
+by peach,other,False,False,8,8.0,0.0005647647507728453
+cdrs,other,False,False,8,8.0,0.0005647647507728453
+chia st,berry,False,False,2,8.0,0.0005647647507728453
+merry mx-bry smo,berry,False,False,7,8.0,0.0005647647507728453
+n apple bread pudd,other,False,False,7,8.0,0.0005647647507728453
+orange & creme & st & creme,berry,False,False,8,8.0,0.0005647647507728453
+peachy peach smo,other,False,False,4,8.0,0.0005647647507728453
+pink grapefruit lychee,other,False,False,7,8.0,0.0005647647507728453
+pumpkin cheesecake,other,False,False,6,8.0,0.0005647647507728453
+s+ mx-bry,berry,False,False,3,8.0,0.0005647647507728453
+scaders rby smoothie,berry,False,False,2,8.0,0.0005647647507728453
+st & key lime,berry,False,False,8,8.0,0.0005647647507728453
+ural peach,other,False,False,6,8.0,0.0005647647507728453
+ural plain,plain,False,False,6,8.0,0.0005647647507728453
+vanilla/ncpc,other,False,False,6,8.0,0.0005647647507728453
+arms plain,plain,False,False,7,7.0,0.0004941691569262396
+bb lemon,berry,False,False,6,7.0,0.0004941691569262396
+birchermuesli,other,False,False,2,7.0,0.0004941691569262396
+bn split,other,False,False,5,7.0,0.0004941691569262396
+bouncin banana&totally vanilla,other,False,False,4,7.0,0.0004941691569262396
+cafe au lait,other,False,False,5,7.0,0.0004941691569262396
+cinnamon bun,other,False,False,4,7.0,0.0004941691569262396
+er power bb,berry,False,False,4,7.0,0.0004941691569262396
+er power black cherry,berry,False,False,4,7.0,0.0004941691569262396
+fct,other,False,False,4,7.0,0.0004941691569262396
+forest berry,berry,False,False,5,7.0,0.0004941691569262396
+guava papaya pna,other,False,False,7,7.0,0.0004941691569262396
+guava papaya pnapl,other,False,False,7,7.0,0.0004941691569262396
+jammin st&rockin bb,berry,False,False,7,7.0,0.0004941691569262396
+pina colada smoo,other,False,False,4,7.0,0.0004941691569262396
+strb kiwi blend,berry,False,False,3,7.0,0.0004941691569262396
+triple berry,berry,False,False,4,7.0,0.0004941691569262396
+vanilla/st granola,berry,False,False,3,7.0,0.0004941691569262396
+arms tp,other,False,False,2,6.0,0.000423573563079634
+bbl & berry extreme,berry,False,False,4,6.0,0.000423573563079634
+double chocolate chunk,other,False,False,5,6.0,0.000423573563079634
+free st,berry,False,False,2,6.0,0.000423573563079634
+harvest peach,other,False,False,3,6.0,0.000423573563079634
+honey almond cre,other,False,False,3,6.0,0.000423573563079634
+klp/gc crumbles,other,False,False,5,6.0,0.000423573563079634
+m plain,plain,False,False,3,6.0,0.000423573563079634
+mocha coffee,other,False,False,6,6.0,0.000423573563079634
+ooh lala peach,other,False,False,5,6.0,0.000423573563079634
+orange cranberry,berry,False,False,4,6.0,0.000423573563079634
+original smoothie,other,False,False,4,6.0,0.000423573563079634
+pecan,other,False,False,4,6.0,0.000423573563079634
+pecan cereal smoothie,other,False,False,3,6.0,0.000423573563079634
+plain/granola,plain,False,False,6,6.0,0.000423573563079634
+plum & fig,other,False,False,6,6.0,0.000423573563079634
+rby & bb,berry,False,False,4,6.0,0.000423573563079634
+rby/dark chocolate pieces,berry,False,False,3,6.0,0.000423573563079634
+rkn-rb-s & ot bg,other,False,False,6,6.0,0.000423573563079634
+scaders peach smoothie,other,False,False,3,6.0,0.000423573563079634
+scaders strb smoothie,berry,False,False,3,6.0,0.000423573563079634
+st & bn sprint,berry,False,False,5,6.0,0.000423573563079634
+st & key lime pie,berry,False,False,6,6.0,0.000423573563079634
+st & pom,berry,False,False,3,6.0,0.000423573563079634
+st blast,berry,False,False,6,6.0,0.000423573563079634
+st/cereal,berry,False,False,5,6.0,0.000423573563079634
+st/dark chocolate pieces,berry,False,False,4,6.0,0.000423573563079634
+strb milkshake,berry,False,False,5,6.0,0.000423573563079634
+vanilla/hccps,other,False,False,6,6.0,0.000423573563079634
+banana split mousse,other,False,False,1,5.0,0.0003529779692330283
+berry,berry,False,False,5,5.0,0.0003529779692330283
+berry pomegranate,berry,False,False,5,5.0,0.0003529779692330283
+bn & papaya,other,False,False,5,5.0,0.0003529779692330283
+coco,other,False,False,4,5.0,0.0003529779692330283
+coconut chia smoothie,other,False,False,4,5.0,0.0003529779692330283
+deep forest bb,berry,False,False,2,5.0,0.0003529779692330283
+grape & st,berry,False,False,5,5.0,0.0003529779692330283
+honey fig,other,False,False,4,5.0,0.0003529779692330283
+maple/crispy waffle pieces,other,False,False,5,5.0,0.0003529779692330283
+orchard harvest smoothie,other,False,False,2,5.0,0.0003529779692330283
+peach green tea,other,False,False,5,5.0,0.0003529779692330283
+pear & honey smoothie,other,False,False,5,5.0,0.0003529779692330283
+plain/passion fruit clementine,plain,False,False,5,5.0,0.0003529779692330283
+pomegranate acai smoothie,other,False,False,2,5.0,0.0003529779692330283
+prune smoothie,other,False,False,1,5.0,0.0003529779692330283
+rby & orange,berry,False,False,5,5.0,0.0003529779692330283
+rby rush,berry,False,False,3,5.0,0.0003529779692330283
+red velvet,other,False,False,4,5.0,0.0003529779692330283
+st-x&stk st kiwi&swingin st bn,berry,False,False,5,5.0,0.0003529779692330283
+stealthy st,berry,False,False,5,5.0,0.0003529779692330283
+strb & berry smoothie,berry,False,False,5,5.0,0.0003529779692330283
+strb banana & cereal smoothie,berry,False,False,4,5.0,0.0003529779692330283
+strb banana split,berry,False,False,4,5.0,0.0003529779692330283
+strb beet berry,berry,False,False,5,5.0,0.0003529779692330283
+vanilla/m&mpc,other,False,False,4,5.0,0.0003529779692330283
+alphonso mango,other,False,False,4,4.0,0.00028238237538642265
+anics blueberry pom,berry,False,False,4,4.0,0.00028238237538642265
+anics plain,plain,False,False,1,4.0,0.00028238237538642265
+arms bb,berry,False,False,2,4.0,0.00028238237538642265
+bcp/cfc,other,False,False,3,4.0,0.00028238237538642265
+berries,berry,False,False,4,4.0,0.00028238237538642265
+berry & banana & beet smoothie,berry,False,False,2,4.0,0.00028238237538642265
+blackberry creme smoothie,berry,False,False,4,4.0,0.00028238237538642265
+blazin berry,berry,False,False,4,4.0,0.00028238237538642265
+chia blackberry,berry,False,False,1,4.0,0.00028238237538642265
+chia blood orange,other,False,False,3,4.0,0.00028238237538642265
+chia peach,other,False,False,1,4.0,0.00028238237538642265
+chillin cherry & ssb,berry,False,False,4,4.0,0.00028238237538642265
+classic st & peaches n cream,berry,False,False,4,4.0,0.00028238237538642265
+cosmopolitan,other,False,False,4,4.0,0.00028238237538642265
+cranberry & boysenberry,berry,False,False,4,4.0,0.00028238237538642265
+farms plain,plain,False,False,4,4.0,0.00028238237538642265
+green tea & honey,other,False,False,4,4.0,0.00028238237538642265
+lmd & bb,berry,False,False,3,4.0,0.00028238237538642265
+mango & peach,other,False,False,4,4.0,0.00028238237538642265
+mango/granola,other,False,False,3,4.0,0.00028238237538642265
+n yo-lite cherry vanilla,berry,False,False,4,4.0,0.00028238237538642265
+n yo-lite limon cream tort,other,False,False,3,4.0,0.00028238237538642265
+ns pear & grains,other,False,False,4,4.0,0.00028238237538642265
+peach rby a la mode,berry,False,False,4,4.0,0.00028238237538642265
+peach sweet tea,other,False,False,4,4.0,0.00028238237538642265
+pineapple mango,other,False,False,3,4.0,0.00028238237538642265
+plain/blackberry,berry,False,False,3,4.0,0.00028238237538642265
+s+ tropical fruit,other,False,False,3,4.0,0.00028238237538642265
+san juan st,berry,False,False,2,4.0,0.00028238237538642265
+st & guanabana,berry,False,False,3,4.0,0.00028238237538642265
+st fruit cup & st,berry,False,False,3,4.0,0.00028238237538642265
+st goji berry,berry,False,False,4,4.0,0.00028238237538642265
+st-x & totally vanilla,berry,False,False,2,4.0,0.00028238237538642265
+strawbana smoothie,other,False,False,4,4.0,0.00028238237538642265
+v-c & rby n crea,berry,False,False,4,4.0,0.00028238237538642265
+vanilla rby acai/t-a,berry,False,False,4,4.0,0.00028238237538642265
+vanilla/sprinkles,other,False,False,4,4.0,0.00028238237538642265
+acl/h&dc,other,False,False,3,3.0,0.000211786781539817
+anics st,berry,False,False,3,3.0,0.000211786781539817
+bb & peach & st,berry,False,False,2,3.0,0.000211786781539817
+bb cream,berry,False,False,3,3.0,0.000211786781539817
+bn/nabisco nilla wafers pieces,other,False,False,3,3.0,0.000211786781539817
+bsb,other,False,False,3,3.0,0.000211786781539817
+cherry rush,berry,False,False,3,3.0,0.000211786781539817
+cherry smoothie,berry,False,False,1,3.0,0.000211786781539817
+cinnamon apple/granola,other,False,False,3,3.0,0.000211786781539817
+coconut plus chia,other,False,False,1,3.0,0.000211786781539817
+eamery maple,other,False,False,3,3.0,0.000211786781539817
+er power peach,other,False,False,3,3.0,0.000211786781539817
+french vanilla & orange creme,other,False,False,3,3.0,0.000211786781539817
+georgia peach pie,other,False,False,1,3.0,0.000211786781539817
+green apple,other,False,False,2,3.0,0.000211786781539817
+key lime pie mousse,other,False,False,2,3.0,0.000211786781539817
+m bb,berry,False,False,2,3.0,0.000211786781539817
+mango & coconut,other,False,False,3,3.0,0.000211786781539817
+ns peach & grains,other,False,False,3,3.0,0.000211786781539817
+orange cream smoothie,other,False,False,3,3.0,0.000211786781539817
+paradise punch smoothie,other,False,False,2,3.0,0.000211786781539817
+pineapple & mango,other,False,False,3,3.0,0.000211786781539817
+pineapple & orange & bn,other,False,False,2,3.0,0.000211786781539817
+plain/rby pomegranate,berry,False,False,3,3.0,0.000211786781539817
+pumpkin cheesecake mousse,other,False,False,2,3.0,0.000211786781539817
+rainier rby,berry,False,False,3,3.0,0.000211786781539817
+ssb,other,False,False,2,3.0,0.000211786781539817
+st & st banana,berry,False,False,3,3.0,0.000211786781539817
+st cheesecake & bb n cream,berry,False,False,2,3.0,0.000211786781539817
+st/kskc,berry,False,False,3,3.0,0.000211786781539817
+summer fruit,other,False,False,1,3.0,0.000211786781539817
+texas pecan pie,other,False,False,2,3.0,0.000211786781539817
+vanilla cranberry,berry,False,False,3,3.0,0.000211786781539817
+vanilla/dark chocolate pieces,other,False,False,3,3.0,0.000211786781539817
+acai smoothie,other,False,False,1,2.0,0.00014119118769321133
+anics bb,berry,False,False,2,2.0,0.00014119118769321133
+banana smoothie,other,False,False,1,2.0,0.00014119118769321133
+bb bonanza,berry,False,False,1,2.0,0.00014119118769321133
+black cherry ord,berry,False,False,2,2.0,0.00014119118769321133
+blackberry pomegranate/gdf,berry,False,False,2,2.0,0.00014119118769321133
+blueberry pomegranate smoothie,berry,False,False,2,2.0,0.00014119118769321133
+bn creme pie,other,False,False,2,2.0,0.00014119118769321133
+cherry & dc,berry,False,False,2,2.0,0.00014119118769321133
+cherry fizz vanilla/c&pc,berry,False,False,1,2.0,0.00014119118769321133
+cinnamon maple,other,False,False,2,2.0,0.00014119118769321133
+coconut cream pie/gc crumbles,other,False,False,2,2.0,0.00014119118769321133
+coconut flax seeds,other,False,False,2,2.0,0.00014119118769321133
+ctcdy thrill,other,False,False,2,2.0,0.00014119118769321133
+cucumber garlic tzatziki,other,False,False,2,2.0,0.00014119118769321133
+double tp sherbert,other,False,False,2,2.0,0.00014119118769321133
+e strb smoothie,berry,False,False,2,2.0,0.00014119118769321133
+eamery vanilla,other,False,False,2,2.0,0.00014119118769321133
+eggnog smoothie,other,False,False,2,2.0,0.00014119118769321133
+flyin dragon fruit,other,False,False,2,2.0,0.00014119118769321133
+free vanilla,other,False,False,1,2.0,0.00014119118769321133
+grapefruit,other,False,False,2,2.0,0.00014119118769321133
+honey & st,berry,False,False,2,2.0,0.00014119118769321133
+isted vanilla parfait/,other,False,False,2,2.0,0.00014119118769321133
+kiwi passion fru,other,False,False,2,2.0,0.00014119118769321133
+mango lime,other,False,False,2,2.0,0.00014119118769321133
+ns st & grains,berry,False,False,2,2.0,0.00014119118769321133
+orange cranberry flax seeds,berry,False,False,2,2.0,0.00014119118769321133
+orange creamy crawler,other,False,False,2,2.0,0.00014119118769321133
+peach & apple pie,other,False,False,2,2.0,0.00014119118769321133
+pecan smoothie,other,False,False,2,2.0,0.00014119118769321133
+pina colada & gu,other,False,False,2,2.0,0.00014119118769321133
+plain/kp-pft,plain,False,False,2,2.0,0.00014119118769321133
+plain/raspberry,berry,False,False,2,2.0,0.00014119118769321133
+pmg-acai bb smoo,berry,False,False,2,2.0,0.00014119118769321133
+pomegranate & passion fruit,other,False,False,2,2.0,0.00014119118769321133
+pomegranate pass,other,False,False,2,2.0,0.00014119118769321133
+rby lime,berry,False,False,1,2.0,0.00014119118769321133
+rby white tea,berry,False,False,2,2.0,0.00014119118769321133
+rush crazy berry bolt,berry,False,False,2,2.0,0.00014119118769321133
+scaders acai smoothie,other,False,False,1,2.0,0.00014119118769321133
+sds & friendship berry,berry,False,False,2,2.0,0.00014119118769321133
+soaring st,berry,False,False,2,2.0,0.00014119118769321133
+spooky st sundae,berry,False,False,1,2.0,0.00014119118769321133
+st & bn menage,berry,False,False,2,2.0,0.00014119118769321133
+st & guava,berry,False,False,1,2.0,0.00014119118769321133
+st & peach & van,berry,False,False,2,2.0,0.00014119118769321133
+st & peach & vanilla,berry,False,False,2,2.0,0.00014119118769321133
+st acai,berry,False,False,2,2.0,0.00014119118769321133
+st splash & berry blue blast,berry,False,False,1,2.0,0.00014119118769321133
+strawberries & c,berry,False,False,2,2.0,0.00014119118769321133
+surfin strb smoothie,berry,False,False,2,2.0,0.00014119118769321133
+totally vanilla,other,False,False,1,2.0,0.00014119118769321133
+tropical mango s,other,False,False,2,2.0,0.00014119118769321133
+ural bb,berry,False,False,2,2.0,0.00014119118769321133
+ural vanilla,other,False,False,2,2.0,0.00014119118769321133
+vanilla pear smoothie,other,False,False,2,2.0,0.00014119118769321133
+vanilla velvet,other,False,False,2,2.0,0.00014119118769321133
+vanilla/assorted,other,False,False,2,2.0,0.00014119118769321133
+vanilla/phbooc,other,False,False,2,2.0,0.00014119118769321133
+vers peaches & creme,other,False,False,1,2.0,0.00014119118769321133
+vers rby & creme,berry,False,False,2,2.0,0.00014119118769321133
+very berry smoothie,berry,False,False,2,2.0,0.00014119118769321133
+willamette boyse,other,False,False,2,2.0,0.00014119118769321133
+anee date & fig,other,False,False,1,1.0,7.059559384660566e-05
+apple pear cobbler smoothie,other,False,False,1,1.0,7.059559384660566e-05
+arms peach,other,False,False,1,1.0,7.059559384660566e-05
+arms perfect blueberr,berry,False,False,1,1.0,7.059559384660566e-05
+bb & acai,berry,False,False,1,1.0,7.059559384660566e-05
+bb & black cherry,berry,False,False,1,1.0,7.059559384660566e-05
+bc&stbn&p,other,False,False,1,1.0,7.059559384660566e-05
+beet,other,False,False,1,1.0,7.059559384660566e-05
+bello st & bn & bello st,berry,False,False,1,1.0,7.059559384660566e-05
+berry bolt & very berry wtrmln,berry,False,False,1,1.0,7.059559384660566e-05
+berry parfait/granola,berry,False,False,1,1.0,7.059559384660566e-05
+blueberry pie,berry,False,False,1,1.0,7.059559384660566e-05
+blueberry pomegranate,berry,False,False,1,1.0,7.059559384660566e-05
+burstn bb & swirln st,berry,False,False,1,1.0,7.059559384660566e-05
+carrot,other,False,False,1,1.0,7.059559384660566e-05
+cherry & vanilla & st,berry,False,False,1,1.0,7.059559384660566e-05
+cherry vanilla smoothie,berry,False,False,1,1.0,7.059559384660566e-05
+chillin cherry,berry,False,False,1,1.0,7.059559384660566e-05
+citrus green tea,other,False,False,1,1.0,7.059559384660566e-05
+citrus mango smoothie,other,False,False,1,1.0,7.059559384660566e-05
+coconut caramel & st,berry,False,False,1,1.0,7.059559384660566e-05
+coffee cardamom,other,False,False,1,1.0,7.059559384660566e-05
+cookies & cream/chocolate cc,other,False,False,1,1.0,7.059559384660566e-05
+cotton candy,other,False,False,1,1.0,7.059559384660566e-05
+cotton candy smoothie,other,False,False,1,1.0,7.059559384660566e-05
+ctcdy & wild berry blue,berry,False,False,1,1.0,7.059559384660566e-05
+e peach smoothie,other,False,False,1,1.0,7.059559384660566e-05
+er power marionberry,berry,False,False,1,1.0,7.059559384660566e-05
+er power rby,berry,False,False,1,1.0,7.059559384660566e-05
+french roast coffee karma java,other,False,False,1,1.0,7.059559384660566e-05
+frosty french vanilla,other,False,False,1,1.0,7.059559384660566e-05
+goo berry pie smoothie,berry,False,False,1,1.0,7.059559384660566e-05
+green apple pie,other,False,False,1,1.0,7.059559384660566e-05
+guava smoothie,other,False,False,1,1.0,7.059559384660566e-05
+harvest peach & chocolate mint,other,False,False,1,1.0,7.059559384660566e-05
+key lime pie smoothie,other,False,False,1,1.0,7.059559384660566e-05
+l-c pie,other,False,False,1,1.0,7.059559384660566e-05
+lemon ginger,other,False,False,1,1.0,7.059559384660566e-05
+m apricot mango,other,False,False,1,1.0,7.059559384660566e-05
+m blueberry pomegr,berry,False,False,1,1.0,7.059559384660566e-05
+m st,berry,False,False,1,1.0,7.059559384660566e-05
+madagascar vanilla smoothie,other,False,False,1,1.0,7.059559384660566e-05
+mango banana smoothie,other,False,False,1,1.0,7.059559384660566e-05
+maple buckwheat & qi,other,False,False,1,1.0,7.059559384660566e-05
+mixed berries st pft/granola,berry,False,False,1,1.0,7.059559384660566e-05
+mixed berry half pipe,berry,False,False,1,1.0,7.059559384660566e-05
+ms peach,other,False,False,1,1.0,7.059559384660566e-05
+n vanilla latte,other,False,False,1,1.0,7.059559384660566e-05
+n yo-lite orange grapefrui,other,False,False,1,1.0,7.059559384660566e-05
+orange cream & s,other,False,False,1,1.0,7.059559384660566e-05
+papaya orange sm,other,False,False,1,1.0,7.059559384660566e-05
+peach & banana,other,False,False,1,1.0,7.059559384660566e-05
+peach & ginger,other,False,False,1,1.0,7.059559384660566e-05
+peach passion sm,other,False,False,1,1.0,7.059559384660566e-05
+pnapl orange banana smoothie,other,False,False,1,1.0,7.059559384660566e-05
+pomegranate green tea,other,False,False,1,1.0,7.059559384660566e-05
+pomegranate mang,other,False,False,1,1.0,7.059559384660566e-05
+pomegranate pear,other,False,False,1,1.0,7.059559384660566e-05
+pomegranate smoothie,other,False,False,1,1.0,7.059559384660566e-05
+roasted red pepper tzatziki,other,False,False,1,1.0,7.059559384660566e-05
+rockin rby & swingin st bn,berry,False,False,1,1.0,7.059559384660566e-05
+root beer float,other,False,False,1,1.0,7.059559384660566e-05
+ss-smt & pom berry smoothie,berry,False,False,1,1.0,7.059559384660566e-05
+st buckwheat & qi,berry,False,False,1,1.0,7.059559384660566e-05
+st/cereal/phbooc,berry,False,False,1,1.0,7.059559384660566e-05
+strb banana splsh smoothie,berry,False,False,1,1.0,7.059559384660566e-05
+t razzmatazz rby,berry,False,False,1,1.0,7.059559384660566e-05
+t vivacious vanill,other,False,False,1,1.0,7.059559384660566e-05
+tzatziki,other,False,False,1,1.0,7.059559384660566e-05
+vanilla & caramel,other,False,False,1,1.0,7.059559384660566e-05
+vanilla buckwheat & qi,other,False,False,1,1.0,7.059559384660566e-05
+vanilla/granola,other,False,False,1,1.0,7.059559384660566e-05
+vanilla/m&m mpbcc,other,False,False,1,1.0,7.059559384660566e-05
+vers bb & creme,berry,False,False,1,1.0,7.059559384660566e-05
+wild blueberry,berry,False,False,1,1.0,7.059559384660566e-05
+wtrmln burst,other,False,False,1,1.0,7.059559384660566e-05
+xl orange strb bana,berry,False,False,1,1.0,7.059559384660566e-05
+yakima peach,other,False,False,1,1.0,7.059559384660566e-05

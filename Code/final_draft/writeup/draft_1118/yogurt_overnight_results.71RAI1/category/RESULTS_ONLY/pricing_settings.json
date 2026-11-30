@@ -1,0 +1,29 @@
+{
+  "alpha": -1.243381229767591,
+  "beta_flavor": [
+    -0.8765353399521081,
+    -0.6797138809115297,
+    -0.7766287008312027
+  ],
+  "gamma_mean": -0.3528642456922931,
+  "gamma_sd": 0.4848466568252094,
+  "delta": 1.0,
+  "cost": 0.0,
+  "gamma_retained_quantiles": [
+    0.0,
+    1.0
+  ],
+  "gamma_quintiles": "equal probability within retained distribution",
+  "gamma_quadrature_mean": -0.3528642456922931,
+  "gamma_quadrature_sd": 0.48459665829415277,
+  "price_floor": 0.0,
+  "subsidies_allowed": false,
+  "learning": false,
+  "initial_state_counts": {
+    "j": 0.20980681599383866,
+    "0": 0.7901931840061613
+  },
+  "one_owner_of_all_flavors": true,
+  "observation_unit": "observed shopping week, including no yogurt",
+  "price_structure_equality": "exact common-markup reduction; independent flavor FOCs checked"
+}

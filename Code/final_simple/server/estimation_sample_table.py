@@ -100,6 +100,8 @@ def render(full, cohort):
         raise RunError("Too few households to release the shopping table.")
 
     def cell(stats, field):
+        if field == "count":
+            return f"{stats[field]:,d}"
         if field in ("head_age", "income"):
             if stats[field + "_n"] < MIN_HOUSEHOLDS:
                 return "--"

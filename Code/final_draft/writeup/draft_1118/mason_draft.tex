@@ -131,7 +131,7 @@ I contribute to these literatures in two ways. First, building on \citet{lattin_
 \section{Theoretical Framework}
 \label{sec:theory}
 
-There is a single monopolist in the market who produces a single good $j$. There is a continuum of consumers $\mathcal{N}$ who will live for two periods, making a purchase decision $h_t \in \{j, 0\}$, choosing between the monopolist's good and the outside option, any other good. Consumers enter the model with a type $r \in \{H, L\}$ which informs whether they have high or low preference for switching $\gamma_r$. They also enter with an initial purchase state $h_0 \in \{j, 0\}$, describing their last purchase before being seen by the firm.
+There is a single monopolist in the market who produces a single good $j$. There is a continuum of consumers $\mathcal{N}$ who will live for two periods, making a purchase decision $h_t \in \{j, 0\}$, choosing between the monopolist's good and the outside option, any other good. Consumers enter the model with a switching type $r$, characterized by a persistent preference for switching $\gamma_r$. They also enter with an initial purchase state $h_0 \in \{j, 0\}$, describing their last purchase before being seen by the firm.
 
 In the baseline specification, the firm is aware of each consumer's switching type $\gamma_r$ and initial history $h_0$. They will use this information to price discriminate according to different combinations of type and history.
 
@@ -163,7 +163,7 @@ Given the Type-I extreme value shock, we can write choice probabilities in the f
 From the differencing of deterministic value for consumers, switching prone consumers experience a switching cost if they continue to consume the inside good and a switching boost if they switch in from the outside good. The opposite is true for state-dependent consumers. We can write the inside share as equivalent to the choice probability:
 
 \begin{align*}
-  s_{rjt}(h_{t-1}) = P_{ijt(h_{t-1})}
+s_{rjt}(h_{t-1}) = P_{ijt}(h_{t-1},\gamma_r)
 \end{align*}
 
 The outside share is equivalent to $1 - s_{r,t}(h_{t-1})$. Taking the derivative with respect to prices and switching utility will yield:
@@ -495,24 +495,57 @@ stating the consumer takes the outside option if they do not purchase enough yog
 
 To control for price endogeneity, I implement a control-function approach following \citet{petrintrain2010}. For each flavor, I construct an instrument using the mean same-week price in other designated market areas (DMAs), assigning equal weight to each DMA, following the other-market price instrument approach used by \citet{nevo2001}. Prices across markets may be correlated through common supply-side shocks, providing variation relevant to local prices. Identification relies on variation in other-market prices remaining after the included market and time controls, under the assumption that this variation is uncorrelated with unobserved local demand shocks.
 
-The first-stage regression includes DMA, year-quarter, and recurring week-of-quarter fixed effects and controls for the three flavor novelty indices. The year-quarter fixed effect absorbs broader temporal variation, while week-of-quarter effects capture systematic within-quarter patterns. Identification then relies on week-to-week price fluctuations between markets. I recover the first-stage residual and include it in consumer utility to control for the endogenous component of prices.
+The first-stage regression includes DMA, year-quarter, and recurring week-of-quarter fixed effects, along with the three flavor-specific novelty indices to control for observed demand-related variation in prices. The year-quarter fixed effects absorb broader temporal variation, while week-of-quarter effects capture systematic within-quarter patterns. Identification relies on variation in other-market prices remaining after accounting for these controls and fixed effects.
 
-\begin{align}
-  p_{mjt} &= \lambda_j p_{-mjt} + \phi_{mj} + \tau_{q(t),j} + \omega_{w(t),j}
-             + \boldsymbol{\eta}_j'\mathbf N_{it} + \rho_{imjt}, \\
-  \hat{\rho}_{imjt} &= p_{mjt} - \hat p_{imjt}.
-\end{align}
-Here $q(t)$ indexes the year-quarter and $w(t)$ indexes the recurring position of the week within a quarter.
-
-This leaves us with a demand function of the form 
+The leave-one-market-out price instrument is defined as
 \begin{equation}
-  V_{ijt} = \beta_0 + \beta_j + \gamma_iN_{ijt} + \alpha_ip_{jt} + \kappa\hat{\rho}_{im(i,t)jt}
+Z_{mjt} =
+\frac{1}{|\mathcal M_{jt}\setminus\{m\}|}
+\sum_{m'\in\mathcal M_{jt}\setminus\{m\}}
+\bar p_{m'jt},
+\label{eq:price-instrument}
+\end{equation}
+where $\mathcal M_{jt}$ is the set of DMAs with available
+prices for flavor $j$ in week $t$, and $\bar p_{m'jt}$
+is the average price in DMA $m'$.
+
+\begin{equation}
+p_{mjt}
+=
+\lambda_j Z_{mjt}
++\phi_{mj}
++\tau_{q(t),j}
++\omega_{w(t),j}
++\boldsymbol{\eta}_j'\mathbf N_{it}
++\rho_{imjt}.
+\label{eq:first-stage}
+\end{equation}
+
+I recover the first-stage residual as
+\begin{equation}
+\widehat{\rho}_{imjt}
+=
+p_{mjt}-\widehat p_{imjt}.
+\label{eq:first-stage-residual}
+\end{equation}
+Here $q(t)$ indexes the year-quarter and $w(t)$
+indexes the recurring position of the week
+within a quarter.
+
+I include the estimated first-stage residual in consumer utility to account for the endogenous component of prices:
+\begin{equation}
+V_{ijt}
+=
+\beta_0+\beta_j+\gamma_iN_{ijt}
++\alpha_i p_{m(i,t)jt}
++\kappa\widehat{\rho}_{im(i,t)jt}.
+\label{eq:controlled-utility}
 \end{equation}
 
 Table~\ref{tab:first-stage-price-control} reports the coefficient on the
 other-market price instrument for each flavor.
 
-\input{assets/novelty_only_controlled_quarter_week_of_quarter_fe_50628092/first-stage}
+\input{../../../../novelty_corrected_mapping_controlled/first-stage}
 \FloatBarrier
 
 Simulation-based estimation of random-coefficient demand models is discussed in \citet{nevo2000}. Here, I estimate the household-level model using simulated maximum likelihood. Persistent consumer heterogeneity is given by,
@@ -546,7 +579,7 @@ Because the consumer makes multiple consumption decisions within a week, I assum
 \section{Results}
 \label{sec:results}
 
-\input{assets/plain_only_20261130/demand-estimates.tex}
+\input{../../../../novelty_corrected_mapping_controlled/demand-estimates.tex}
 
 Table~\ref{tab:demand-estimates} reports estimates for 15,752 households and 2,034,618 household-weeks. The estimated switching coefficient has a mean of $-0.84$ and a standard deviation of $2.04$. On average, consumers derive less utility from a flavor that was less represented in the previous basket.
 
@@ -558,18 +591,26 @@ The marginal willingness to pay for a utility term $\theta\in\{\beta_j,\gamma_i\
   \frac{\theta_i}{|\alpha_i|}.
 \end{align}
 
-\input{assets/plain_only_20261130/implied_wtp.tex}
+\input{../../../../novelty_corrected_mapping_controlled/implied_wtp.tex}
 
 Table~\ref{tab:implied-wtp} reports the fitted distribution of willingness to pay. The mean willingness to pay is negative for berry and plain relative to other yogurt. Mean willingness to pay for novelty is also negative, with substantial dispersion across households.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/plain_only_20261130/raw-distribution.pdf}
+\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_mapping_controlled/raw-distribution.pdf}
 \caption{Fitted switching-utility distribution.}
 \label{fig:gamma-distribution}
 \end{figure}
 
 Figure~\ref{fig:gamma-distribution} shows the fitted distribution of switching utility. About 34\% of the population has positive switching utility. The pricing exercise uses this heterogeneity to assess the value of targeting by switching type.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_mapping_controlled/trimmed-distribution.pdf}
+\caption{Central 90\% of the fitted switching-utility distribution under the corrected flavor classification.}
+\label{fig:gamma-distribution-central}
+\end{figure}
+\FloatBarrier
 
 % ============================================================
 % SUPPLY-DEMAND CONNECTION

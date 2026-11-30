@@ -101,7 +101,7 @@ def plot_welfare(summary, output, difference, ylabel, stem):
 
 
 def write_results(output, menus, counts, exact, environments, method, policy, welfare,
-                  diagnostics, demand, controlled, args):
+                  diagnostics, demand, controlled, args, *, percentage_plots_only=False):
     distributions = [price_summary(menus.price_plain, np.ones(len(menus), dtype=int),
                                    'direct_store_week_menus')]
     for label, pairs, weights in [('all_matched_pairs', exact, 'source_pairs'),
@@ -139,8 +139,9 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
     plot_policy(policy, output, 'price', 'Offered price ($)', 'optimal_offered_prices')
     plot_welfare(by_group, output, 'pct', 'Change relative to common-discount pricing (%)',
                  'welfare_percentage_changes')
-    plot_welfare(by_group, output, 'dollar', 'Targeted minus common-discount pricing ($ per consumer)',
-                 'welfare_dollar_changes')
+    if not percentage_plots_only:
+        plot_welfare(by_group, output, 'dollar', 'Targeted minus common-discount pricing ($ per consumer)',
+                     'welfare_dollar_changes')
 
     identifying_paths = {'fit_dir', 'weekly_input', 'estimates', 'output'}
     notes = dict(calibration=vars(demand), estimates_include_price_control=controlled,

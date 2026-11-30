@@ -26,8 +26,12 @@ elif [[ $# != 3 ]]; then
     echo "Usage: sbatch $0 [CORRECTED_FIT_DIR DESCRIPTOR_CSV NEW_OUTPUT_TEX]"
     exit 1
 fi
-script_dir="$(git rev-parse --show-toplevel)/Code/final_simple/server"
+script="$root/LOV_CC_2YP/Code/final_simple/server/estimation_sample_table.py"
+if [[ ! -r "$script" ]]; then
+    echo "Missing sample-table runner: $script"
+    exit 1
+fi
 ml Python/3.12.3-GCCcore-13.3.0
 export PYTHONDONTWRITEBYTECODE=1
 # Library exception text can contain restricted values. The runner logs safe failures.
-python3 "$script_dir/estimation_sample_table.py" "$@" 2>/dev/null
+python3 "$script" "$@" 2>/dev/null

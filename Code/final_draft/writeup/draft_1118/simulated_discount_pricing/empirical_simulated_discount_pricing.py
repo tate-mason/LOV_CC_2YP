@@ -147,7 +147,7 @@ def read_weekly_prices(path):
     return collect_store_week_prices(pd.read_csv(path, usecols=columns, dtype={"store_code_uc": "string"}, chunksize=200_000))
 
 
-def reconstruct_weekly_prices(fit):
+def reconstruct_weekly_prices(fit, *, resolved_flavors=None):
     """Recover the estimator's retained price menus in memory on the server."""
     settings = dict(fit['settings'])
     if fit.get('spec') != 'novelty_only' or not fit.get('converged'):
@@ -165,7 +165,7 @@ def reconstruct_weekly_prices(fit):
     settings.update(products_extra=None, max_households=None, household_dma_column='dma_cd',
                     habit_weight=0., stock_measure=estimation.DEFAULT_STOCK_MEASURE,
                     stock_retention=estimation.DEFAULT_STOCK_RETENTION)
-    frame = estimation.prepare_data(SimpleNamespace(**settings))
+    frame = estimation.prepare_data(SimpleNamespace(**settings), resolved_flavors=resolved_flavors)
     if len(frame) != fit['weeks'] or frame['household_code'].nunique() != fit['households']:
         raise ValueError('Reconstructed household or week totals differ from the saved fit.')
     columns = PRICE_COLUMNS + ([FALLBACK_FLAG] if FALLBACK_FLAG in frame else [])
@@ -212,7 +212,8 @@ def optimize_price(base, cap, alpha, tolerance, grid_points, objective):
     return price, discount, diagnostic
 
 
-def solve_policy(gamma, weights, demand, baseline1, baseline2, cap, tolerance, grid_points):
+def solve_policy(gamma, weights, demand, baseline1, baseline2, cap, tolerance, grid_points,
+                 *, mixture_continuation=False):
     weights = weights / weights.sum()
     decisions = {}
     for history, decision in zip(HISTORIES, DECISIONS[2:]):
@@ -225,6 +226,11 @@ def solve_policy(gamma, weights, demand, baseline1, baseline2, cap, tolerance, g
     inside_price, outside_price = [decisions[decision][0] for decision in DECISIONS[2:]]
     terminal_inside = inside_price * share(inside_price, 'j', gamma, demand)
     terminal_outside = outside_price * share(outside_price, '0', gamma, demand)
+    if mixture_continuation:
+        # The requested period-one objective uses a scalar continuation
+        # value per state, averaged with the original information-set weights.
+        terminal_inside = weights @ terminal_inside
+        terminal_outside = weights @ terminal_outside
     for history, decision in zip(HISTORIES, DECISIONS[:2]):
         def first_objective(prices):
             prices = prices[:, None]
@@ -254,17 +260,20 @@ def evaluate_policy(gamma, weights, demand, history, decisions):
 # 4. APPLY BOTH POLICIES TO THE SAME TYPE NODES AND BASELINE ENVIRONMENTS
 # =============================================================================
 
-def run_exercise(environments, demand, points, cap, tolerance, grid_points):
+def run_exercise(environments, demand, points, cap, tolerance, grid_points,
+                 *, mixture_continuation=False):
     gamma, quintile, weights = build_trimmed_empirical_population(demand, points)
     policy_rows, welfare_rows, optimization_rows = [], [], []
     for env in environments.itertuples(index=False):
         source = dict(environment_id=env.environment_id, environment_weight=env.weight)
         options = (env.baseline_period1, env.baseline_period2, cap, tolerance, grid_points)
-        common = solve_policy(gamma, weights, demand, *options)
+        common = solve_policy(gamma, weights, demand, *options,
+                              mixture_continuation=mixture_continuation)
         policies = {'ALL': common}
         for group in range(1, 6):
             members = quintile == group
-            targeted = solve_policy(gamma[members], weights[members], demand, *options)
+            targeted = solve_policy(gamma[members], weights[members], demand, *options,
+                                    mixture_continuation=mixture_continuation)
             policies[f'Q{group}'] = targeted
             for decision in DECISIONS[2:]:
                 common_at_group = evaluate_terminal(gamma[members], weights[members], demand,

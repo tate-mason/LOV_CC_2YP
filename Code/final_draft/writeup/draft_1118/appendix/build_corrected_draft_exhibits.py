@@ -25,6 +25,21 @@ def write_rows(output, name, rows):
     )
 
 
+def plot_welfare_by_initial_history(history, output, labels=("Inside", "Outside", "Pooled")):
+    fig, axes = plt.subplots(1, 3, figsize=(9, 3.2), sharey=True, layout="constrained")
+    for axis, metric, title in zip(axes, METRICS, ("Consumer surplus", "Revenue", "Total welfare")):
+        data = history.loc[list(HISTORIES), f"pct_change_{metric}"]
+        axis.bar(labels, data, color="#31586f")
+        axis.axhline(0, color="0.4", linewidth=0.8)
+        axis.set_title(title)
+        for index, value in enumerate(data):
+            if pd.isna(value):
+                axis.annotate("Undefined", (index, 0), ha="center", va="bottom")
+    fig.supxlabel("Initial history")
+    fig.supylabel("Change relative to common-discount pricing (%)")
+    save(fig, output, "welfare_by_initial_history")
+
+
 def build(summary, fit, pricing, output):
     metadata = json.loads((fit / "fit.json").read_text())
     if not metadata["converged"]:
@@ -77,17 +92,7 @@ def build(summary, fit, pricing, output):
         for state, label in HISTORIES.items() for row in [history.loc[state]]
     ])
 
-    fig, axes = plt.subplots(1, 3, figsize=(9, 3.2), layout="constrained")
-    for axis, metric, title in zip(axes, METRICS, ("Consumer surplus", "Revenue", "Total welfare")):
-        data = history.loc[list(HISTORIES), f"pct_change_{metric}"]
-        axis.bar(["Inside", "Outside", "Both"], data, color="#31586f")
-        axis.axhline(0, color="0.4", linewidth=0.8)
-        axis.set_title(title)
-        for index, value in enumerate(data):
-            if pd.isna(value):
-                axis.annotate("Undefined", (index, 0), ha="center", va="bottom")
-    fig.supylabel("Change relative to common-discount pricing (%)")
-    save(fig, output, "welfare_by_initial_history")
+    plot_welfare_by_initial_history(history, output, labels=("Inside", "Outside", "Both"))
 
     for name in ("optimal_offered_prices.pdf", "welfare_percentage_changes.pdf",
                  "observed_baseline_price_distribution.pdf", "optimal_discounts.pdf"):

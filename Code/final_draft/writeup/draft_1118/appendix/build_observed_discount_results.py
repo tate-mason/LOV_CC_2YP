@@ -18,7 +18,7 @@ def save(fig, output, stem):
     plt.close(fig)
 
 
-def write_table(output, name, rows, note):
+def write_table(output, name, rows, note, *, title=None):
     templates = Path(__file__).resolve().parents[1] / 'assets/pricing_comparison'
     filename = name + '.tex'
     template = (templates / filename).read_text()
@@ -28,7 +28,7 @@ def write_table(output, name, rows, note):
     }
     caption_start = template.index(r'\caption{') + len(r'\caption{')
     caption_end = template.index('}', caption_start)
-    template = template[:caption_start] + titles[name] + template[caption_end:]
+    template = template[:caption_start] + (title or titles[name]) + template[caption_end:]
     start = template.index('\\midrule\n') + len('\\midrule\n')
     end = template.index('\\bottomrule', start)
     footer = template[end:template.index(r'\textit{Note:}')]
@@ -65,7 +65,11 @@ def update_tables(fit, output, estimates):
             rf'The raw mean is $E[\alpha_i]=-\exp(\mu_\alpha+\sigma_\alpha^2/2)={alpha.mean_alpha:.4f}$. '
             r'Its standard error uses the delta method. Standard errors condition on the estimated first stage.')
     write_table(output, 'demand-estimates', rows, note)
+    write_wtp(output, estimates)
 
+
+def write_wtp(output, estimates, *, title=None):
+    mu, sd = estimates.loc[['mu_log_minus_alpha', 'sd_log_minus_alpha'], 'estimate']
     inverse_mean = np.exp(-mu + sd**2/2)
     inverse_second = np.exp(-2*mu + 2*sd**2)
     nodes, weights = roots_hermitenorm(128)
@@ -89,10 +93,10 @@ def update_tables(fit, output, estimates):
             r'The mean and population standard deviation integrate over the fitted heterogeneity. '
             r'For fixed coefficients, the median uses the median of $|\alpha_i|$. The switching median '
             r'integrates over the joint distribution of $\gamma_i$ and $\alpha_i$.')
-    write_table(output, 'implied_wtp', rows, note)
+    write_table(output, 'implied_wtp', rows, note, title=title)
 
 
-def plot_gamma(mean, sd, output):
+def plot_gamma(mean, sd, output, *, title='Controlled demand fit'):
     cuts = norm.ppf(np.linspace(.05, .95, 6), mean, sd)
     for trimmed in (False, True):
         fig, ax = plt.subplots(figsize=(7.6, 3.4), layout='constrained')
@@ -107,7 +111,7 @@ def plot_gamma(mean, sd, output):
                 ax.text((lo+hi)/2, .012, f'Q{i+1}', ha='center', va='bottom')
         ax.axvline(0., color='0.45', ls='--', lw=.8)
         ax.set(xlabel=r'Switching utility $\gamma_i$', ylabel='Density',
-               title='Controlled demand fit' + (' · central 90%' if trimmed else ''))
+               title=title + (' · central 90%' if trimmed else ''))
         ax.set_ylim(bottom=0)
         save(fig, output, 'trimmed-distribution' if trimmed else 'raw-distribution')
 

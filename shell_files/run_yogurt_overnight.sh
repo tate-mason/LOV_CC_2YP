@@ -50,7 +50,7 @@ stage=dependencies
 bundle_results() {
     local status=$?
     trap - EXIT
-    local path mode
+    local path
     local -a approved files
     printf 'stage=%s\nexit_status=%s\n' "$stage" "$status" > "$run/run_status.txt"
     approved=(run_status.txt
@@ -66,13 +66,13 @@ bundle_results() {
         category/RESULTS_ONLY/sample_audit.json category/RESULTS_ONLY/optimization_status.json
         category/RESULTS_ONLY/point_estimates.csv category/RESULTS_ONLY/fit_summary.json
         category/RESULTS_ONLY/fit_check_by_history.csv category/RESULTS_ONLY/parameter_comparison.csv
-        category/RESULTS_ONLY/gamma_distribution.csv category/RESULTS_ONLY/price_structure_comparison.csv
-        category/RESULTS_ONLY/pricing_settings.json category/RESULTS_ONLY/README.md)
-    for mode in common_price separate_flavor_prices; do
-        for path in solver_diagnostics.csv price_policies.csv quintile_outcomes.csv             welfare_revenue_percentage_changes.csv pricing_results.pdf             observed_initialization_outcomes.csv observed_initialization_percentage_changes.csv             revenue_contributions.csv prices.png prices_other.png prices_berry.png prices_plain.png             welfare_revenue_changes.png; do
-            approved+=("category/RESULTS_ONLY/$mode/$path")
-        done
-    done
+        plain_only/pricing_audit.json plain_only/changes_by_initial_history.csv
+        plain_only/changes_by_quintile.csv plain_only/plain_offered_prices.csv
+        plain_only/discount-summary.tex plain_only/optimal_offered_prices.pdf
+        plain_only/optimal_discounts.pdf plain_only/welfare_percentage_changes.pdf
+        plain_only/baseline-summary.tex plain_only/observed_baseline_price_distribution.pdf
+        plain_only/demand-estimates.tex plain_only/implied_wtp.tex plain_only/raw-distribution.pdf
+        plain_only/trimmed-distribution.pdf plain_only/welfare_by_initial_history.pdf)
     files=()
     for path in "${approved[@]}"; do
         if [[ -f "$run/$path" && ! -L "$run/$path" ]]; then
@@ -91,6 +91,18 @@ python3 -m pip install -q -r "$requirements"
 stage=summary_and_data
 python3 -B -u "$project/Code/final_draft/data_code/summ_stats.py"     --data-dir "$data" --flavors "$reference" --output "$summary"     --first-year 2006 --last-year 2015 --household-batches 16
 
-stage=estimation_and_pricing
-python3 -B -u "$project/Code/final_simple/server/run_category_switching.py"     --fit-dir "$prior_fit" --output "$category"     --sample "$summary/yogurt_estimation_sample.parquet"     --flavors "$summary/estimation_flavor_reference.csv"     --panel "$data/merged_panel.parquet"     --workers "${SLURM_CPUS_PER_TASK:-8}" --draws 128 --starts 3
+stage=category_refit
+python3 -B -u "$project/Code/final_simple/server/run_category_switching.py" \
+    --fit-dir "$prior_fit" --output "$category" \
+    --sample "$summary/yogurt_estimation_sample.parquet" \
+    --flavors "$summary/estimation_flavor_reference.csv" \
+    --panel "$data/merged_panel.parquet" \
+    --workers "${SLURM_CPUS_PER_TASK:-8}" --draws 128 --starts 3 --estimation-only
+
+stage=plain_only_pricing
+python3 -B -u "$project/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/category_plain_only.py" \
+    --category-results "$category/RESULTS_ONLY" --fit-dir "$prior_fit" \
+    --sample "$summary/yogurt_estimation_sample.parquet" \
+    --flavors "$summary/estimation_flavor_reference.csv" \
+    --panel "$data/merged_panel.parquet" --output "$run/plain_only"
 stage=complete

@@ -13,7 +13,7 @@ sys.path.insert(0, str(PROJECT/'Code/privacy'))
 from server_data_policy import require_server, require_data_path
 
 
-def prepare(settings, flavors):
+def prepare(settings, flavors, *, pricing_menus=False):
     """Read only on server. Keep all weekly states before likelihood exclusions."""
     require_server()
     for path in [settings.sample, settings.panel, settings.flavors]:
@@ -122,6 +122,23 @@ def prepare(settings, flavors):
         cohort='existing single-person matched-yogurt cohort; not expanded to never-yogurt households',
         price_exposure='mean quoted UPC price per flavor/store/week; same-week DMA fallback',
         history='previous actual observed shopping week, constructed before price exclusions')
+    if pricing_menus:
+        # Select occasions before applying menu coverage so calendar gaps and
+        # missing quotes cannot change which weeks are priced.
+        occasions = weekly.loc[weekly.household_code.isin(eligible)].copy()
+        occasions['occasion'] = occasions.groupby('household_code').cumcount()
+        menus = occasions.loc[occasions.occasion.isin([1, 2])].pivot(
+            index='household_code', columns='occasion', values=['price_'+f for f in flavors])
+        columns = [(f'price_{flavor}', period) for period in (1, 2) for flavor in flavors]
+        menus = menus.reindex(index=first.household_code, columns=pd.MultiIndex.from_tuples(columns))
+        menus.columns = [f'{field}_p{period}' for field, period in columns]
+        menus['initial_yogurt'] = first.purchase.to_numpy()
+        quoted = menus.drop(columns='initial_yogurt').to_numpy(float)
+        usable = np.isfinite(quoted).all(axis=1) & (quoted > 0).all(axis=1)
+        # Keep empirical menu pairs and weights inside Sapelo.
+        environments = (menus.loc[usable].groupby(list(menus.columns), as_index=False)
+                        .size().rename(columns={'size': 'households'}))
+        return environments, audit, store['price_plain'].dropna().to_numpy()
     return data, audit
 
 
@@ -208,6 +225,7 @@ def run(args):
             price_control=False,observation_unit='observed shopping week',learning=False,
             population_distribution_same_across_initial_states=True,
             refit_on_rebuilt_sample=args.sample is not None,
+            flavor_mapping_sha256=hashlib.sha256(saved['flavors'].read_bytes()).hexdigest(),
             input_parameter_sha256=hashlib.sha256((args.fit_dir/'point_estimates.csv').read_bytes()).hexdigest()),indent=2)+'\n')
         if table.at_bound.any():
             raise RuntimeError('New fit has boundary parameters. Estimates saved; pricing withheld for review.')
@@ -223,7 +241,8 @@ def run(args):
     comparison = table[['parameter','estimate']].rename(columns={'estimate':'new_category_estimate'})
     comparison['previous_flavor_switching_estimate'] = comparison.parameter.map(old)
     comparison.to_csv(exported/'parameter_comparison.csv',index=False)
-    build(exported, audit, previous_results=args.previous_results)
+    if not args.estimation_only:
+        build(exported, audit, previous_results=args.previous_results)
     print('Complete. Recover only '+str(exported),flush=True)
 
 
@@ -236,6 +255,8 @@ if __name__ == '__main__':
     parser.add_argument('--flavors', type=Path, help='Resolved flavor mapping from the same rebuild.')
     parser.add_argument('--panel', type=Path, help='Full shopping panel corresponding to the rebuilt sample.')
     parser.add_argument('--previous-results',type=Path)
+    parser.add_argument('--estimation-only', action='store_true',
+                        help='Export the converged category fit without the all-flavor pricing exercises.')
     parser.add_argument('--quick-draws',type=int,default=32)
     parser.add_argument('--draws',type=int,default=128)
     parser.add_argument('--starts',type=int,default=3)

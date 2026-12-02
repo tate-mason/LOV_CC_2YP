@@ -1,8 +1,26 @@
-# Readable research code: current workflow
+# Readable research code
+
+Start with the [current manuscript](../final_draft/writeup/draft_1118/mason_draft.pdf) and the following source map. The manuscript uses corrected three-flavor demand with a price control and a calibrated plain-yogurt pricing exercise. The observed-week yogurt participation experiment has its own specification and outputs.
+
+| Step | Source |
+|---|---|
+| Map UPCs to plain, berry and other | [Classification rules](flavor_specs.py) and [mapping audit](../final_draft/writeup/draft_1118/flavor_mapping_audit.md) |
+| Build the estimation sample and fit controlled novelty demand | [Corrected-fit runner](server/run_corrected_novelty.py), [weekly panel construction](demand/observed_weeks.py), [first stage](demand/estimation.py), [count-weighted household likelihood](experiments/demand_models.py) |
+| Solve the manuscript's plain-yogurt calibration | [Pricing runner and validation](../final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py), [optimizer and persistent-type evaluation](../final_draft/writeup/draft_1118/simulated_discount_pricing/empirical_simulated_discount_pricing.py), [figure and table code](../final_draft/writeup/draft_1118/simulated_discount_pricing/simulated_discount_outputs.py) |
+| Read the current outputs | [Demand estimates](../../novelty_corrected_mapping_controlled/demand-estimates.tex), [pricing manifest](../../novelty_corrected_pricing_50677609/manifest.json), [welfare table](../../novelty_corrected_pricing_50677609/discount-summary.tex), [numerical validation](../../novelty_corrected_pricing_50677609/validation.json), [manuscript appendix](../final_draft/writeup/draft_1118/appendix/observed_discount_results.tex) |
+| Review the observed-week participation experiment | [Specification and outputs](server/CATEGORY_SWITCHING.md), [runner](server/run_category_switching.py), [binary likelihood](demand/category_switching.py), [constrained pricing](supply/category_pricing.py) |
+
+The manuscript fit uses price-controlled, previous-share novelty with plain, berry and other flavor tastes. It uses 15,760 households. The estimate of mean price sensitivity is −3.5331, and the switching coefficient has mean −0.7366 and standard deviation 2.0328. The plain intercept used in the calibration is −0.8904.
+
+The pricing calibration uses 34,852 direct store-week quotes and 4,957 seven-day, same-store pairs, represented by 100 weighted price environments. It evaluates both initial histories using the same population type distribution. The firm uses fixed mixture weights to choose prices from zero through the observed baseline, and welfare uses persistent-type transitions. Quintile targeting relative to common-discount pricing changes consumer surplus by +5.62% for the initially inside group and −3.64% for the initially outside group. With equal initial-history weights, consumer surplus rises 2.99%, profit 3.92%, and total welfare 3.48%.
+
+The separate participation likelihood scores one binary yogurt outcome per observed shopping week, with no-yogurt weeks included and calendar gaps skipped. The first shopping week initializes history. Both common and separate flavor-price exercises use two subsequent endogenous choices, no habit stock, fixed empirical price and flavor tastes, and shared gamma. Both firms observe history, and the informed firm also observes the quintile. See the [server guide](server/README.md) for submission and recovery instructions.
+
+## Earlier uncontrolled split-history and coupon workflow
 
 Empirical reads and writes are research-server-only. `Code/privacy/server_data_policy.py` enforces that boundary; local path overrides cannot authorize empirical processing. Copy back only the job's allowlisted `RESULTS_ONLY` folder. Never copy raw panels, purchase histories, household tables, weekly inputs, data partitions, or logs.
 
-The main empirical analysis uses **uncontrolled split-history demand** with the original novelty measure. Two flavor specifications run alongside each other, with separate outputs:
+The earlier two-specification pipeline uses **uncontrolled split-history demand** with the original novelty measure. Two flavor specifications run alongside each other, with separate outputs:
 
 | Specification | Demand categories |
 |---|---|
@@ -36,14 +54,14 @@ New outputs live in `run_ORIGINAL_JOB_ID/after_data_NEW_JOB_ID/`. Only its `RESU
 | `demand/estimation.py` | Histories, likelihood, gradients, optimization, inference and WTP |
 | `demand/regenerate_weekly_inputs.py` | Reconstruct matching weekly inputs from saved settings without reestimating demand |
 | `demand/history_distributions.py` | Population distributions from saved estimates; no household input needed |
-| `demand/plain_berry_pricing.py` | Main plain/berry comparison using the uncontrolled fit |
+| `demand/plain_berry_pricing.py` | Earlier plain/berry comparison using the uncontrolled fit |
 | `demand/split_pricing.py` | Shared persistent-type recovery and exact basket backward induction |
 | `demand/gamma_calibration.py` | Auxiliary binary supply calibration and fixed-belief offers |
 | `server/run_after_data.py` | Visible two-spec pipeline and aggregate comparison exports |
 | `server/export_uncontrolled_pricing.py` | Allowed export filenames and fit provenance checks |
 | `supply/` | Separate theoretical mechanism exercises |
 
-The textbook is [Python 101](../final_draft/code_guides_pdf/python101_walkthrough.pdf). Its current-workflow chapter and lessons 18–22 explain the revised code; source chapters cover every production Python module in `final_simple`. Historical `final_draft` listings remain labeled as earlier implementations.
+The textbook is [Python 101](../final_draft/code_guides_pdf/python101_walkthrough.pdf). Its split-history workflow chapter and lessons 18–22 explain the revised code; source chapters cover every production Python module in `final_simple`. Historical `final_draft` listings remain labeled as earlier implementations.
 
 ## Economic specification
 
@@ -51,7 +69,7 @@ For flavor j, `N = 1 - last week's own-flavor share`, or zero when the preceding
 
 Utility includes `gamma_i*N + phi_i*H + alpha_i*price` plus constants. Novelty and stock coefficients are independently estimated and unrestricted in sign. Positive stock means reinforcement; negative stock means satiation. Alpha is negative lognormal. A unit of history is a weekly package share, not an additional package. WTP for N refers to a full unit increase in N.
 
-The main job sets `model=heterogeneous_history`, `capacity=7`, `no_price_control=True`, `novelty_measure=previous_share`, 128 draws, three optimizer starts, and Hessian inference. Ordinary estimator settings still support controlled and earlier-model sensitivity fits; label those outputs separately. `capacity=0` is conditional flavor demand and is not the participation model used by current pricing.
+The archived after-data job sets `model=heterogeneous_history`, `capacity=7`, `no_price_control=True`, `novelty_measure=previous_share`, 128 draws, three optimizer starts, and Hessian inference. Ordinary estimator settings still support controlled and earlier-model sensitivity fits; label those outputs separately. `capacity=0` is conditional flavor demand and is not the participation model used by current pricing.
 
 ## Pricing and information are different comparisons
 
@@ -65,7 +83,7 @@ A rejected auxiliary calibration does not invalidate completed coupon pricing. R
 
 `server/run_split_pricing.sh EXISTING_REBUILD_RUN_DIR` reruns only pricing using a completed original-share uncontrolled fit. It regenerates matching server inputs and checks the saved likelihood. The after-data job is needed when summaries or grouping change.
 
-`demand/split_pricing.py --flavor all` is a sensitivity launcher: all means every category in its saved fit, not a hardcoded three. The main job intentionally calls only plain and berry. `demand/pricing.py` is the earlier three-group combined-gamma berry model with delta=1 by default; it is not the new split-history workflow. `server/run_novelty_estimation.sh` is the unadopted lagged-novelty experiment, not the current job.
+`demand/split_pricing.py --flavor all` is a sensitivity launcher: all means every category in its saved fit, not a hardcoded three. The after-data job intentionally calls only plain and berry. `demand/pricing.py` is the earlier three-group combined-gamma berry model with delta=1 by default; it is not the new split-history workflow. `server/run_novelty_estimation.sh` is the unadopted lagged-novelty experiment, not the current job.
 
 Each calculation file retains editable settings and explicit run steps. Command-line flags override settings for server submissions. Keep separate output directories for separate models; do not edit saved fit metadata to change specifications.
 

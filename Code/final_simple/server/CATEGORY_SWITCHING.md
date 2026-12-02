@@ -1,9 +1,6 @@
-# Optional pooled-category refit: weekly yogurt versus no yogurt
+# Observed-week category refit: weekly yogurt versus no yogurt
 
-This is a new empirical specification, not an exact aggregation of the existing
-flavor-share history model. It has not been run merely by creating these scripts.
-Use the existing population-parameter bridge diagnostic before attributing
-differences between old theory plots and empirical plots to parameter estimates.
+This experiment estimates the probability of any yogurt purchase in an observed shopping week. The [manuscript calibration](../README.md) instead uses plain yogurt with parameters from the corrected flavor-demand fit and simulates both initial histories.
 
 ## Observation and utility
 

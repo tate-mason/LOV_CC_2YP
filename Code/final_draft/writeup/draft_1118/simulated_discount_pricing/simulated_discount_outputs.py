@@ -95,9 +95,23 @@ def plot_welfare(summary, output, difference, ylabel, stem):
             axis.bar(QUINTILES, points[difference + '_change_' + metric], color='#31586f')
             axis.axhline(0, color='0.4', lw=.8)
             axis.set_title(f'{name}\n{state}', fontsize=10)
+        if difference == 'pct':
+            show_negative_welfare_tick(row[0])
     fig.supxlabel('Switching-preference quintile')
     fig.supylabel(ylabel)
     save(fig, output, stem)
+
+
+def show_negative_welfare_tick(axis):
+    lower, upper = axis.get_ylim()
+    ticks = axis.get_yticks()
+    visible = ticks[(ticks >= lower) & (ticks <= upper)]
+    if np.any(visible < 0) or len(ticks) < 2:
+        return
+    step = ticks[1] - ticks[0]
+    negative_tick = -step
+    axis.set_yticks(np.r_[negative_tick, visible])
+    axis.set_ylim(min(lower, negative_tick - 0.1 * step), upper)
 
 
 def write_results(output, menus, counts, exact, environments, method, policy, welfare,

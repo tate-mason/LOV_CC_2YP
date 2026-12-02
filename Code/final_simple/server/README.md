@@ -1,8 +1,23 @@
-> **Current presentation exercise:** use `demand/quantified_theory.py` with the
+# Current manuscript jobs
+
+From the repository root on Sapelo, submit the corrected controlled novelty fit and wait for a successful, converged result before submitting the pricing calibration.
+
+```bash
+sbatch Code/final_simple/server/run_corrected_novelty.sh
+sbatch Code/final_simple/server/run_corrected_pricing.sh
+```
+
+The fit defaults to the audited original controlled fit and descriptor reference. Its new output directory must be named `novelty_corrected_mapping_controlled`. The pricing launcher defaults to that fit and creates a new `novelty_corrected_pricing_JOB_ID` directory. Explicit fit arguments are `ORIGINAL_FIT_DIR DESCRIPTOR_CSV NEW_OUTPUT_DIR`. Explicit pricing arguments are `CORRECTED_FIT_DIR DESCRIPTOR_CSV PRIOR_FIT_DIR NEW_OUTPUT_DIR`. The pricing job checks the saved fit, source and classifier fingerprints, reconstructs the store-week baselines, and also reproduces the archived aggregate welfare comparison. Its `execution_status.json` and `validation.json` report completion and numerical checks.
+
+The pricing launcher points to the manuscript's existing Slurm script. The runner, numerical solver and exhibit code stay at their original paths used by the pricing manifest. Recover only approved aggregate tables, figures, estimates and sanitized provenance files from these jobs. Their run directories can also contain empirical inputs or intermediate records and must stay on the research server. The separate [weekly participation job](CATEGORY_SWITCHING.md) documents its own allowlisted export.
+
+## Earlier presentation and server jobs
+
+> **Earlier presentation exercise:** use `demand/quantified_theory.py` with the
 > saved aggregate parameter estimates. It computes common versus informed pricing
 > in the original theory for all three flavors. No server job is needed. See
 > `Code/final_simple/demand/QUANTIFIED_THEORY.md`. The server-based exercises
-> below are earlier work and are not the current presentation exercise.
+> referenced in this archived presentation note are separate comparisons.
 
 ## Binary pricing: all focal flavors
 
@@ -11,7 +26,7 @@ on the research server. This runs plain, berry, and other separately for the
 three-category fit, each as focal flavor versus not focal in both periods.
 Use only the plain output for the presentation. Existing multinomial estimates
 are reused; no demand estimation is rerun. See `../demand/INFORMATION_PRICING.md`
-for the current specification and walkthrough. Earlier full-basket pricing
+for that specification and walkthrough. Earlier full-basket pricing
 results are not results from this new binary specification.
 
 # Server jobs and recovery

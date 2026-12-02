@@ -1,6 +1,10 @@
-# Demand and pricing: current reading guide
+# Demand and pricing reading guide
 
-Start with [the main workflow](../README.md). All empirical input/output is server-only. The current after-data job fits **three and five categories separately**, both with uncontrolled heterogeneous split-history demand. It retains the original share novelty and average prior purchase-week shares.
+The [project guide](../README.md) maps the manuscript's corrected controlled novelty fit to its likelihood and pricing code. See [the observed-week participation specification](../server/CATEGORY_SWITCHING.md) for the separate binary weekly likelihood.
+
+## Earlier uncontrolled split-history demand
+
+Start with [the main workflow](../README.md). All empirical input/output is server-only. The earlier after-data job fits **three and five categories separately**, both with uncontrolled heterogeneous split-history demand. It retains the original share novelty and average prior purchase-week shares.
 
 ## What is estimated
 

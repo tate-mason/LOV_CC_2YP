@@ -2,20 +2,25 @@
 \section{Simulated Purchase Paths with Observed Prices}
 \label{app:observed-discount}
 
-I use the price-controlled demand estimates to calibrate the plain-yogurt
-pricing exercise. The demand estimation uses 15,752 households and 2,034,618
-household-weeks. In the first stage, I use the same-week price for the same
-flavor in other DMAs, giving each DMA equal weight, and include DMA,
-year-quarter, and recurring week-of-quarter fixed effects. The estimated mean price
-coefficient is $-3.3775$. The estimated switching parameter has a mean of
-$-0.8407$ and a standard deviation of $2.0366$. The plain intercept is
-$-0.7589$. The control function enters demand estimation. Its residual
-does not appear separately in the binary pricing utility.
+I use the price-controlled demand estimates from
+Table~\ref{tab:demand-estimates} to calibrate the plain-yogurt pricing
+exercise. The demand estimation uses 15,760 households and the corrected
+flavor classification. In the first stage, I use the same-week price for the
+same flavor in other DMAs, giving each DMA equal weight, and include DMA,
+year-quarter, and recurring week-of-quarter fixed effects and the three
+flavor-specific novelty controls. The estimated mean price coefficient is
+$-3.5331$. The estimated switching parameter has a mean of $-0.7366$ and a
+standard deviation of $2.0328$. The plain intercept is
+$\beta_0+\beta_{\mathrm{plain}}=-0.8904$. The control-function residual enters
+demand estimation. Equation~\ref{eq:indirect-est} gives the utility used for
+pricing.
 
 I use one observed plain-yogurt menu price per store and week. I pair prices
-seven days apart at the same store. The estimation panel supplies 35,150
-direct store-week prices and 5,020 consecutive pairs. I select 100 weighted
-representative pairs and use the same pairs for both pricing policies.
+seven days apart at the same store. The estimation panel supplies 34,852
+direct store-week prices and 4,957 consecutive pairs. I select 100
+representative pairs at the midpoints of rank groups and weight each pair by
+the number of original pairs it represents. Both pricing policies use the
+same weighted pairs.
 Table~\ref{tab:simulated-baseline-prices} and
 Figure~\ref{fig:simulated-baseline-prices} describe these prices.
 
@@ -41,8 +46,10 @@ discount. The common policy chooses a discount by history and baseline
 price pair. The targeted policy can also choose a different discount for
 each quintile. Discounts range from zero to 100\%. At each history, the firm
 keeps its type weights fixed. It solves the period-two pricing decisions
-first and uses each type's expected continuation profit when choosing the
-period-one price. Figure~\ref{fig:simulated-discounts} shows the discounts
+first. Its period-one objective weights each history's fixed-mixture
+continuation profit by the corresponding mixture transition probability.
+Welfare evaluation uses each persistent type's own transition probabilities
+before averaging over types. Figure~\ref{fig:simulated-discounts} shows the discounts
 underlying the offered prices in Figure~\ref{fig:pl_price}.
 
 \begin{figure}[htbp]

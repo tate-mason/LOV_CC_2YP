@@ -1,0 +1,1 @@
+../../final_draft/writeup/draft_1118/simulated_discount_pricing/run_corrected_pricing.sh

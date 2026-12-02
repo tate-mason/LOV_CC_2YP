@@ -1,4 +1,4 @@
-> Current workflow note: this is a theoretical binary mechanism exercise. The empirical three/five-category pipeline is documented in `../README.md` and `../demand/README.md`. Changing empirical flavor groups does not change these theoretical utilities. The calibrated empirical information exercise is in `demand/gamma_calibration.py`: fixed-belief offers, persistent-type revenue evaluation.
+> The [project guide](../README.md) links the manuscript's plain-yogurt calibration and the separate observed-week participation exercise. This guide describes the earlier mechanism and targeting exercises; their information assumptions and baselines vary by exercise.
 
 # Pricing exercises in final_simple
 

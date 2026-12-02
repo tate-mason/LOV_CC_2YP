@@ -39,14 +39,15 @@ def price_summary(prices, weights, label):
                 **dict(zip(('p05', 'p10', 'p25', 'median', 'p75', 'p90', 'p95'), percentiles)))
 
 
-def plot_baseline(menus, selected, output):
+def plot_baseline(menus, selected, output, *, focal_flavor="plain"):
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), layout='constrained')
-    extent = (menus.price_plain.min(), menus.price_plain.max())
+    prices = menus[f"price_{focal_flavor}"]
+    extent = (prices.min(), prices.max())
     low, high = extent
     if low == high:
         low, high = max(0, low-.05), high+.05
     bins = np.linspace(low, high, 39)
-    axes[0].hist(menus.price_plain, bins=bins, weights=np.full(len(menus), 100/len(menus)),
+    axes[0].hist(prices, bins=bins, weights=np.full(len(menus), 100/len(menus)),
                  color='#31586f')
     axes[0].set(title='Direct store-week menus', ylabel='Share of observations (%)')
     for period in (1, 2):
@@ -55,7 +56,7 @@ def plot_baseline(menus, selected, output):
     axes[1].set(title='Baseline environments used', ylabel='Environment weight (%)')
     axes[1].legend(frameon=False)
     for axis in axes:
-        axis.set(xlabel='Plain-yogurt baseline price ($)')
+        axis.set(xlabel=f'{focal_flavor.capitalize()}-yogurt baseline price ($)')
     save(fig, output, 'observed_baseline_price_distribution')
 
 
@@ -114,16 +115,30 @@ def show_negative_welfare_tick(axis):
     axis.set_ylim(min(lower, negative_tick - 0.1 * step), upper)
 
 
+def aggregate_policy(policy):
+    """Average policy outputs across environments before exporting."""
+    groups = ['regime', 'quintile', 'decision']
+    columns = ['price', 'discount_percent']
+    rows = []
+    for key, decisions in policy.groupby(groups, sort=False):
+        averages = np.average(decisions[columns], axis=0, weights=decisions.environment_weight)
+        rows.append(dict(zip(groups + columns, (*key, *averages))))
+    return pd.DataFrame(rows, columns=groups + columns)
+
+
 def write_results(output, menus, counts, exact, environments, method, policy, welfare,
-                  diagnostics, demand, controlled, args, *, percentage_plots_only=False):
-    distributions = [price_summary(menus.price_plain, np.ones(len(menus), dtype=int),
+                  diagnostics, demand, controlled, args, *, percentage_plots_only=False, focal_flavor="plain"):
+    server_only = output / 'server_only'
+    server_only.mkdir(mode=0o700, exist_ok=True)
+    baseline_output = output if focal_flavor == 'plain' else server_only
+    distributions = [price_summary(menus[f'price_{focal_flavor}'], np.ones(len(menus), dtype=int),
                                    'direct_store_week_menus')]
     for label, pairs, weights in [('all_matched_pairs', exact, 'source_pairs'),
                                   ('used_environments', environments, 'represented_pairs')]:
         for period in (1, 2):
             distributions.append(price_summary(pairs[f'baseline_period{period}'], pairs[weights],
                                                f'{label}_period{period}'))
-    pd.DataFrame(distributions).to_csv(output / 'baseline_price_summary.csv', index=False)
+    pd.DataFrame(distributions).to_csv(baseline_output / 'baseline_price_summary.csv', index=False)
     env_welfare = welfare_summary(welfare, ['environment_id', 'history'])
     profit = env_welfare.pivot(index='environment_id', columns='history', values='dollar_change_profit')
     profit = profit.rename(columns={'j': 'targeted_minus_common_profit_initially_inside',
@@ -131,12 +146,16 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
     environment_report = environments.assign(pairing_method=method, **counts,
         exact_unique_pairs=len(exact), source_pair_count=int(exact.source_pairs.sum()))
     environment_report = environment_report.merge(profit, on='environment_id', validate='one_to_one')
-    environment_report.to_csv(output / 'price_environment_diagnostics.csv', index=False)
-
-    policy.drop(columns='price').to_csv(output / 'optimal_discounts_by_quintile.csv', index=False)
+    environment_report.to_csv(server_only / 'price_environment_diagnostics.csv', index=False)
+    policy.drop(columns='price').to_csv(server_only / 'optimal_discounts_by_environment.csv', index=False)
     policy.drop(columns='discount_percent').rename(columns={'price': 'offered_price'}).to_csv(
+        server_only / 'optimal_offered_prices_by_environment.csv', index=False)
+    diagnostics.to_csv(server_only / 'optimization_diagnostics.csv', index=False)
+
+    summary = aggregate_policy(policy)
+    summary.drop(columns='price').to_csv(output / 'optimal_discounts_by_quintile.csv', index=False)
+    summary.drop(columns='discount_percent').rename(columns={'price': 'offered_price'}).to_csv(
         output / 'optimal_offered_prices.csv', index=False)
-    diagnostics.to_csv(output / 'optimization_diagnostics.csv', index=False)
     by_group = welfare_summary(welfare, ['history', 'quintile'])
     by_history = welfare_summary(welfare, ['history'])
     aggregate = welfare_summary(welfare, [])
@@ -146,7 +165,7 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
             table['targeted_profit_at_least_common'] = table['dollar_change_profit'] >= -1e-9
         table.to_csv(output / f'{name}.csv', index=False, na_rep='undefined')
 
-    plot_baseline(menus, environments, output)
+    plot_baseline(menus, environments, baseline_output, focal_flavor=focal_flavor)
     plot_policy(policy, output, 'discount_percent', 'Discount from observed baseline (%)', 'optimal_discounts')
     plot_policy(policy, output, 'discount_percent', 'Change relative to uniform discount (%)',
                 'discount_difference_from_uniform', relative_to_common=True)
@@ -158,20 +177,20 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
                      'welfare_dollar_changes')
 
     identifying_paths = {'fit_dir', 'weekly_input', 'estimates', 'output'}
-    notes = dict(calibration=vars(demand), estimates_include_price_control=controlled,
+    notes = dict(focal_flavor=focal_flavor, calibration=vars(demand), estimates_include_price_control=controlled,
                  calibration_description='Stylized binary calibration using estimated switching-preference heterogeneity.',
                  novelty_mapping=(
                      'Estimated continuous flavor novelty is on [0,1]. '
-                     f'For the inside option, q is {demand.q_after_yogurt:g} after plain and +1 after outside. '
-                     f'For the outside option, q is {int(demand.switching_to_outside)} after plain and 0 after outside.'
+                     f'For the inside option, q is {demand.q_after_yogurt:g} after {focal_flavor} and +1 after outside. '
+                     f'For the outside option, q is {int(demand.switching_to_outside)} after {focal_flavor} and 0 after outside.'
                  ),
                  utility=(
-                     'Inside utility is the plain intercept plus mean alpha times price plus gamma times inside q. '
+                     f'Inside utility is the {focal_flavor} intercept plus mean alpha times price plus gamma times inside q. '
                      'Outside utility is gamma times outside q. Consumer surplus uses the logsum of both utilities.'
                  ),
                  initial_state_weights={'inside': .5, 'outside': .5}, marginal_cost=0,
                  periods_equally_weighted=True, posterior_learning=False, pairing_method=method,
-                 provenance='Store-week plain price menus from the retained estimation panel in unchanged price units.',
+                 provenance=f'Store-week {focal_flavor} price menus from the retained estimation panel in unchanged price units.',
                  settings={k: v for k, v in vars(args).items() if k not in identifying_paths})
     (output / 'run_notes.json').write_text(json.dumps(notes, indent=2) + '\n')
     print(aggregate[['dollar_change_consumer_surplus', 'dollar_change_profit',
@@ -179,4 +198,4 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
           .to_string(index=False), flush=True)
     if (by_history.dollar_change_profit < -1e-9).any():
         print('Targeting lowers ex ante profit in at least one initial history under the '
-              'fixed-belief terminal decision rule. See price_environment_diagnostics.csv.', flush=True)
+              'fixed-belief terminal decision rule. See server_only/price_environment_diagnostics.csv.', flush=True)

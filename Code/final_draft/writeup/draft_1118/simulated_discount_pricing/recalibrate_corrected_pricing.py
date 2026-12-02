@@ -29,7 +29,7 @@ def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_corrected(fit_dir, reference):
+def load_corrected(fit_dir, reference, *, focal_flavor="plain"):
     from summ_stats import flavor_reference
 
     filenames = ("execution_status.json", "preflight.json", "fit/fit.json", "fit/estimates.csv")
@@ -53,7 +53,7 @@ def load_corrected(fit_dir, reference):
             raise RunError("The saved classifier, likelihood, or panel source differs from this checkout.")
     if fingerprint(code / "final_simple/flavor_specs.py") != CLASSIFIER_SHA256:
         raise RunError("The fit does not use the audited corrected descriptor classifier.")
-    demand, controlled = pricing.read_estimates(files["fit/estimates.csv"])
+    demand, controlled = pricing.read_estimates(files["fit/estimates.csv"], focal_flavor=focal_flavor)
     if not controlled:
         raise RunError("Corrected estimates lack the price-control coefficient.")
     mapping = flavor_reference(reference)
@@ -246,7 +246,7 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
     return report, pd.DataFrame(terminal), pd.DataFrame(firm_values)
 
 
-def write_exhibits(output, demand):
+def write_exhibits(output, demand, *, focal_flavor="plain"):
     from build_corrected_draft_exhibits import plot_welfare_by_initial_history, write_rows
     from build_observed_discount_results import plot_gamma
 
@@ -258,10 +258,11 @@ def write_exhibits(output, demand):
     bounds = demand.gamma_mean + demand.gamma_sd * ndtri(boundaries)
     pd.DataFrame(dict(quintile=np.arange(1, 6), lower_gamma=bounds[:-1], upper_gamma=bounds[1:],
                       weight=.2, integration_points=POINTS)).to_csv(output / "switching_quintiles.csv", index=False)
-    baselines = pd.read_csv(output / "baseline_price_summary.csv").set_index("distribution")
+    baseline_output = output if focal_flavor == "plain" else output / "server_only"
+    baselines = pd.read_csv(baseline_output / "baseline_price_summary.csv").set_index("distribution")
     labels = ("Direct store-week menus", "All pairs, period one", "All pairs, period two",
               "Used pairs, period one", "Used pairs, period two")
-    write_rows(output, "baseline-summary.tex", [
+    write_rows(baseline_output, "baseline-summary.tex", [
         [label, f"{int(row.observations):,}", f"{row['mean']:.2f}",
          f"{row.standard_deviation:.2f}", f"{row.p05:.2f}", f"{row['median']:.2f}", f"{row.p95:.2f}"]
         for label, (_, row) in zip(labels, baselines.iterrows())
@@ -387,12 +388,7 @@ def write_objective_comparison(output, demand, historical, corrected):
                 and np.allclose(archived[metrics], replay[metrics], rtol=1e-8, atol=1e-9))
 
 
-def run(args, status):
-    draft = Path(__file__).resolve().parents[1]
-    sys.path.insert(0, str(draft / "appendix"))
-    status["phase"] = "verify completed corrected controlled demand fit"
-    fit, demand, mapping, inputs, mapping_hash = load_corrected(args.fit_dir, args.reference)
-    demand = replace(demand, q_after_yogurt=0.0, switching_to_outside=True)
+def load_plain_history(args):
     prior, _ = load_baseline(args.prior_fit)
     prior_estimates = args.prior_fit / "estimates.csv"
     archive_name = "simulated_discount_pricing_50629415/welfare_by_initial_state.csv"
@@ -405,21 +401,43 @@ def run(args, status):
     earlier, controlled = pricing.read_estimates(prior_estimates)
     if not controlled:
         raise RunError("The earlier comparison fit lacks price control.")
-    status["phase"] = "reconstruct observed store-week prices and seven-day pairs"
-    menus, counts = pricing.reconstruct_weekly_prices(fit, resolved_flavors=mapping)
     old_menus, _ = pricing.reconstruct_weekly_prices(prior)
-    exact, environments, method = pricing.build_price_environments(menus, LIMIT)
     _, old_environments, _ = pricing.build_price_environments(old_menus, LIMIT)
+    return earlier, prior_estimates, archived_history, old_environments
+
+
+def run(args, status):
+    draft = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(draft / "appendix"))
+    status["phase"] = "verify completed corrected controlled demand fit"
+    fit, demand, mapping, inputs, mapping_hash = load_corrected(
+        args.fit_dir, args.reference, focal_flavor=args.focal_flavor,
+    )
+    demand = replace(demand, q_after_yogurt=0.0, switching_to_outside=True)
+    history_manifest = {}
+    if args.focal_flavor == "plain":
+        earlier, prior_estimates, archived_history, old_environments = load_plain_history(args)
+        history_manifest = dict(
+            previous_fit_sha256=fingerprint(args.prior_fit / "fit.json"),
+            previous_estimates_sha256=fingerprint(prior_estimates),
+            previous_welfare_sha256=fingerprint(archived_history),
+            previous_calibration=vars(earlier),
+        )
+    status["phase"] = "reconstruct observed store-week prices and seven-day pairs"
+    menus, counts = pricing.reconstruct_weekly_prices(
+        fit, resolved_flavors=mapping, focal_flavor=args.focal_flavor,
+    )
+    exact, environments, method = pricing.build_price_environments(
+        menus, LIMIT, focal_flavor=args.focal_flavor,
+    )
     if not np.isfinite(environments[PAIR_KEYS]).all().all() or not (environments[PAIR_KEYS] > 0).all().all():
         raise RunError("Invalid observed price pairs.")
     print(f"Corrected observed store-weeks: {len(menus):,}; valid pairs: {int(exact.source_pairs.sum()):,}; "
           f"representative environments: {len(environments):,}.", flush=True)
     write_json(args.output / "manifest.json", dict(
         code_revision=args.code_revision, fitted_inputs_sha256=inputs, corrected_mapping_sha256=mapping_hash,
-        previous_fit_sha256=fingerprint(args.prior_fit / "fit.json"),
-        previous_estimates_sha256=fingerprint(prior_estimates),
-        previous_welfare_sha256=fingerprint(archived_history),
-        current_calibration=vars(demand), previous_calibration=vars(earlier),
+        current_calibration=vars(demand), focal_flavor=args.focal_flavor,
+        **history_manifest,
         source_sha256={str(path.relative_to(ROOT)): fingerprint(path) for path in (
             Path(__file__).resolve(), Path(pricing.__file__).resolve(),
             Path(__file__).with_name("simulated_discount_outputs.py"), Path(__file__).with_name("run_corrected_pricing.sh"),
@@ -436,28 +454,31 @@ def run(args, status):
     report, terminal, firm = validate(environments, demand, policy, welfare, diagnostics,
                                       solve(environments, demand, tighter=True))
     write_json(args.output / "validation.json", report)
-    terminal.to_csv(args.output / "terminal_policy.csv", index=False)
-    firm.to_csv(args.output / "period_one_firm_objective.csv", index=False)
+    server_only = args.output / "server_only"
+    server_only.mkdir(mode=0o700, exist_ok=True)
+    terminal.to_csv(server_only / "terminal_policy.csv", index=False)
+    firm.to_csv(server_only / "period_one_firm_objective.csv", index=False)
     status["phase"] = "render exhibits and compare calibrations"
     settings = SimpleNamespace(points_per_quintile=POINTS, max_discount=CAP, price_environments=LIMIT,
                                tolerance=TOL, grid_points=GRID, mixture_continuation=False)
     write_results(args.output, menus, counts, exact, environments, method, policy, welfare, diagnostics,
-                  demand, True, settings, percentage_plots_only=True)
-    write_exhibits(args.output, demand)
-    reproduced, historical = compare(
-        args.output, earlier, demand, old_environments, environments, welfare,
-        archived_history=archived_history,
-    )
-    report["job_50741877_reproduced"] = write_objective_comparison(
-        args.output, demand, historical, (policy, welfare, diagnostics),
-    )
-    if not report["job_50741877_reproduced"]:
-        report["failures"].append("The historical replay does not match job 50741877.")
-        report["passed"] = False
-    if not reproduced:
-        report["failures"].append("The original pricing run's published welfare statistics were not reproduced. "
-                                  "The comparison scenarios use reconstructed earlier inputs; see previous_run_reproduction.csv.")
-        report["passed"] = False
+                  demand, True, settings, percentage_plots_only=True, focal_flavor=args.focal_flavor)
+    write_exhibits(args.output, demand, focal_flavor=args.focal_flavor)
+    if args.focal_flavor == "plain":
+        reproduced, historical = compare(
+            args.output, earlier, demand, old_environments, environments, welfare,
+            archived_history=archived_history,
+        )
+        report["job_50741877_reproduced"] = write_objective_comparison(
+            args.output, demand, historical, (policy, welfare, diagnostics),
+        )
+        if not report["job_50741877_reproduced"]:
+            report["failures"].append("The historical replay does not match job 50741877.")
+            report["passed"] = False
+        if not reproduced:
+            report["failures"].append("The original pricing run's published welfare statistics were not reproduced. "
+                                      "The comparison scenarios use reconstructed earlier inputs; see previous_run_reproduction.csv.")
+            report["passed"] = False
     write_json(args.output / "validation.json", report)
     if not report["passed"]:
         raise RunError("Pricing validation failed. See validation.json for the cause and diagnostics.")
@@ -468,12 +489,15 @@ def main():
     for name in ("fit_dir", "reference", "prior_fit", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--code-revision", required=True)
+    parser.add_argument("--focal-flavor", choices=("plain", "berry"), default="plain")
     args = parser.parse_args()
     status = dict(status="running", phase="verify server paths")
     try:
         require_server()
-        for path in (args.fit_dir, args.reference, args.prior_fit, args.output):
+        for path in (args.fit_dir, args.reference, args.output):
             require_data_path(path)
+        if args.focal_flavor == "plain":
+            require_data_path(args.prior_fit)
         args.output.mkdir(exist_ok=False, mode=0o700)
     except (OSError, ValueError) as error:
         print(f"Pricing preflight failed: {error}", flush=True)

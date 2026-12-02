@@ -37,12 +37,12 @@ class Demand:
     switching_to_outside: bool = False
 
 
-def read_estimates(path):
+def read_estimates(path, *, focal_flavor="plain"):
     table = pd.read_csv(path).set_index('parameter', verify_integrity=True)
     p = table['estimate']
     if 'mean_own_stock' in p or 'gamma_mean_gap' in p:
         raise ValueError('Supply estimates from the normal novelty-only model.')
-    demand = Demand(float(p['inside_constant'] + p['beta_plain']),
+    demand = Demand(float(p['inside_constant'] + p[f'beta_{focal_flavor}']),
                     float(-np.exp(p['mu_log_minus_alpha'] + .5*p['sd_log_minus_alpha']**2)),
                     float(p['mean_novelty']), float(p['sd_novelty']))
     if (not np.isfinite(list(vars(demand).values())).all() or demand.alpha >= 0
@@ -89,14 +89,16 @@ def surplus(price, history, gamma, demand):
 # 2. ONE DIRECT STORE MENU PER WEEK AND CONSECUTIVE BASELINE PRICE PAIRS
 # =============================================================================
 
-def collect_store_week_prices(chunks):
+def collect_store_week_prices(chunks, *, focal_flavor="plain"):
     """Collapse repeats within and across CSV chunks before constructing pairs."""
+    price_column = f"price_{focal_flavor}"
+    columns = ["week", "store_code_uc", price_column]
     observed = []
     counts = dict(input_rows=0, invalid_price_rows=0, missing_menu_key_rows=0,
                   market_fallback_rows_excluded=0)
     for chunk in chunks:
         counts['input_rows'] += len(chunk)
-        prices = pd.to_numeric(chunk['price_plain'], errors='coerce')
+        prices = pd.to_numeric(chunk[price_column], errors='coerce')
         valid = np.isfinite(prices) & (prices > 0)
         counts['invalid_price_rows'] += int((~valid).sum())
         keys = chunk[['week', 'store_code_uc']].notna().all(axis=1)
@@ -110,8 +112,8 @@ def collect_store_week_prices(chunks):
             fallback = flags.isin(['true', '1'])
         eligible = valid & keys & ~fallback
         counts['market_fallback_rows_excluded'] += int((valid & keys & fallback).sum())
-        selected = chunk.loc[eligible, PRICE_COLUMNS].copy()
-        selected['price_plain'] = prices[eligible]
+        selected = chunk.loc[eligible, columns].copy()
+        selected[price_column] = prices[eligible]
         selected['week'] = pd.to_datetime(selected['week'], errors='raise')
         observed.append(selected.drop_duplicates())
 
@@ -121,15 +123,17 @@ def collect_store_week_prices(chunks):
     if menus.empty:
         raise ValueError('No valid directly observed store-week prices.')
     if menus.duplicated(['store_code_uc', 'week']).any():
-        raise ValueError('Conflicting plain prices within an observed store-week.')
+        raise ValueError(f'Conflicting {focal_flavor} prices within an observed store-week.')
     counts['valid_unique_store_weeks'] = len(menus)
     return menus, counts
 
 
-def build_price_environments(menus, limit=None, allow_same_price_fallback=False):
+def build_price_environments(menus, limit=None, allow_same_price_fallback=False,
+                             *, focal_flavor="plain"):
     """Match adjacent calendar weeks at the same store and count identical pairs."""
-    earlier = menus.rename(columns={'price_plain': 'baseline_period1'})
-    later = menus.rename(columns={'price_plain': 'baseline_period2'}).copy()
+    price_column = f"price_{focal_flavor}"
+    earlier = menus.rename(columns={price_column: 'baseline_period1'})
+    later = menus.rename(columns={price_column: 'baseline_period2'}).copy()
     later['week'] -= pd.Timedelta(days=7)
     pairs = earlier.merge(later, on=['store_code_uc', 'week'], validate='one_to_one')
     method = 'consecutive_store_weeks'
@@ -162,7 +166,7 @@ def read_weekly_prices(path):
     return collect_store_week_prices(pd.read_csv(path, usecols=columns, dtype={"store_code_uc": "string"}, chunksize=200_000))
 
 
-def reconstruct_weekly_prices(fit, *, resolved_flavors=None):
+def reconstruct_weekly_prices(fit, *, resolved_flavors=None, focal_flavor="plain"):
     """Recover the estimator's retained price menus in memory on the server."""
     settings = dict(fit['settings'])
     if fit.get('spec') != 'novelty_only' or not fit.get('converged'):
@@ -183,8 +187,10 @@ def reconstruct_weekly_prices(fit, *, resolved_flavors=None):
     frame = estimation.prepare_data(SimpleNamespace(**settings), resolved_flavors=resolved_flavors)
     if len(frame) != fit['weeks'] or frame['household_code'].nunique() != fit['households']:
         raise ValueError('Reconstructed household or week totals differ from the saved fit.')
-    columns = PRICE_COLUMNS + ([FALLBACK_FLAG] if FALLBACK_FLAG in frame else [])
-    return collect_store_week_prices([frame[columns]])
+    columns = ["week", "store_code_uc", f"price_{focal_flavor}"]
+    if FALLBACK_FLAG in frame:
+        columns.append(FALLBACK_FLAG)
+    return collect_store_week_prices([frame[columns]], focal_flavor=focal_flavor)
 
 
 # =============================================================================

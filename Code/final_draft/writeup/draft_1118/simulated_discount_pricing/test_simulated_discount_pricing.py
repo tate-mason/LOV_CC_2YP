@@ -151,9 +151,10 @@ class SyntheticPricingTests(unittest.TestCase):
         pooled = price_summary([2., 4.], [2, 1], 'synthetic')
         self.assertEqual(pooled['observations'], 3)
         self.assertEqual(pooled['median'], 2.)
-        csv_names = ('baseline_price_summary', 'price_environment_diagnostics',
-                     'optimal_discounts_by_quintile', 'optimal_offered_prices', 'welfare_by_quintile',
-                     'welfare_by_initial_state', 'aggregate_welfare', 'optimization_diagnostics')
+        csv_names = ('baseline_price_summary', 'optimal_discounts_by_quintile', 'optimal_offered_prices',
+                     'welfare_by_quintile', 'welfare_by_initial_state', 'aggregate_welfare')
+        server_csv_names = ('price_environment_diagnostics', 'optimal_discounts_by_environment',
+                            'optimal_offered_prices_by_environment', 'optimization_diagnostics')
         pdf_names = ('observed_baseline_price_distribution', 'optimal_discounts',
                      'optimal_offered_prices', 'welfare_percentage_changes', 'welfare_dollar_changes')
         with tempfile.TemporaryDirectory(prefix='synthetic-discount-test-') as directory:
@@ -163,6 +164,22 @@ class SyntheticPricingTests(unittest.TestCase):
             for suffix, names in [('csv', csv_names), ('pdf', pdf_names)]:
                 for name in names:
                     self.assertGreater((output / f'{name}.{suffix}').stat().st_size, 0)
+            for name in server_csv_names:
+                self.assertGreater((output / 'server_only' / f'{name}.csv').stat().st_size, 0)
+                self.assertFalse((output / f'{name}.csv').exists())
+            for name, reported, original in (
+                ('optimal_offered_prices', 'offered_price', 'price'),
+                ('optimal_discounts_by_quintile', 'discount_percent', 'discount_percent'),
+            ):
+                summary = pd.read_csv(output / f'{name}.csv')
+                groups = ['regime', 'quintile', 'decision']
+                self.assertEqual(list(summary.columns), groups + [reported])
+                self.assertEqual(len(summary), 24)
+                for key, decisions in policy.groupby(groups):
+                    value = summary.set_index(groups).loc[key, reported]
+                    self.assertAlmostEqual(value, np.average(
+                        decisions[original], weights=decisions.environment_weight,
+                    ))
 
 
 if __name__ == '__main__':

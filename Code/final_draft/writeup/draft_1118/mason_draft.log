@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  2 DEC 2026 16:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  2 DEC 2026 18:17
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -694,42 +694,42 @@ Package pdftex.def Info: ../../../../novelty_corrected_mapping_controlled/raw-di
 
 LaTeX Warning: Reference `eq:theor-val' on page 25 undefined on input line 611.
 
-<../../../../novelty_corrected_pricing_50741877/trimmed-distribution.pdf, id=768, 557.68304pt x 254.14902pt>
-File: ../../../../novelty_corrected_pricing_50741877/trimmed-distribution.pdf Graphic file (type pdf)
-<use ../../../../novelty_corrected_pricing_50741877/trimmed-distribution.pdf>
-Package pdftex.def Info: ../../../../novelty_corrected_pricing_50741877/trimmed-distribution.pdf  used on input line 618.
+<../../../../novelty_corrected_pricing_50743601/trimmed-distribution.pdf, id=768, 557.68304pt x 254.14902pt>
+File: ../../../../novelty_corrected_pricing_50743601/trimmed-distribution.pdf Graphic file (type pdf)
+<use ../../../../novelty_corrected_pricing_50743601/trimmed-distribution.pdf>
+Package pdftex.def Info: ../../../../novelty_corrected_pricing_50743601/trimmed-distribution.pdf  used on input line 618.
 (pdftex.def)             Requested size: 469.76953pt x 214.0848pt.
-(../../../../novelty_corrected_pricing_50741877/discount-summary.tex) [25 <../../../../novelty_corrected_pricing_50741877/trimmed-distribution.pdf>]
-<../../../../novelty_corrected_pricing_50741877/welfare_percentage_changes.pdf, id=824, 731.13103pt x 384.23503pt>
-File: ../../../../novelty_corrected_pricing_50741877/welfare_percentage_changes.pdf Graphic file (type pdf)
-<use ../../../../novelty_corrected_pricing_50741877/welfare_percentage_changes.pdf>
-Package pdftex.def Info: ../../../../novelty_corrected_pricing_50741877/welfare_percentage_changes.pdf  used on input line 631.
+(../../../../novelty_corrected_pricing_50743601/discount-summary.tex) [25 <../../../../novelty_corrected_pricing_50743601/trimmed-distribution.pdf>]
+<../../../../novelty_corrected_pricing_50743601/welfare_percentage_changes.pdf, id=824, 731.13103pt x 384.23503pt>
+File: ../../../../novelty_corrected_pricing_50743601/welfare_percentage_changes.pdf Graphic file (type pdf)
+<use ../../../../novelty_corrected_pricing_50743601/welfare_percentage_changes.pdf>
+Package pdftex.def Info: ../../../../novelty_corrected_pricing_50743601/welfare_percentage_changes.pdf  used on input line 631.
 (pdftex.def)             Requested size: 469.75186pt x 246.8711pt.
-<../../../../novelty_corrected_pricing_50741877/optimal_offered_prices.pdf, id=825, 644.40701pt x 413.14302pt>
-File: ../../../../novelty_corrected_pricing_50741877/optimal_offered_prices.pdf Graphic file (type pdf)
-<use ../../../../novelty_corrected_pricing_50741877/optimal_offered_prices.pdf>
-Package pdftex.def Info: ../../../../novelty_corrected_pricing_50741877/optimal_offered_prices.pdf  used on input line 638.
+<../../../../novelty_corrected_pricing_50743601/optimal_offered_prices.pdf, id=825, 644.40701pt x 413.14302pt>
+File: ../../../../novelty_corrected_pricing_50743601/optimal_offered_prices.pdf Graphic file (type pdf)
+<use ../../../../novelty_corrected_pricing_50743601/optimal_offered_prices.pdf>
+Package pdftex.def Info: ../../../../novelty_corrected_pricing_50743601/optimal_offered_prices.pdf  used on input line 638.
 (pdftex.def)             Requested size: 469.77408pt x 301.18213pt.
- [26 <../../../../novelty_corrected_pricing_50741877/welfare_percentage_changes.pdf>] [27 <../../../../novelty_corrected_pricing_50741877/optimal_offered_prices.pdf>] [28] [29] (./mason_draft.bbl [30]) [31] (./appendix/supply_derivations.tex [32] [33] [34] [35] [36]) (./appendix/observed_discount_results.tex [37] (../../../../novelty_corrected_pricing_50677609/baseline-summary.tex)
-<../../../../novelty_corrected_pricing_50741877/observed_baseline_price_distribution.pdf, id=1003, 658.86104pt x 254.14902pt>
-File: ../../../../novelty_corrected_pricing_50741877/observed_baseline_price_distribution.pdf Graphic file (type pdf)
-<use ../../../../novelty_corrected_pricing_50741877/observed_baseline_price_distribution.pdf>
-Package pdftex.def Info: ../../../../novelty_corrected_pricing_50741877/observed_baseline_price_distribution.pdf  used on input line 30.
+ [26 <../../../../novelty_corrected_pricing_50743601/welfare_percentage_changes.pdf>] [27 <../../../../novelty_corrected_pricing_50743601/optimal_offered_prices.pdf>] [28] [29] (./mason_draft.bbl [30]) [31] (./appendix/supply_derivations.tex [32] [33] [34] [35] [36]) (./appendix/observed_discount_results.tex [37] (../../../../novelty_corrected_pricing_50677609/baseline-summary.tex)
+<../../../../novelty_corrected_pricing_50743601/observed_baseline_price_distribution.pdf, id=1003, 658.86104pt x 254.14902pt>
+File: ../../../../novelty_corrected_pricing_50743601/observed_baseline_price_distribution.pdf Graphic file (type pdf)
+<use ../../../../novelty_corrected_pricing_50743601/observed_baseline_price_distribution.pdf>
+Package pdftex.def Info: ../../../../novelty_corrected_pricing_50743601/observed_baseline_price_distribution.pdf  used on input line 30.
 (pdftex.def)             Requested size: 469.75502pt x 181.20714pt.
  [38
 
 ]
-<../../../../novelty_corrected_pricing_50741877/optimal_discounts.pdf, id=1012, 644.40701pt x 413.14302pt>
-File: ../../../../novelty_corrected_pricing_50741877/optimal_discounts.pdf Graphic file (type pdf)
-<use ../../../../novelty_corrected_pricing_50741877/optimal_discounts.pdf>
-Package pdftex.def Info: ../../../../novelty_corrected_pricing_50741877/optimal_discounts.pdf  used on input line 57.
+<../../../../novelty_corrected_pricing_50743601/optimal_discounts.pdf, id=1012, 644.40701pt x 413.14302pt>
+File: ../../../../novelty_corrected_pricing_50743601/optimal_discounts.pdf Graphic file (type pdf)
+<use ../../../../novelty_corrected_pricing_50743601/optimal_discounts.pdf>
+Package pdftex.def Info: ../../../../novelty_corrected_pricing_50743601/optimal_discounts.pdf  used on input line 57.
 (pdftex.def)             Requested size: 469.77408pt x 301.18213pt.
-<../../../../novelty_corrected_pricing_50741877/welfare_by_initial_history.pdf, id=1015, 658.86104pt x 307.40784pt>
-File: ../../../../novelty_corrected_pricing_50741877/welfare_by_initial_history.pdf Graphic file (type pdf)
-<use ../../../../novelty_corrected_pricing_50741877/welfare_by_initial_history.pdf>
-Package pdftex.def Info: ../../../../novelty_corrected_pricing_50741877/welfare_by_initial_history.pdf  used on input line 73.
+<../../../../novelty_corrected_pricing_50743601/welfare_by_initial_history.pdf, id=1015, 658.86104pt x 307.40784pt>
+File: ../../../../novelty_corrected_pricing_50743601/welfare_by_initial_history.pdf Graphic file (type pdf)
+<use ../../../../novelty_corrected_pricing_50743601/welfare_by_initial_history.pdf>
+Package pdftex.def Info: ../../../../novelty_corrected_pricing_50743601/welfare_by_initial_history.pdf  used on input line 73.
 (pdftex.def)             Requested size: 469.76508pt x 219.18047pt.
- [39 <../../../../novelty_corrected_pricing_50741877/observed_baseline_price_distribution.pdf>] [40 <../../../../novelty_corrected_pricing_50741877/optimal_discounts.pdf> <../../../../novelty_corrected_pricing_50741877/welfare_by_initial_history.pdf>]) (./mason_draft.aux)
+ [39 <../../../../novelty_corrected_pricing_50743601/observed_baseline_price_distribution.pdf>] [40 <../../../../novelty_corrected_pricing_50743601/optimal_discounts.pdf> <../../../../novelty_corrected_pricing_50743601/welfare_by_initial_history.pdf>]) (./mason_draft.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -753,9 +753,9 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  83i,16n,131p,1525b,601s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/tate/Library/texlive/2026/texmf-var/fonts/pk/ljfour/public/bbm/bbm12.600pk></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
-Output written on mason_draft.pdf (40 pages, 569269 bytes).
+Output written on mason_draft.pdf (40 pages, 568746 bytes).
 PDF statistics:
- 1308 PDF objects out of 1440 (max. 8388607)
+ 1307 PDF objects out of 1440 (max. 8388607)
  624 compressed objects within 7 object streams
  175 named destinations out of 1000 (max. 500000)
  47348 words of extra memory for PDF output out of 51595 (max. 10000000)

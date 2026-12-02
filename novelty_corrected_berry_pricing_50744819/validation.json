@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "failures": [],
+  "environment_history_profit_violations": 0,
+  "minimum_targeted_minus_common_profit": 0.00019468971631347864,
+  "profit_tolerance": 1e-09,
+  "environment_history_quintile_profit_violations": 0,
+  "minimum_quintile_targeted_minus_common_profit": 0.0,
+  "maximum_independent_evaluation_error": 4.440892098500626e-16,
+  "maximum_price_change_tighter_grid": 4.241143436445327e-08,
+  "maximum_objective_change_tighter_grid": 7.149454916977049e-10,
+  "maximum_welfare_change_tighter_grid": 1.8270797874642142e-08,
+  "initial_history_weights": {
+    "inside": 0.5,
+    "outside": 0.5
+  },
+  "alternative_search": "Different grid brackets and bounded solver starts, tenfold tighter price tolerance"
+}

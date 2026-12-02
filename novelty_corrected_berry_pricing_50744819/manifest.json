@@ -1,0 +1,43 @@
+{
+  "code_revision": "0ea80096a26f6f2afc94642e8657bbe441b44d2c",
+  "fitted_inputs_sha256": {
+    "execution_status.json": "d4d5590dde1990de99f59f7b132890bb63c487612445b5d1cf18ad6075b7dc87",
+    "preflight.json": "c75ffa157a3e8227de2b899b9e59cf3fd0130dd2e82e153e66544fb388b3c935",
+    "fit/fit.json": "fb604bbdef7b6e55541247b62270653cdba112d5ee24b52bdbdf0b28241548b1",
+    "fit/estimates.csv": "c5adc95177e644e0ef0c7472ea2023c0aa1f4cec2eb6526fb59d01e0bf5b3489"
+  },
+  "corrected_mapping_sha256": "fa2fd01cccd29749cbbdf36af9f545d62a13231261645fcef74dca24ec8e4cf7",
+  "current_calibration": {
+    "beta": -0.08093863855449202,
+    "alpha": -3.5331028404203404,
+    "gamma_mean": -0.7365542378643662,
+    "gamma_sd": 2.0328082147662823,
+    "q_after_yogurt": 0.0,
+    "switching_to_outside": true
+  },
+  "focal_flavor": "berry",
+  "source_sha256": {
+    "Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py": "df32c5b20361d75b3b3a7a4a9b9371b9d6cd91e4fbfda1bd5a34343e23ca973b",
+    "Code/final_draft/writeup/draft_1118/simulated_discount_pricing/empirical_simulated_discount_pricing.py": "0fefb899c85d373ffb2968774623dc78be438585973d0590d7404a9064262e7a",
+    "Code/final_draft/writeup/draft_1118/simulated_discount_pricing/simulated_discount_outputs.py": "b94be9700bbc06373783040d89bac4bda0507b640a8a0ea44550364982c60f9b",
+    "Code/final_draft/writeup/draft_1118/simulated_discount_pricing/run_corrected_pricing.sh": "f413bd83fbc2bfd5d33280477f15cd0ab46041c7ad895b6ee81e12b3e2777fad",
+    "Code/final_draft/writeup/draft_1118/appendix/build_corrected_draft_exhibits.py": "cfeac750eaa0ba8a898effe44889b0e816af3780ad46cc671d88ddb1b15532a7",
+    "Code/final_draft/writeup/draft_1118/appendix/build_observed_discount_results.py": "c05c24fb1c3a5a64de0fbf0146014bb908c2d566469194730b0515dba398ea9c"
+  },
+  "central_mass": 0.9,
+  "points_per_quintile": 25,
+  "discount_bounds": [
+    0.0,
+    1.0
+  ],
+  "representative_limit": 100,
+  "environment_selection": "existing empirical pair rank midpoints",
+  "period_one_objective": "persistent-type expected profit before averaging over fixed type weights",
+  "mixture_continuation": false,
+  "welfare_transition": "persistent-type first-period probabilities",
+  "learning": false,
+  "optimizer": {
+    "grid": 1001,
+    "absolute_price_tolerance": 1e-08
+  }
+}

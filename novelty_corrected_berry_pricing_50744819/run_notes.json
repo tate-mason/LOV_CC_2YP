@@ -1,0 +1,32 @@
+{
+  "focal_flavor": "berry",
+  "calibration": {
+    "beta": -0.08093863855449202,
+    "alpha": -3.5331028404203404,
+    "gamma_mean": -0.7365542378643662,
+    "gamma_sd": 2.0328082147662823,
+    "q_after_yogurt": 0.0,
+    "switching_to_outside": true
+  },
+  "estimates_include_price_control": true,
+  "calibration_description": "Stylized binary calibration using estimated switching-preference heterogeneity.",
+  "novelty_mapping": "Estimated continuous flavor novelty is on [0,1]. For the inside option, q is 0 after berry and +1 after outside. For the outside option, q is 1 after berry and 0 after outside.",
+  "utility": "Inside utility is the berry intercept plus mean alpha times price plus gamma times inside q. Outside utility is gamma times outside q. Consumer surplus uses the logsum of both utilities.",
+  "initial_state_weights": {
+    "inside": 0.5,
+    "outside": 0.5
+  },
+  "marginal_cost": 0,
+  "periods_equally_weighted": true,
+  "posterior_learning": false,
+  "pairing_method": "consecutive_store_weeks",
+  "provenance": "Store-week berry price menus from the retained estimation panel in unchanged price units.",
+  "settings": {
+    "points_per_quintile": 25,
+    "max_discount": 1.0,
+    "price_environments": 100,
+    "tolerance": 1e-08,
+    "grid_points": 1001,
+    "mixture_continuation": false
+  }
+}

@@ -69,7 +69,7 @@
 % TITLE
 % ============================================================
 
-\title{Optimal Pricing with Preferences for Product Switching}
+\title{Dynamic Pricing with Preferences for Product Switching}
 \author{Tate Mason}
 \date{\today}
 
@@ -138,12 +138,18 @@ In the baseline specification, the firm is aware of each consumer's switching ty
 Let consumer utility be defined as follows:
 \begin{align}
   U_{ijt}(j_t\mid h_{t-1},\gamma_r) &= V_{ijt} + \varepsilon_{ijt},   \\
-  V_{ijt} &= \beta + \alpha p_t(h_{t-1}, \gamma_r)+\gamma_rq(h_{t-1}),\ \alpha < 0 \label{eq:theor_val}\\
-  U_{i0t} &= \gamma_rq(h_{t-1})\varepsilon_{i0t} \\
-  q(h_{t-1}) &= \mathbbm{1}\{h_{t-1}\ne h_t\} \label{eq:theor-dem}.\\
+  V_{ijt} &= \beta + \alpha p_t(h_{t-1}, \gamma_r)+\gamma_rq(j, h_{t-1}),\ \alpha < 0 \label{eq:theor_val}\\
+  U_{i0t} &= \gamma_rq(0, h_{t-1})\varepsilon_{i0t} \\
+  q(j, h_{t-1}) &= \mathbbm{1}\{h_{t-1}\ne h_t\} \label{eq:theor-dem}.\\
+  d(h_{t-1}) &= q(j, h_{t-1}) - q(0, h_{t-1}) \\
+  d(h_{t-1}) &= 
+  \begin{cases}
+    -1 & \text{if} \ h=j, \\
+    1 & \text{if} \ h=0
+  \end{cases}
 \end{align}
   
-Here, $\beta$ is baseline utility from consuming the inside option, $\alpha$ is homogeneous price sensitivity, $p_t(h_{t-1}, \gamma)$ is the type and history specific price set by the firm, $\gamma_r$ captures persistent switching preference while $q(h_{t-1})$ captures switching behavior. A consumer who switches from the outside good to the inside good derives $\gamma_r$ utility from switching. If the consumer consumes $j$ in both periods, they derive no bonus utility. Finally, $\varepsilon_{h_t, t}$ is the Type-I extreme value shock. The outside option has utility normalized to zero. 
+Here, $\beta$ is baseline utility from consuming the inside option, $\alpha$ is homogeneous price sensitivity, $p_t(h_{t-1}, \gamma)$ is the type and history specific price set by the firm, $\gamma_r$ captures persistent switching preference while $d(h_{t-1})$ captures inside switching behavior relative to switching to the outside good. A consumer who switches from the outside good to the inside good derives $\gamma_r$ utility from switching. If the consumer consumes $j$ in both periods, they derive no bonus utility. Finally, $\varepsilon_{h_t, t}$ is the Type-I extreme value shock. The outside option has utility normalized to zero. 
 
 Given the Type-I extreme value shock, we can write choice probabilities in the form:
 
@@ -194,51 +200,46 @@ The firm's total profit is composed of period-one profit and a continuation term
 \subsection{Optimal Pricing and Comparative Statics}
 \label{sec:optimal-pricing}
 
-Derivation of optimal pricing conditions requires solving for the optimal second-period price before deriving the first-period price. Let $s_t$ be the inside share and $1-s_t$ be the outside share for $t=\{1,2\}$. 
+Derivation of optimal pricing conditions requires solving the problem through backwards induction.
 
-For each realized first-period choice $h_1\in\{j,0\}$,
+For a given first-period choice $h_1\in\{j,0\}$, the first order condition for second period profits with respect to price is
 \begin{align}
-  \frac{\partial\pi_2}{\partial p_2}:
 0&=s_2+\alpha s_2(1-s_2)(p_2(h_1)-c),\\
  p_2^*(h_1)&=c-\frac{1}{\alpha[1-s_2^*(h_1)]}.
  \label{eq:supply-terminal}
 \end{align}
-The second-period profit at the optimal is
+The second-period profit at the optimal price is
 \begin{equation}
  \pi^*_2(h_1)=-\frac{s_2^*(h_1)}{\alpha[1-s_2^*(h_1)]}.
 \end{equation}
-
-With $\Delta \pi_2=\pi_2(j)-\pi_2(0)$,
+Now, using the second period optimal pricing condition, I can derive optimal total expected profit through the first order condition of total profit with respect to period one prices,
 \begin{align}
-  \frac{\partial\Pi}{\partial p_1}: 0&=s_1+\alpha s_1(1-s_1)[p_1(h_0)-c+\Delta \pi_2],\\
   p_1^*(h_0)&=c-\frac{1}{\alpha(1-s^*_1(h_0))}-\Delta \pi_2.
  \label{eq:supply-first}
 \end{align}
 Expected profit at the optimum is
 \begin{equation}
-  \Pi^*(h)=\pi_2(0) - \frac{s^*_1(h_0)}{\alpha(1-s^*_1(h_0))}.
+  \Pi^*(h_0)=\pi_2(0) - \frac{s^*_1(h_0)}{\alpha(1-s^*_1(h_0))}.
 \end{equation}
 
-Period-two prices are the marginal cost of the good plus a logit markup. Period-two profit is dependent on purchase history, as seen through the odds ratio scaled by negative inverse price sensitivity. This condition, while simple, is important due to the firm's forward-looking price setting in period-one. Different consumption paths lead to different expected period-two profits. Thus, the firm needs to price given either past consumption state: inside or outside.
+Period-two prices are the marginal cost of the good plus a state-dependent logit markup. Period-two profit is dependent on purchase history, as seen through the odds ratio scaled by negative inverse price sensitivity. This condition, while simple, is important due to the firm's forward-looking price setting in period-one. Different consumption paths lead to different expected period-two profits. Thus, the firm needs to price given either past consumption state: inside or outside.
 
-When solving for period-one prices, the optimal condition comes to marginal cost, the period-one logit markup, and the continuation value. The final term introduces the dynamic tension the firm faces in the first period. The firm will set prices to optimize total expected profit. If $\Delta\pi_2>0$, the firm will lower prices to induce an inside purchase in period one. If $\Delta\pi_2<0$ the firm will raise prices, preferring the consumer to enter the second-period as an outside consumer. If $\Delta\pi_2=0$, the firm is left with the normal logit pricing condition. Therefore, the firm may reduce current profit in order to improve expected continuation profit.  
-
-The firm's dynamic pricing decision also depends on $\gamma_r$, the switching type of a consumer. If an outside consumer is not prone to switching such that $\gamma_r<0$ the firm will lower their period-one price to induce switching. Similarly, if they have an inside consumer with $\gamma_r>0$, they would also have to lower second-period prices in an effort to retain the consumer. These type-state specific pricing decisions exhibit the full breadth of the firm's per-period problem: does accepting reduced profits today lead to increased expected continuation profit?  
+When solving for period-one prices, the optimal condition comes to marginal cost, the period-one logit markup, and the continuation value. The final term introduces the dynamic tension the firm faces in the first period. The firm will set prices to optimize total expected profit. If $\Delta\pi_2>0$, the firm will lower prices to induce an inside purchase in period one. In this scenario, the continuation value of attracting a consumer outweighs the current-period losses. If $\Delta\pi_2<0$ the firm will raise prices, preferring the consumer to enter the second-period as a previously outside consumer. Here, the consumer is more valuable to the firm in the future, since they will pay higher prices to experience the utility boost from switching. If $\Delta\pi_2=0$, the firm is left with the normal logit pricing condition. Therefore, the firm may reduce current profit in order to improve expected continuation profit.  
 
 To describe how prices and profits react to changes in $\gamma$ I derive the derivatives of different objects with respect to $\gamma$. Firstly, understanding how prices will respond to fluctuations in $\gamma$ is particularly important.
 
 \begin{align}
-  \frac{dp_2^*(h_1)}{d\gamma} &= -\frac{q(h_1)s_2^*(h_1)}{\alpha}.
+  \frac{dp_2^*(h_1)}{d\gamma} &= -\frac{d(h_1)s_2^*(h_1)}{\alpha}.
   \label{eq:p2-gamma}
 \end{align}
 \begin{align}
-  \frac{dp_1^*(h_0)}{d\gamma} &= -\frac{q(h_0)s_1^*(h_0) + (1-s_1^*(h_0))[s_2^*(j) + s_2^*(0)]}{\alpha}
+  \frac{dp_1^*(h_0)}{d\gamma} &= -\frac{1}{\alpha}[d(h_0)s_1^*(h_0) + (1-s_1^*(h_0))[s_2^*(j) + s_2^*(0)]]
  \label{eq:p1-gamma}
 \end{align}
 
 Equations \ref{eq:p2-gamma} and \ref{eq:p1-gamma} indicate distinct pricing responses given history and switching type. For an outside consumer, prices increase with switching preference $\gamma_r$ in both periods following outside purchase. In each period, outside consumers have higher willingness to pay for the inside good.
 
-Following an inside purchase, period-two prices decrease with switching preferences in an effort to retain the consumer through a lower price. Their switching preference incentivizes purchasing outside in the terminal period. In period-one, prices are driven by a direct demand effect and the continuation effect. The direct demand effect captures how much switching preferences affect the consumer's probability of purchasing in period one. The continuation effect captures how switching preferences alter possible future profitability states. These competing forces create an ambiguous effect for the inside consumer. The direct demand effect drives prices down while the continuation effect drives prices up. 
+Following an inside purchase, period-two prices decrease with switching preferences in an effort to retain the consumer through a lower price. Their switching preference incentivizes purchasing outside in the terminal period. In period-one, prices are driven by a direct demand effect given by the first term in equation~\ref{eq:p1-gamma} and the continuation effect, the second term in \ref{eq:p1-gamma}. The direct demand effect captures how much switching preferences affect the consumer's probability of purchasing in period one. The continuation effect captures how switching preferences alter possible future consumption states. These competing forces create an ambiguous effect for the inside consumer. The direct demand effect drives prices down while the continuation effect drives prices up. 
 
 
 Profit's response to $\gamma$ is also history dependent, given by
@@ -250,17 +251,20 @@ Profit's response to $\gamma$ is also history dependent, given by
 
 From equation \ref{eq:pi-gamma}, profit will display different responses to changes in $\gamma$ by initial state $h_0$. For an initially outside consumer, $q(h)=1$, leading profits to increase as switching preferences increase. For inside consumers, the direct demand effect pushes profits to fall as switching preferences increase. As switching preferences increase, continuation profits following an inside purchase decrease, while those following an outside purchase increase. The effect on expected continuation profits is therefore ambiguous, depending on the probability of reaching either state. Therefore, the effect of an increasing switching preference on profits is generally ambiguous for an initially inside consumer while for initially outside consumers, \(\Pi\) monotonically increases with \(\gamma\).
 
-For each purchase path $(h_0,h_1)\in\{(0,0),(0,j),(j,j),(j,0)\}$ such that $p_2^*(h_1)\ne0$,
+For each purchase path $(h_0,h_1)\in\{(0,0),(0,j),(j,j),(j,0)\}$ such that $p_2^*(h_1)\ne0$ I define,
 
 \begin{align}
   R(h_0,h_1)&=\frac{p_1^*(h_0)}{p_2^*(h_1)}, \label{eq:p-ratio} \\
+\end{align}
+
+And then derivate with respect to switching preferences,
+\begin{align}
  \frac{dR(h_0,h_1)}{d\gamma} &=\frac{p_2^*(h_1)\frac{dp_1^*(h_0)}{d\gamma}-p_1^*(h_0)\frac{dp_2^*(h_1)}{d\gamma}}{[p_2^*(h_1)]^2}
   \label{eq:p-ratio-der}
 \end{align}
 
 Equation \ref{eq:p-ratio-der} describes the change in relative timing of pricing responses as $\gamma$ changes. If $R>1$, the firm has higher period-one prices relative to period-two, if $R<1$, period-one prices are lower relative to period-two, and if $R=1$, prices are equal across periods. Consider the consumption path $(0,j)$, representing an initially outside consumer who purchased inside in period-one. From equation \ref{eq:p1-gamma}, period-one price will increase while \ref{eq:p2-gamma} shows prices will decrease with $\gamma$. Therefore, for any $p_1^*, \ p_2^* > 0$, $R$ increases with $\gamma$, implying consumers are priced higher in the first period relative to the second period as $\gamma$ increases.
 
-\subsection{Numerical Supply Results}
 The benchmark uses $\beta=2$, $\alpha=-1$, and zero marginal cost. All offers are optimized over nonnegative prices.
 %\input{assets/current/supply-solutions.tex}
 \begin{figure}[htbp]
@@ -270,16 +274,7 @@ The benchmark uses $\beta=2$, $\alpha=-1$, and zero marginal cost. All offers ar
 \label{fig:supply-prices}
 \end{figure}
 
-Figure \ref{fig:supply-prices} visualizes the relationship between optimal per-period prices and $\gamma$. The U-shaped curve for the initially inside consumer demonstrates the ambiguous effect of an increasing $\gamma$, with the firm pricing highly at the extremes of the plotted range. For the initially outside, prices monotonically increase. Interestingly, the firm values the outside consumer so strongly that the non-negativity constraint bounds the price to zero to induce switching, indicating the continuation-profit opportunity of acquiring a switching-averse consumer. Period-two exhibits less complex patterns. Conditional on period-one purchases, prices fall for the inside consumer and increase for the outside consumer. The firm charges the highest prices to low-switching inside consumers and high-switching outside consumers. These two have the highest willingness to pay conditional on their given histories in the terminal period, allowing the firm to extract the most value from them.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-history-profit-change.pdf}
-\caption{Percentage change in profit conditional on the initial state and period-one choice, relative to the same history at $\gamma=0$.}
-\label{fig:supply-history-profit}
-\end{figure}
-
-Figure~\ref{fig:supply-history-profit} illustrates how profitability varies with switching preferences and realized purchase histories. For switching-averse consumers, profits are highest following consecutive inside purchases, exhibiting the value of retaining consumers who prefer repeated consumption. Alternatively, consumers with positive switching preferences provide conditional profitability  increases following an outside period one purchase. These consumers become more profitable as switching to the inside good in the terminal period provides positive utility. The difference in profit responses illustrates the importance of the continuation-profit term in the first-period pricing decision. Switching-averse consumers are beneficial to retain, while novelty-seeking consumers make the outside state more profitable in the first period. Switching preferences alter both the profitability of individual purchase histories as well as the firm's incentive to influence future consumption states. 
+Figure \ref{fig:supply-prices} visualizes the relationship between optimal per-period prices and $\gamma$. The U-shaped curve for the initially inside consumer demonstrates the ambiguous effect of an increasing $\gamma$, with the firm pricing highly at the extremes of the plotted range. Initially inside consumers with low preferences for switching are valuable, exhibiting state-dependence and thus they can be priced higher. For high-switching consumers, they have a likelihood of switching to the outside good, thus their period one price will be higher. For the initially outside, prices monotonically increase. Interestingly, the firm values the outside consumer so strongly that the non-negativity constraint bounds the price to zero to induce switching, indicating the continuation-profit opportunity of acquiring a switching-averse consumer. Period-two exhibits less complex patterns. Conditional on period-one purchases, prices fall for the inside consumer and increase for the outside consumer. The firm charges the highest prices to low-switching inside consumers and high-switching outside consumers. These two have the highest willingness to pay conditional on their given histories in the terminal period, allowing the firm to extract the most value from them.
 
 \begin{figure}[htbp]
 \centering
@@ -292,10 +287,18 @@ Figure~\ref{fig:supply-history-profit} illustrates how profitability varies with
 
 Figure \ref{fig:supply-history-ratios} illustrates the relationship between the price ratio and $\gamma$. For consumers who purchase the inside good in consecutive periods, low values of $\gamma$ are associated with modestly higher relative prices in the terminal period, reflecting preferences for continuing to consume the inside good. As $\gamma$ increases, the first-period price becomes increasingly high relative to the terminal price. This pattern is reflective of the non-monotonic pricing pattern employed by the firm. For consumers switching from outside to inside, the ratio increases with $\gamma$, as first-period prices rise and second-period prices fall. Therefore, the firm will shift its relative pricing strategy toward the first-period as consumers possess greater preferences for switching.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-history-profit-change.pdf}
+\caption{Percentage change in profit conditional on the initial state and period-one choice, relative to the same history at $\gamma=0$.}
+\label{fig:supply-history-profit}
+\end{figure}
+
+Figure~\ref{fig:supply-history-profit} illustrates how profitability varies with switching preferences and realized purchase histories. For switching-averse consumers, profits are highest following consecutive inside purchases, exhibiting the value of retaining consumers who prefer repeated consumption. Alternatively, consumers with positive switching preferences provide conditional profitability  increases following an outside period one purchase. These consumers become more valuable as their likelihood of switching to the inside good in period-two increases since the firm can charge a higher price in the second period. The difference in profit responses illustrates the importance of the continuation-profit term in the first-period pricing decision. Switching-averse consumers are beneficial to retain, while novelty-seeking consumers make the outside state more profitable in the first period. Switching preferences alter both the profitability of individual purchase histories as well as the firm's incentive to influence future consumption states. 
 
 \subsection{Uncertainty about Switching Type}
 
-Now, suppose the firm observes purchase history $h_{t-1}$, but does not know the underlying consumer type $\gamma_r$. While it cannot price discriminate by switching types, the firm does know the distribution of types. The firm can only price based on purchase histories and the overall distribution of types. Thus, it loses the ability to set type-specific prices for a given history. Because consumer preferences for switching are heterogeneous, this pricing scheme will differentially affect consumers by type and history.
+Now, suppose the firm observes purchase history $h_{t-1}$, but does not know the underlying consumer type $\gamma_r$. While it cannot price discriminate by switching types, the firm does know the true distribution of types. The firm can only price based on purchase histories and the known overall distribution of types. Thus, it loses the ability to set type-specific prices for a given history. Because consumer preferences for switching are heterogeneous, this pricing scheme will differentially affect consumers by type and history.
 
 The firm places weights $\mu_r$ on a consumer being in a quintile of switching type $\gamma_r$,
 
@@ -612,27 +615,27 @@ The calibration evaluates both initial histories, previously plain and previousl
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_pricing_50677609/trimmed-distribution.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_pricing_50741877/trimmed-distribution.pdf}
   \caption{Trimmed distribution of switching types $\gamma_i$.}
 \label{fig:trimmed}
 \end{figure}
 
 Figure~\ref{fig:trimmed} shows the fitted distribution after trimming at the 5th and 95th percentiles. Under common-discount pricing, the firm observes the consumer's purchase history and knows the population distribution of switching types. Under targeted discount pricing, the firm also observes the consumer's switching quintile. Type weights remain fixed across pricing periods.
 
-\input{../../../../novelty_corrected_pricing_50677609/discount-summary}
+\input{../../../../novelty_corrected_pricing_50741877/discount-summary}
 
 Table~\ref{tab:observed-discount-summary} reports changes in consumer surplus, firm profit, and total welfare under quintile-targeted pricing relative to common-discount pricing. Targeting increases profits under both initial histories, but the effects on consumer surplus differ. Initially inside consumers experience a 5.62\% increase in consumer surplus, while initially outside consumers experience a 3.64\% decrease. Total welfare increases by 4.11\% for the initially inside group and by 1.85\% for the initially outside group. When the two initial histories receive equal weight, targeting increases consumer surplus by 2.99\%, firm profit by 3.92\%, and total welfare by 3.48\%. However, these averages conceal considerable heterogeneity across switching-preference quintiles.
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/novelty_corrected_pricing_50677609/welfare_percentage_changes.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_pricing_50741877/welfare_percentage_changes.pdf}
   \caption{Percentage changes in welfare under quintile-targeted discount pricing relative to common-discount pricing.}
   \label{fig:welf-comp}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_pricing_50677609/optimal_offered_prices.pdf}
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_pricing_50741877/optimal_offered_prices.pdf}
   \caption{Average offered prices in dollars under common-discount and quintile-targeted discount pricing. The dashed line marks the uniform policy's offered price for each period and purchase history. Both policies use the same observed store-week price environments and weights.}
 \label{fig:pl_price}
 \end{figure}

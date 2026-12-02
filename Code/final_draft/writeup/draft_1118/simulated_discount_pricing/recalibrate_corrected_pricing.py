@@ -63,10 +63,17 @@ def load_corrected(fit_dir, reference):
     return fit, demand, mapping, {name: fingerprint(path) for name, path in files.items()}, digest
 
 
-def solve(environments, demand, *, legacy=False, tighter=False):
+def solve(environments, demand, *, historical_mixture=False, tighter=False):
     tol, grid = (TOL / 10, 2 * GRID + 1) if tighter else (TOL, GRID)
     return pricing.run_exercise(environments, demand, POINTS, CAP, tol, grid,
-                                mixture_continuation=not legacy)
+                                mixture_continuation=historical_mixture)
+
+
+def audit_share(price, history, gamma, demand):
+    """Compute choice probabilities directly from both binary utility levels."""
+    inside = demand.beta + demand.alpha * price + (gamma if history == "0" else 0.)
+    outside = gamma if history == "j" else 0.
+    return np.exp(inside - np.logaddexp(inside, outside))
 
 
 def validate(environments, demand, policy, welfare, optimizer, tighter):
@@ -120,7 +127,7 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
             prices = rows.set_index("decision").price
             population, mass = gamma[members], weights[members]
             probability = {
-                step: pricing.share(prices[step], history, population, demand)
+                step: audit_share(prices[step], history, population, demand)
                 for step, history in zip(DECISIONS, HISTORIES * 2)
             }
             for p in probability.values():
@@ -136,14 +143,58 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
                                      offered_price=prices[step],
                                      discount_percent=decisions.loc[(environment, label, step), "discount_percent"],
                                      demand_probability=share[step], profit=value))
-            inside, outside = (continuation[step] for step in DECISIONS[2:])
+            inside, outside = (prices[step] * probability[step] for step in DECISIONS[2:])
             for history, step in zip(HISTORIES, DECISIONS[:2]):
-                p = share[step]
-                value = prices[step] * p + p * inside + (1 - p) * outside
+                p = probability[step]
+                profit_by_type = prices[step] * p + p * inside + (1 - p) * outside
+                value = np.average(profit_by_type, weights=mass)
+                baseline = rows.loc[rows.decision.eq(step), "baseline_price"].item()
+                grid = np.linspace(baseline * (1 - CAP), baseline, 4001)
+                grid_share = audit_share(grid[:, None], history, population, demand)
+                grid_profit = (grid_share * (grid[:, None] + inside)
+                               + (1 - grid_share) * outside)
+                grid_gain = float(np.max(np.average(grid_profit, axis=1, weights=mass)) - value)
+                objectives_ok &= grid_gain <= 1e-9
+                if label != "ALL":
+                    evaluation = welfare.loc[
+                        welfare.environment_id.eq(environment) & welfare.history.eq(history)
+                        & welfare.quintile.eq(label), "targeted_profit"
+                    ]
+                    objectives_ok &= np.isclose(value, evaluation.item(), rtol=0, atol=1e-12)
                 objectives_ok &= np.isclose(value, decisions.loc[(environment, label, step), "objective"],
                                             rtol=0, atol=1e-12)
                 firm_values.append(dict(environment_id=environment, history=history, quintile=label,
-                                        fixed_belief_objective=value))
+                                        fixed_belief_objective=value,
+                                        maximum_grid_improvement=max(0., grid_gain)))
+    # Rebuild both policies' profit and surplus for every actual welfare cell.
+    offers = policy.set_index(["environment_id", "quintile", "decision"]).price
+    evaluation_error = 0.
+    for row in welfare.itertuples(index=False):
+        members = quintiles == int(row.quintile[1:])
+        population, mass = gamma[members], weights[members]
+        first = DECISIONS[HISTORIES.index(row.history)]
+        for regime, label in (("common", "ALL"), ("targeted", row.quintile)):
+            choices = offers.loc[row.environment_id, label]
+            prices = (choices[first], *(choices[step] for step in DECISIONS[2:]))
+            probabilities = [audit_share(price, last, population, demand)
+                             for price, last in zip(prices, (row.history, *HISTORIES))]
+            sums = [
+                np.logaddexp(demand.beta + demand.alpha * price
+                             + (population if last == "0" else 0.),
+                             population if last == "j" else 0.) / abs(demand.alpha)
+                for price, last in zip(prices, (row.history, *HISTORIES))
+            ]
+            buy, buy_inside, buy_outside = probabilities
+            p1, p2j, p20 = prices
+            expected_profit = np.average(
+                p1 * buy + buy * p2j * buy_inside + (1 - buy) * p20 * buy_outside,
+                weights=mass,
+            )
+            expected_cs = np.average(sums[0] + buy * sums[1] + (1 - buy) * sums[2], weights=mass)
+            evaluation_error = max(evaluation_error,
+                                   abs(expected_profit - getattr(row, f"{regime}_profit")),
+                                   abs(expected_cs - getattr(row, f"{regime}_consumer_surplus")))
+    check(evaluation_error <= 1e-12, "Independent profit or surplus evaluation disagrees.")
     quantified_states = {"j", "0"}
     coverage = welfare.groupby(["environment_id", "history"]).quintile.agg(list)
     check(information_ok and set(policy.environment_id) == set(expected_weights.index)
@@ -158,10 +209,8 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
     margins = state_summary.dollar_change_profit
     worst = float(margins.min())
     violations = int((margins < -PROFIT_TOL).sum())
-    if violations:
-        failures.append("Type-transition evaluated profit fell below common-discount profit in at least one environment "
-                        "and initial history. The period-one objective multiplies mixture averages, while evaluation "
-                        "averages type-specific products. Targeting alone does not guarantee that this evaluated profit rises.")
+    quintile_margins = welfare.targeted_profit - welfare.common_profit
+    quintile_violations = int((quintile_margins < -PROFIT_TOL).sum())
     for groups in ([], ["history"], ["history", "quintile"], ["environment_id", "history"]):
         summary = pricing.welfare_summary(welfare, groups)
         for metric in METRICS:
@@ -186,6 +235,9 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
           "Prices, objectives, or welfare changed materially on the tighter alternative grid.")
     report = dict(passed=not failures, failures=failures, environment_history_profit_violations=violations,
                   minimum_targeted_minus_common_profit=worst, profit_tolerance=PROFIT_TOL,
+                  environment_history_quintile_profit_violations=quintile_violations,
+                  minimum_quintile_targeted_minus_common_profit=float(quintile_margins.min()),
+                  maximum_independent_evaluation_error=evaluation_error,
                   maximum_price_change_tighter_grid=price_diff,
                   maximum_objective_change_tighter_grid=objective_diff,
                   maximum_welfare_change_tighter_grid=welfare_diff,
@@ -228,21 +280,23 @@ def write_exhibits(output, demand):
 
 def compare(output, earlier, corrected, old_environments, new_environments, corrected_results,
             *, archived_history=None):
-    old_legacy = solve(old_environments, earlier, legacy=True)[1]
-    old_mixture = solve(old_environments, earlier)[1]
+    old_legacy = solve(old_environments, earlier)[1]
+    old_mixture = solve(old_environments, earlier, historical_mixture=True)[1]
     earlier_with_entry_only_switching = replace(earlier, q_after_yogurt=corrected.q_after_yogurt)
-    old_mixture_entry_only = solve(old_environments, earlier_with_entry_only_switching)[1]
+    old_mixture_entry_only = solve(old_environments, earlier_with_entry_only_switching, historical_mixture=True)[1]
     earlier_with_current_switching = replace(
         earlier_with_entry_only_switching, switching_to_outside=corrected.switching_to_outside,
     )
-    old_mixture_current_switching = solve(old_environments, earlier_with_current_switching)[1]
-    corrected_old_pairs = solve(old_environments, corrected)[1]
+    old_mixture_current_switching = solve(old_environments, earlier_with_current_switching, historical_mixture=True)[1]
+    corrected_old_pairs = solve(old_environments, corrected, historical_mixture=True)[1]
+    corrected_mixture = solve(new_environments, corrected, historical_mixture=True)
     cases = {
         "previous_calibration_legacy_objective": old_legacy,
         "previous_calibration_requested_objective": old_mixture,
         "previous_calibration_entry_only_switching": old_mixture_entry_only,
         "previous_calibration_two_way_switching": old_mixture_current_switching,
         "corrected_calibration_previous_pairs": corrected_old_pairs,
+        "corrected_calibration_corrected_pairs_historical_objective": corrected_mixture[1],
         "corrected_calibration_corrected_pairs": corrected_results,
     }
     summaries = []
@@ -265,7 +319,7 @@ def compare(output, earlier, corrected, old_environments, new_environments, corr
         reproduced = None
     pd.concat({label: following - previous for label, previous, following in zip(
         ("period_one_objective", "inside_history_utility", "outside_history_utility",
-         "demand_calibration", "price_environments"),
+         "demand_calibration", "price_environments", "persistent_type_objective"),
         values, values[1:])},
         names=["source_of_change"]).to_csv(output / "pricing_comparison_attribution.csv", na_rep="undefined")
     columns = PAIR_KEYS + ["weight"]
@@ -275,7 +329,62 @@ def compare(output, earlier, corrected, old_environments, new_environments, corr
         previous_representatives=len(old_environments), corrected_representatives=len(new_environments),
         previous_pair_count=int(old_environments.represented_pairs.sum()),
         corrected_pair_count=int(new_environments.represented_pairs.sum())))
-    return reproduced
+    return reproduced, corrected_mixture
+
+
+def write_objective_comparison(output, demand, historical, corrected):
+    """Compare objectives on the same price environments and fitted distribution."""
+    old_policy, old_welfare, _ = historical
+    new_policy, new_welfare, _ = corrected
+    terminal = list(DECISIONS[2:])
+    keys = ["environment_id", "quintile", "decision"]
+    old_terminal = old_policy[old_policy.decision.isin(terminal)].set_index(keys).price.sort_index()
+    new_terminal = new_policy[new_policy.decision.isin(terminal)].set_index(keys).price.sort_index()
+    pd.testing.assert_series_equal(old_terminal, new_terminal, check_exact=True)
+    gamma, groups, weights = pricing.build_trimmed_empirical_population(demand, POINTS)
+    summaries = []
+    for version, policy, welfare in (("job_50741877_replay", old_policy, old_welfare),
+                                      ("persistent_types", new_policy, new_welfare)):
+        outcomes = pricing.welfare_summary(welfare, ["history", "quintile"])
+        for metric in METRICS:
+            baseline = outcomes[f"common_{metric}"]
+            outcomes[f"{metric}_baseline_negative"] = baseline < 0
+            outcomes[f"{metric}_baseline_small"] = baseline.abs() < .001
+        prices = policy.set_index(keys).sort_index()
+        rows = []
+        for (history, quintile), group in welfare.groupby(["history", "quintile"]):
+            members = groups == int(quintile[1:])
+            step = DECISIONS[HISTORIES.index(history)]
+            row = dict(history=history, quintile=quintile)
+            for regime, label in (("common", "ALL"), ("targeted", quintile)):
+                decisions = prices.xs(label, level="quintile")
+                env = group.set_index("environment_id").environment_weight
+                for decision, name in ((step, "p1"), (terminal[0], "p2_after_inside"),
+                                       (terminal[1], "p2_after_outside")):
+                    options = decisions.xs(decision, level="decision").reindex(env.index)
+                    row[f"{regime}_{name}"] = np.average(options.price, weights=env)
+                    if decision == step:
+                        row[f"{regime}_p1_discount_percent"] = np.average(
+                            options.discount_percent, weights=env,
+                        )
+                        buy = audit_share(options.price.to_numpy()[:, None], history, gamma[members], demand)
+                        row[f"{regime}_p1_purchase_probability"] = np.average(
+                            np.average(buy, axis=1, weights=weights[members]), weights=env,
+                        )
+            rows.append(row)
+        summaries.append(outcomes.merge(pd.DataFrame(rows), on=["history", "quintile"],
+                                        validate="one_to_one").assign(objective=version))
+    pd.concat(summaries, ignore_index=True).to_csv(
+        output / "job_50741877_objective_comparison.csv", index=False, na_rep="undefined",
+    )
+
+    archived = pd.read_csv(ROOT / "novelty_corrected_pricing_50741877/welfare_by_quintile.csv")
+    keys = ["history", "quintile"]
+    metrics = [f"{regime}_{metric}" for regime in ("common", "targeted") for metric in METRICS]
+    archived = archived.set_index(keys).sort_index()
+    replay = summaries[0].set_index(keys).sort_index()
+    return bool(archived.index.equals(replay.index)
+                and np.allclose(archived[metrics], replay[metrics], rtol=1e-8, atol=1e-9))
 
 
 def run(args, status):
@@ -317,7 +426,8 @@ def run(args, status):
             draft / "appendix/build_corrected_draft_exhibits.py", draft / "appendix/build_observed_discount_results.py")},
         central_mass=.90, points_per_quintile=POINTS, discount_bounds=[0., CAP],
         representative_limit=LIMIT, environment_selection="existing empirical pair rank midpoints",
-        period_one_objective="mixture demand times fixed-weight mixture continuation profit for each state",
+        period_one_objective="persistent-type expected profit before averaging over fixed type weights",
+        mixture_continuation=False,
         welfare_transition="persistent-type first-period probabilities", learning=False,
         optimizer=dict(grid=GRID, absolute_price_tolerance=TOL),
     ))
@@ -330,17 +440,25 @@ def run(args, status):
     firm.to_csv(args.output / "period_one_firm_objective.csv", index=False)
     status["phase"] = "render exhibits and compare calibrations"
     settings = SimpleNamespace(points_per_quintile=POINTS, max_discount=CAP, price_environments=LIMIT,
-                               tolerance=TOL, grid_points=GRID, mixture_continuation=True)
+                               tolerance=TOL, grid_points=GRID, mixture_continuation=False)
     write_results(args.output, menus, counts, exact, environments, method, policy, welfare, diagnostics,
                   demand, True, settings, percentage_plots_only=True)
     write_exhibits(args.output, demand)
-    reproduced = compare(args.output, earlier, demand, old_environments, environments, welfare,
-                         archived_history=archived_history)
+    reproduced, historical = compare(
+        args.output, earlier, demand, old_environments, environments, welfare,
+        archived_history=archived_history,
+    )
+    report["job_50741877_reproduced"] = write_objective_comparison(
+        args.output, demand, historical, (policy, welfare, diagnostics),
+    )
+    if not report["job_50741877_reproduced"]:
+        report["failures"].append("The historical replay does not match job 50741877.")
+        report["passed"] = False
     if not reproduced:
         report["failures"].append("The original pricing run's published welfare statistics were not reproduced. "
                                   "The comparison scenarios use reconstructed earlier inputs; see previous_run_reproduction.csv.")
         report["passed"] = False
-        write_json(args.output / "validation.json", report)
+    write_json(args.output / "validation.json", report)
     if not report["passed"]:
         raise RunError("Pricing validation failed. See validation.json for the cause and diagnostics.")
 

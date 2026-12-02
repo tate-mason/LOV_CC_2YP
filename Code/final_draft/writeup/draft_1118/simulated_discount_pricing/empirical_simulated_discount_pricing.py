@@ -229,6 +229,10 @@ def optimize_price(base, cap, alpha, tolerance, grid_points, objective):
 
 def solve_policy(gamma, weights, demand, baseline1, baseline2, cap, tolerance, grid_points,
                  *, mixture_continuation=False):
+    """Solve the fixed-weight terminal policies, then price for persistent types.
+
+    The mixture_continuation option reproduces archived product-of-averages runs.
+    """
     weights = weights / weights.sum()
     decisions = {}
     for history, decision in zip(HISTORIES, DECISIONS[2:]):
@@ -242,8 +246,8 @@ def solve_policy(gamma, weights, demand, baseline1, baseline2, cap, tolerance, g
     terminal_inside = inside_price * share(inside_price, 'j', gamma, demand)
     terminal_outside = outside_price * share(outside_price, '0', gamma, demand)
     if mixture_continuation:
-        # The requested period-one objective uses a scalar continuation
-        # value per state, averaged with the original information-set weights.
+        # Historical comparison only. The production objective keeps both
+        # continuation vectors until after weighting the full profit by type.
         terminal_inside = weights @ terminal_inside
         terminal_outside = weights @ terminal_outside
     for history, decision in zip(HISTORIES, DECISIONS[:2]):

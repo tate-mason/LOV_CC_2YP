@@ -125,7 +125,7 @@ I contribute to the literature in two ways. First, I estimate persistent, hetero
 % THEORETICAL SUPPLY SIDE
 % ============================================================
 
-\section{Theoretical Framework}
+\section{Illustrative Model}
 \label{sec:theory}
 
 There is a single monopolist in the market who produces a single good $j$. There is a continuum of consumers $\mathcal{N}$ who will live for two periods, making a purchase decision $h_t \in \{j, 0\}$, choosing between the monopolist's good and the outside option, any other good. Consumers enter the model with a switching type $r$, characterized by a persistent preference for switching $\gamma_r$. They also enter with an initial purchase state $h_0 \in \{j, 0\}$, describing their last purchase before being seen by the firm and carry history $h_{t-1}$ in subsequent periods.
@@ -138,18 +138,12 @@ In the baseline specification, the firm is aware of each consumer's switching ty
 Let consumer utility be defined as follows:
 \begin{align}
   U_{ijt}(j_t\mid h_{t-1},\gamma_r) &= V_{ijt} + \varepsilon_{ijt},   \\
-  U_{i0t} &= \varepsilon_{i0t} \\
-  V_{ijt} &= \beta + \alpha p_t(h_{t-1}, \gamma_r)+\gamma_rq(h_{t-1}),\ \alpha < 0
-  \label{eq:theor-val} \\
-  q(h_{t-1}) &= 
-  \begin{cases}
-    -1, & h_{t-1}=j,\\
-    1, & h_{t-1}=0.\\
-  \end{cases}
-  \label{eq:theor-dem}
+  V_{ijt} &= \beta + \alpha p_t(h_{t-1}, \gamma_r)+\gamma_rq(h_{t-1}),\ \alpha < 0 \label{eq:theor_val}\\
+  U_{i0t} &= \gamma_rq(h_{t-1})\varepsilon_{i0t} \\
+  q(h_{t-1}) &= \mathbbm{1}\{h_{t-1}\ne h_t\} \label{eq:theor-dem}.\\
 \end{align}
   
-Here, $\beta$ is baseline utility from consuming the inside option, $\alpha$ is homogeneous price sensitivity, $p_t(h_{t-1}, \gamma)$ is the type and history specific price set by the firm, $\gamma_r$ captures persistent switching preference while $q(h_{t-1})$ captures history-dependent switching utility. If the consumer repeatedly consumes the inside good, $q(h_{t-1})$ takes on a negative value, leading state-dependent consumers to derive positive utility while switching-prone consumers face a cost. If they switch into the inside good, they gain a positive switching utility if switching-prone or a cost if state-dependent. Finally, $\varepsilon_{h_t, t}$ is the Type-I extreme value shock. The outside option has utility normalized to zero. 
+Here, $\beta$ is baseline utility from consuming the inside option, $\alpha$ is homogeneous price sensitivity, $p_t(h_{t-1}, \gamma)$ is the type and history specific price set by the firm, $\gamma_r$ captures persistent switching preference while $q(h_{t-1})$ captures switching behavior. A consumer who switches from the outside good to the inside good derives $\gamma_r$ utility from switching. If the consumer consumes $j$ in both periods, they derive no bonus utility. Finally, $\varepsilon_{h_t, t}$ is the Type-I extreme value shock. The outside option has utility normalized to zero. 
 
 Given the Type-I extreme value shock, we can write choice probabilities in the form:
 
@@ -165,29 +159,28 @@ s_{rjt}(h_{t-1}) = P_{ijt}(h_{t-1},\gamma_r)
 
 The outside share is equivalent to $1 - s_{r,t}(h_{t-1})$. Taking the derivative with respect to prices and switching utility will yield:
 \begin{align*}
-  \frac{\partial s_{r, t}(h_{t-1})}{\partial p_t(h_{t-1}, \gamma)} &= \alpha s_{r,t}(h_{t-1})(1-s_{r,t}(h_{t-1})) \\
-  \frac{\partial s_{r,t}(h_{t-1})}{\partial\gamma} &= q(h_{t-1})s_{r,t}(h_{t-1})(1-s_{r,t}(h_{t-1}))
+  \frac{\partial s_{r, t}(h_{t-1})}{\partial p_t(h_{t-1}, \gamma)} &= \alpha s_{r,t}(h_{t-1})(1-s_{r,t}(h_{t-1})) \label{eq:s-wrt-p}\\
+  \frac{\partial s_{r,t}(h_{t-1})}{\partial\gamma} &= q(h_{t-1})s_{r,t}(h_{t-1})(1-s_{r,t}(h_{t-1})) \label{eq:s-wrt-g}
 \end{align*}
+
+Equation~\ref{eq:s-wrt-p} represents the own-product change in purchase probability in response to a price change. For equation~\ref{eq:s-wrt-g}, it is the change in own-product purchase probability in response to changes in switching preference. Because $q(h_{t-1}) = \{0,1\}$, probability is either zero or between zero and one.
 
 
 \subsection{Firm's Problem}
 \label{subsec:firm-problem}
-Let $h_0$ be the initial choice and $h_1$ the realized first-period choice.
-All profits below are per consumer, conditional on the firm-observed type and initial state.
-Marginal cost $c$ is fixed, and prices $p_{t}(h_{t-1}, \gamma)$ are nonnegative. The main-text benchmark sets $\delta=1$. Since consumer types are fixed, I will omit the $r$ subscripts. 
 
 Define the firm's per-period profit function as follows:
 
 \begin{align}
-  \pi_1 &= s_1(h_0)[p_1(h_0, \gamma)-c], \\
+  \pi_1 &= s_1(h_0)[p_1(h_0, \gamma)-c] \label{eq:t1-prof}, \\
  \pi_2(h_1)&=\max_{p_2(h_1, \gamma)\geq 0}s_2(h_1)[p_2(h_1,\gamma)-c],
  \qquad \Delta \pi_2=\pi_2(j)-\pi_2(0),
 \end{align}
 
-The firm maximizes second period profits $\pi_2$ by choosing an optimal price given period-one choice $h_1$ and consumer type $\gamma$. This terminal condition allows us to derive the total profit function for the firm:
+The firm maximizes second period profits $\pi_2$ by choosing an optimal price given period-one choice $h_1$ and consumer type $\gamma$. Marginal cost $c$ is fixed. The firm does not maximize period-one prices in \ref{eq:t1-prof} since they need to account for period-two demand when setting the price. Combining the two profit functions allows us to derive the total profit function for the firm:
 
 \begin{equation}
-\Pi(p_1(h_0, \gamma);h_0)=s_1(h_0)(p_1(h_0,\gamma)-c)
+  \max_{p_1(h_{t-1})\geq0}\Pi(p_1(h_0, \gamma);h_0)=s_1(h_0)(p_1(h_0,\gamma)-c)
  +\{s_1(h_0)\pi_2(j)+[1-s_1(h_0)]\pi_2(0)\}
  \label{eq:supply-profit}
 \end{equation}
@@ -198,7 +191,7 @@ The firm's total profit is composed of period-one profit and a continuation term
  \Pi^*(h)&=\max_{p_1(h)\geq 0}\Pi(p_1;h).
 \end{align}
 
-\section{Optimal Pricing}
+\subsection{Optimal Pricing and Comparative Statics}
 \label{sec:optimal-pricing}
 
 Derivation of optimal pricing conditions requires solving for the optimal second-period price before deriving the first-period price. Let $s_t$ be the inside share and $1-s_t$ be the outside share for $t=\{1,2\}$. 
@@ -231,9 +224,6 @@ Period-two prices are the marginal cost of the good plus a logit markup. Period-
 When solving for period-one prices, the optimal condition comes to marginal cost, the period-one logit markup, and the continuation value. The final term introduces the dynamic tension the firm faces in the first period. The firm will set prices to optimize total expected profit. If $\Delta\pi_2>0$, the firm will lower prices to induce an inside purchase in period one. If $\Delta\pi_2<0$ the firm will raise prices, preferring the consumer to enter the second-period as an outside consumer. If $\Delta\pi_2=0$, the firm is left with the normal logit pricing condition. Therefore, the firm may reduce current profit in order to improve expected continuation profit.  
 
 The firm's dynamic pricing decision also depends on $\gamma_r$, the switching type of a consumer. If an outside consumer is not prone to switching such that $\gamma_r<0$ the firm will lower their period-one price to induce switching. Similarly, if they have an inside consumer with $\gamma_r>0$, they would also have to lower second-period prices in an effort to retain the consumer. These type-state specific pricing decisions exhibit the full breadth of the firm's per-period problem: does accepting reduced profits today lead to increased expected continuation profit?  
-
-\section{Comparative Statics}
-\label{sec:comparative-statics}
 
 To describe how prices and profits react to changes in $\gamma$ I derive the derivatives of different objects with respect to $\gamma$. Firstly, understanding how prices will respond to fluctuations in $\gamma$ is particularly important.
 
@@ -368,7 +358,9 @@ The theoretical results demonstrate that purchase history and heterogeneous swit
 % EMPIRICAL DEMAND SIDE
 % ============================================================
 
-\section{Data}
+\section{Empirical Quantification}
+
+\subsection{Data}
 \label{sec:data}
 
 I use Nielsen HomeScan and MarketScan data to estimate consumer preferences. HomeScan contains household characteristics, shopping occasions, and purchase decisions. I then link the household data with MarketScan to supplement the consumer data with store-level data on pricing and product characteristics. I examine the yogurt market. Yogurt holds important attributes: limited storability and a wide variety of flavors. Limited storability leads to more purchase occasions and less likelihood of stockpiling, though it is still possible. The large flavor menu allows for definition of within-product-category switching preferences. 
@@ -415,7 +407,7 @@ The heatmap in figure \ref{fig:flavor-heat} shows that consumers tend to repeat 
 % DEMAND MODEL
 % ============================================================
 
-\section{Demand Model}
+\subsection{Demand Model}
 \label{sec:demand-model}
 
 In the yogurt market, let $i$ index consumers and $t$ calendar weeks. The inside alternatives are
@@ -482,7 +474,7 @@ Let $N$ be the consumer population, we can represent product shares as,
 \end{align}
 or the average choice probability for a product $j$.
 
-\section{Estimation}
+\subsection{Estimation}
 
 Because we do not observe consumption directly, I assume outside option takeup in the same vein as \citet{nevo2001}. Define the outside option as,
 \begin{equation}
@@ -573,7 +565,7 @@ Because the consumer makes multiple consumption decisions within a week, I assum
 % EMPIRICAL RESULTS
 % ============================================================
 
-\section{Results}
+\subsection{Quantification Exercise Results}
 \label{sec:results}
 
 \input{../../../../novelty_corrected_mapping_controlled/demand-estimates.tex}
@@ -605,7 +597,7 @@ Figure~\ref{fig:gamma-distribution} shows the fitted distribution of switching u
 % SUPPLY-DEMAND CONNECTION
 % ============================================================
 
-\section{Price Discrimination with Estimated Preferences}
+\subsection{Price Discrimination with Estimated Preferences}
 \label{sec:supply-demand}
 
 As in the theoretical exercise, we consider a single monopolist. For the purpose of simplicity, imagine it to be the supermarket which sells the yogurt. The supermarket sells one good: plain yogurt. I classify anything that is not plain yogurt as the outside option. Consumers are endowed with their estimated $\gamma_i$, the mean $\alpha_i$, and an aggregate preference $\beta_0 + \beta_{plain}$ if they take the inside option. This creates the following indirect utility function:

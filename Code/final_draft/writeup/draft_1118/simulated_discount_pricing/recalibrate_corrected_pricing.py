@@ -232,11 +232,16 @@ def compare(output, earlier, corrected, old_environments, new_environments, corr
     old_mixture = solve(old_environments, earlier)[1]
     earlier_with_entry_only_switching = replace(earlier, q_after_yogurt=corrected.q_after_yogurt)
     old_mixture_entry_only = solve(old_environments, earlier_with_entry_only_switching)[1]
+    earlier_with_current_switching = replace(
+        earlier_with_entry_only_switching, switching_to_outside=corrected.switching_to_outside,
+    )
+    old_mixture_current_switching = solve(old_environments, earlier_with_current_switching)[1]
     corrected_old_pairs = solve(old_environments, corrected)[1]
     cases = {
         "previous_calibration_legacy_objective": old_legacy,
         "previous_calibration_requested_objective": old_mixture,
         "previous_calibration_entry_only_switching": old_mixture_entry_only,
+        "previous_calibration_two_way_switching": old_mixture_current_switching,
         "corrected_calibration_previous_pairs": corrected_old_pairs,
         "corrected_calibration_corrected_pairs": corrected_results,
     }
@@ -259,7 +264,8 @@ def compare(output, earlier, corrected, old_environments, new_environments, corr
     else:
         reproduced = None
     pd.concat({label: following - previous for label, previous, following in zip(
-        ("period_one_objective", "history_utility", "demand_calibration", "price_environments"),
+        ("period_one_objective", "inside_history_utility", "outside_history_utility",
+         "demand_calibration", "price_environments"),
         values, values[1:])},
         names=["source_of_change"]).to_csv(output / "pricing_comparison_attribution.csv", na_rep="undefined")
     columns = PAIR_KEYS + ["weight"]
@@ -277,7 +283,7 @@ def run(args, status):
     sys.path.insert(0, str(draft / "appendix"))
     status["phase"] = "verify completed corrected controlled demand fit"
     fit, demand, mapping, inputs, mapping_hash = load_corrected(args.fit_dir, args.reference)
-    demand = replace(demand, q_after_yogurt=0.0)
+    demand = replace(demand, q_after_yogurt=0.0, switching_to_outside=True)
     prior, _ = load_baseline(args.prior_fit)
     prior_estimates = args.prior_fit / "estimates.csv"
     archive_name = "simulated_discount_pricing_50629415/welfare_by_initial_state.csv"

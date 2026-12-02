@@ -162,9 +162,13 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
                  calibration_description='Stylized binary calibration using estimated switching-preference heterogeneity.',
                  novelty_mapping=(
                      'Estimated continuous flavor novelty is on [0,1]. '
-                     f'Binary q(h) is {demand.q_after_yogurt:g} after plain and +1 after outside.'
+                     f'For the inside option, q is {demand.q_after_yogurt:g} after plain and +1 after outside. '
+                     f'For the outside option, q is {int(demand.switching_to_outside)} after plain and 0 after outside.'
                  ),
-                 utility='Plain intercept plus mean alpha times price plus gamma times q(h). No first-stage residual enters this binary utility.',
+                 utility=(
+                     'Inside utility is the plain intercept plus mean alpha times price plus gamma times inside q. '
+                     'Outside utility is gamma times outside q. Consumer surplus uses the logsum of both utilities.'
+                 ),
                  initial_state_weights={'inside': .5, 'outside': .5}, marginal_cost=0,
                  periods_equally_weighted=True, posterior_learning=False, pairing_method=method,
                  provenance='Store-week plain price menus from the retained estimation panel in unchanged price units.',

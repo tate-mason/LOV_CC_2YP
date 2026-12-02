@@ -184,28 +184,59 @@ def run(args):
     # A quick stage supplies a starting point; only a converged full-draw fit
     # generates pricing. Starting values are not treated as new estimates.
     with parallel_objective(adapter, data, args.workers):
-        for stage, number, starts in [('quick', args.quick_draws, 1), ('refined', args.draws, args.starts)]:
+        stages = [('quick', args.quick_draws, 1), ('refined', args.draws, args.starts)]
+        lower_bounds, upper_bounds = np.asarray(bounds).T
+        for stage, number, starts in stages:
             integration = draws(number, args.seed)
             results = []
-            def function(t):
-                return adapter.demand_objective_gradient(t,data,integration,None)
+
+            def function(parameters):
+                return adapter.demand_objective_gradient(parameters, data, integration, None)
+
             for start in range(starts):
-                x0 = initial if start == 0 else np.clip(initial+random.normal(0,.2,len(initial)),
-                    np.array(bounds)[:,0]+1e-5,np.array(bounds)[:,1]-1e-5)
-                count = [0]
-                def progress(t):
-                    count[0] += 1
-                    if count[0] % 10 == 0:
-                        print(f'{stage} start {start+1}: iteration {count[0]}', flush=True)
-                result = minimize(function,x0,jac=True,bounds=bounds,method='L-BFGS-B',
-                    callback=progress,options=dict(maxiter=args.maxiter,ftol=1e-10,gtol=1e-6))
+                starting_parameters = initial
+                if start > 0:
+                    jitter = random.normal(0, .2, len(initial))
+                    starting_parameters = np.clip(
+                        initial + jitter, lower_bounds + 1e-5, upper_bounds - 1e-5,
+                    )
+
+                iterations = 0
+
+                def progress(_parameters):
+                    nonlocal iterations
+                    iterations += 1
+                    if iterations % 10 == 0:
+                        print(f'{stage} start {start + 1}: iteration {iterations}', flush=True)
+
+                # L-BFGS-B uses parameter bounds. jac=True means the objective
+                # returns both the negative log likelihood and its gradient.
+                result = minimize(
+                    function,
+                    starting_parameters,
+                    jac=True,
+                    bounds=bounds,
+                    method='L-BFGS-B',
+                    callback=progress,
+                    options=dict(maxiter=args.maxiter, ftol=1e-10, gtol=1e-6),
+                )
                 results.append(result)
-                checkpoint = dict(stage=stage,draws=number,start=start+1,converged=bool(result.success),
-                    nll=float(result.fun*data['n_households']),message=str(result.message),parameters=result.x.tolist())
-                (exported/'optimization_status.json').write_text(json.dumps(checkpoint,indent=2)+'\n')
-                print(json.dumps(checkpoint),flush=True)
-            valid = [r for r in results if r.success]
-            best = min(valid or results,key=lambda r:r.fun)
+                checkpoint = dict(
+                    stage=stage,
+                    draws=number,
+                    start=start + 1,
+                    converged=bool(result.success),
+                    nll=float(result.fun * data['n_households']),
+                    message=str(result.message),
+                    parameters=result.x.tolist(),
+                )
+                (exported / 'optimization_status.json').write_text(
+                    json.dumps(checkpoint, indent=2) + '\n'
+                )
+                print(json.dumps(checkpoint), flush=True)
+
+            valid = [result for result in results if result.success]
+            best = min(valid or results, key=lambda result: result.fun)
             initial = best.x
             if stage == 'refined':
                 converged, final_draws = valid, integration

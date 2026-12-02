@@ -257,6 +257,12 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbsy10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy8.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm12.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm8.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm6.tfm
 INPUT ./assets/current/theory-prices.pdf
 INPUT ./assets/current/theory-prices.pdf
 INPUT ./assets/current/theory-prices.pdf
@@ -315,6 +321,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam1
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmib10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbsy10.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm
@@ -322,6 +329,9 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib5.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm10.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm7.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm5.tfm
 INPUT ../../../../novelty_corrected_mapping_controlled/demand-estimates.tex
 INPUT ../../../../novelty_corrected_mapping_controlled/demand-estimates.tex
 INPUT ../../../../novelty_corrected_mapping_controlled/demand-estimates.tex
@@ -334,12 +344,6 @@ INPUT ../../../../novelty_corrected_mapping_controlled/raw-distribution.pdf
 INPUT ../../../../novelty_corrected_mapping_controlled/raw-distribution.pdf
 INPUT ../../../../novelty_corrected_mapping_controlled/raw-distribution.pdf
 INPUT ../../../../novelty_corrected_mapping_controlled/raw-distribution.pdf
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/ubbm.fd
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm12.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm8.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm6.tfm
 INPUT ../../../../novelty_corrected_pricing_50677609/trimmed-distribution.pdf
 INPUT ../../../../novelty_corrected_pricing_50677609/trimmed-distribution.pdf
 INPUT ../../../../novelty_corrected_pricing_50677609/trimmed-distribution.pdf
@@ -350,7 +354,6 @@ INPUT ../../../../novelty_corrected_pricing_50677609/discount-summary.tex
 INPUT ../../../../novelty_corrected_pricing_50677609/discount-summary.tex
 INPUT ../../../../novelty_corrected_pricing_50677609/discount-summary.tex
 INPUT ../../../../novelty_corrected_pricing_50677609/discount-summary.tex
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bbm/bbm10.tfm
 INPUT ./assets/novelty_corrected_pricing_50677609/welfare_percentage_changes.pdf
 INPUT ./assets/novelty_corrected_pricing_50677609/welfare_percentage_changes.pdf
 INPUT ./assets/novelty_corrected_pricing_50677609/welfare_percentage_changes.pdf

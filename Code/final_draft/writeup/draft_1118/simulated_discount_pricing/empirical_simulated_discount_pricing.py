@@ -34,6 +34,7 @@ class Demand:
     gamma_mean: float
     gamma_sd: float
     q_after_yogurt: float = -1.0
+    switching_to_outside: bool = False
 
 
 def read_estimates(path):
@@ -65,12 +66,23 @@ def inside_utility(price, history, gamma, demand):
     return demand.beta + demand.alpha * price + gamma * history_weight
 
 
+def outside_utility(history, gamma, demand):
+    """Switching into the outside option pays gamma after an inside purchase."""
+    return gamma if demand.switching_to_outside and history == 'j' else 0.
+
+
 def share(price, history, gamma, demand):
-    return expit(inside_utility(price, history, gamma, demand))
+    inside = inside_utility(price, history, gamma, demand)
+    outside = outside_utility(history, gamma, demand)
+    return expit(inside - outside)
 
 
 def surplus(price, history, gamma, demand):
-    return np.logaddexp(0., inside_utility(price, history, gamma, demand)) / (-demand.alpha)
+    inside = inside_utility(price, history, gamma, demand)
+    outside = outside_utility(history, gamma, demand)
+    # Use both utility levels. Subtracting outside utility before taking the
+    # logsum would remove a history-dependent term from experienced welfare.
+    return np.logaddexp(outside, inside) / (-demand.alpha)
 
 
 # =============================================================================

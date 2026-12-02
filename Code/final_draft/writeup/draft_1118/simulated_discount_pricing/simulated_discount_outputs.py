@@ -160,7 +160,10 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
     identifying_paths = {'fit_dir', 'weekly_input', 'estimates', 'output'}
     notes = dict(calibration=vars(demand), estimates_include_price_control=controlled,
                  calibration_description='Stylized binary calibration using estimated switching-preference heterogeneity.',
-                 novelty_mapping='Estimated continuous flavor novelty is on [0,1]. Binary q(h) is -1 after plain and +1 after outside.',
+                 novelty_mapping=(
+                     'Estimated continuous flavor novelty is on [0,1]. '
+                     f'Binary q(h) is {demand.q_after_yogurt:g} after plain and +1 after outside.'
+                 ),
                  utility='Plain intercept plus mean alpha times price plus gamma times q(h). No first-stage residual enters this binary utility.',
                  initial_state_weights={'inside': .5, 'outside': .5}, marginal_cost=0,
                  periods_equally_weighted=True, posterior_learning=False, pairing_method=method,

@@ -33,6 +33,7 @@ class Demand:
     alpha: float
     gamma_mean: float
     gamma_sd: float
+    q_after_yogurt: float = -1.0
 
 
 def read_estimates(path):
@@ -59,7 +60,9 @@ def build_trimmed_empirical_population(demand, points_per_quintile):
 
 
 def inside_utility(price, history, gamma, demand):
-    return demand.beta + demand.alpha * price + (-gamma if history == 'j' else gamma)
+    previous_yogurt = history == 'j'
+    history_weight = demand.q_after_yogurt if previous_yogurt else 1.0
+    return demand.beta + demand.alpha * price + gamma * history_weight
 
 
 def share(price, history, gamma, demand):

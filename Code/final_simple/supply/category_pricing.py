@@ -9,38 +9,70 @@ from quintile_theory import solve_distribution
 
 
 def probabilities(prices, gamma, h0, alpha, beta):
+    """Return choice probabilities along the last axis in flavor order, then outside."""
     gamma = np.asarray(gamma)
-    u = np.asarray(beta)+alpha*np.asarray(prices)+(-gamma if h0 == 'j' else gamma)[..., None]
-    u = np.concatenate([u, np.zeros((*u.shape[:-1], 1))], axis=-1)
-    return np.exp(u-logsumexp(u, axis=-1, keepdims=True))
+    history_shift = -gamma if h0 == 'j' else gamma
+    flavor_utility = np.asarray(beta) + alpha * np.asarray(prices) + history_shift[..., None]
+    outside_utility = np.zeros((*flavor_utility.shape[:-1], 1))
+    utility = np.concatenate([flavor_utility, outside_utility], axis=-1)
+    return np.exp(utility - logsumexp(utility, axis=-1, keepdims=True))
 
 
 def outcomes(gamma, h0, alpha, beta, delta, p1, p2j, p20):
+    """Evaluate a price plan for each gamma type.
+
+    p1 is the first-week price vector. p2j applies after yogurt and p20
+    applies after no yogurt. The initial history h0 is either 'j' or '0'.
+    """
     gamma = np.asarray(gamma)
-    probability1 = probabilities(p1, gamma, h0, alpha, beta)
-    probabilityj = probabilities(p2j, gamma, 'j', alpha, beta)
-    probability0 = probabilities(p20, gamma, '0', alpha, beta)
-    q1 = probability1[..., :3].sum(axis=-1)
-    any_yogurt = q1
-    revenue1 = probability1[..., :3]@np.asarray(p1)
-    rj = probabilityj[..., :3]@np.asarray(p2j)
-    r0 = probability0[..., :3]@np.asarray(p20)
-    revenue = revenue1+delta*(any_yogurt*rj+(1-any_yogurt)*r0)
+    first_flavor_shares = probabilities(p1, gamma, h0, alpha, beta)[..., :3]
+    shares_after_yogurt = probabilities(p2j, gamma, 'j', alpha, beta)[..., :3]
+    shares_after_no_yogurt = probabilities(p20, gamma, '0', alpha, beta)[..., :3]
+    first_yogurt_share = first_flavor_shares.sum(axis=-1)
+    first_outside_share = 1 - first_yogurt_share
+
+    # The dot product sums price times purchase probability over flavors.
+    first_revenue = first_flavor_shares @ np.asarray(p1)
+    revenue_after_yogurt = shares_after_yogurt @ np.asarray(p2j)
+    revenue_after_no_yogurt = shares_after_no_yogurt @ np.asarray(p20)
+    second_revenue = (
+        first_yogurt_share * revenue_after_yogurt
+        + first_outside_share * revenue_after_no_yogurt
+    )
+    revenue = first_revenue + delta * second_revenue
+
     def surplus(prices, history):
-        vj = np.broadcast_to(np.asarray(beta)+alpha*np.asarray(prices), (*gamma.shape, 3)).copy()
+        # Welfare uses utility levels, including the history-dependent outside option.
+        base_utility = np.asarray(beta) + alpha * np.asarray(prices)
+        flavor_utility = np.broadcast_to(base_utility, (*gamma.shape, 3)).copy()
         if history == '0':
-            vj += gamma[..., None]
-        v0 = gamma if history == 'j' else np.zeros_like(gamma)
-        return logsumexp(np.concatenate([vj, v0[..., None]], axis=-1), axis=-1)/(-alpha)
-    cs1 = surplus(p1, h0)
-    cs2 = any_yogurt*surplus(p2j, 'j')+(1-any_yogurt)*surplus(p20, '0')
-    cs = cs1+delta*cs2
-    return dict(revenue=revenue, consumer_surplus=cs, total_welfare=cs+revenue,
-                revenue1=revenue1, revenue2=any_yogurt*rj+(1-any_yogurt)*r0,
-                consumer_surplus1=cs1, consumer_surplus2=cs2,
-                quantity1=q1, purchase_week1=any_yogurt,
-                quantity2=any_yogurt*probabilityj[..., :3].sum(axis=-1)
-                    +(1-any_yogurt)*probability0[..., :3].sum(axis=-1))
+            flavor_utility += gamma[..., None]
+        outside_utility = gamma if history == 'j' else np.zeros_like(gamma)
+        utility = np.concatenate([flavor_utility, outside_utility[..., None]], axis=-1)
+        return logsumexp(utility, axis=-1) / (-alpha)
+
+    first_surplus = surplus(p1, h0)
+    second_surplus = (
+        first_yogurt_share * surplus(p2j, 'j')
+        + first_outside_share * surplus(p20, '0')
+    )
+    consumer_surplus = first_surplus + delta * second_surplus
+    second_yogurt_share = (
+        first_yogurt_share * shares_after_yogurt.sum(axis=-1)
+        + first_outside_share * shares_after_no_yogurt.sum(axis=-1)
+    )
+    return dict(
+        revenue=revenue,
+        consumer_surplus=consumer_surplus,
+        total_welfare=consumer_surplus + revenue,
+        revenue1=first_revenue,
+        revenue2=second_revenue,
+        consumer_surplus1=first_surplus,
+        consumer_surplus2=second_surplus,
+        quantity1=first_yogurt_share,
+        purchase_week1=first_yogurt_share,
+        quantity2=second_yogurt_share,
+    )
 
 
 def solve(gamma, weights, h0, alpha, beta, delta=1., mode='common_price', price_floor=0.):
@@ -57,35 +89,43 @@ def solve(gamma, weights, h0, alpha, beta, delta=1., mode='common_price', price_
     beta = np.asarray(beta, float)
     if beta.shape != (3,) or not np.isfinite(beta).all():
         raise ValueError('Need three finite flavor intercepts.')
-    gamma, weights = np.asarray(gamma,float), np.asarray(weights,float)
+    gamma = np.asarray(gamma, dtype=float)
+    weights = np.asarray(weights, dtype=float)
     if (gamma.ndim != 1 or gamma.shape != weights.shape or not len(gamma)
             or not np.isfinite(gamma).all() or not np.isfinite(weights).all()
-            or (weights <= 0).any() or not np.isclose(weights.sum(),1)
-            or alpha >= 0 or not np.isfinite(alpha) or h0 not in ['j','0']
+            or (weights <= 0).any() or not np.isclose(weights.sum(), 1)
+            or alpha >= 0 or not np.isfinite(alpha) or h0 not in ['j', '0']
             or not 0 <= delta <= 1):
         raise ValueError('Invalid pricing distribution or parameters.')
+    # The log-sum of the flavor intercepts is the intercept when all
+    # flavors have the same price. Solve that one-price problem first.
     effective_beta = float(logsumexp(beta))
-    result=solve_distribution(gamma,weights,h0,alpha,effective_beta,delta,price_floor)
+    result = solve_distribution(gamma, weights, h0, alpha, effective_beta, delta, price_floor)
     for key in ['p1', 'p2j', 'p20']:
         result[key] = np.full(3, result[key])
-    full = outcomes(gamma, h0, alpha, beta, delta,
-                    result['p1'], result['p2j'], result['p20'])
-    np.testing.assert_allclose(result['objective'], np.asarray(weights)@full['revenue'], atol=1e-10)
+    first_prices = result['p1']
+    second_prices = result['p2j'], result['p20']
+    full = outcomes(gamma, h0, alpha, beta, delta, first_prices, *second_prices)
+    expected_revenue = weights @ full['revenue']
+    np.testing.assert_allclose(result['objective'], expected_revenue, atol=1e-10)
     # All three unconstrained first-price derivatives must vanish, not just
     # their sum along a common-price direction.
     epsilon = 1e-5
     derivatives = []
-    for j in range(3):
-        bump = np.zeros(3); bump[j] = epsilon
-        plus = outcomes(gamma, h0, alpha, beta, delta,
-                        result['p1']+bump, result['p2j'], result['p20'])
-        minus = outcomes(gamma, h0, alpha, beta, delta,
-                         result['p1']-bump, result['p2j'], result['p20'])
-        derivatives.append(float(np.asarray(weights)@(plus['revenue']-minus['revenue']))/(2*epsilon))
-    gradients=np.asarray(derivatives)
-    result['flavor_first_order_residual'] = float(np.max(np.where(
-        result['p1'] <= (price_floor if price_floor is not None else -np.inf)+1e-7,
-        np.maximum(gradients,0.),np.abs(gradients))))
+    for flavor_index in range(3):
+        bump = np.zeros(3)
+        bump[flavor_index] = epsilon
+        plus = outcomes(gamma, h0, alpha, beta, delta, first_prices + bump, *second_prices)
+        minus = outcomes(gamma, h0, alpha, beta, delta, first_prices - bump, *second_prices)
+        revenue_change = weights @ (plus['revenue'] - minus['revenue'])
+        derivatives.append(float(revenue_change) / (2 * epsilon))
+    gradients = np.asarray(derivatives)
+    lower_bound = price_floor if price_floor is not None else -np.inf
+    at_bound = first_prices <= lower_bound + 1e-7
+    # At the bound only a price increase is feasible, so only a positive
+    # derivative indicates room to improve.
+    residuals = np.where(at_bound, np.maximum(gradients, 0.), np.abs(gradients))
+    result['flavor_first_order_residual'] = float(residuals.max())
     result['flavor_first_derivatives'] = gradients
     result['mode'] = mode
     result['effective_beta'] = effective_beta

@@ -16,6 +16,23 @@ The pricing calibration uses 34,852 direct store-week quotes and 4,957 seven-day
 
 The separate participation likelihood scores one binary yogurt outcome per observed shopping week, with no-yogurt weeks included and calendar gaps skipped. The first shopping week initializes history. Both common and separate flavor-price exercises use two subsequent endogenous choices, no habit stock, fixed empirical price and flavor tastes, and shared gamma. Both firms observe history, and the informed firm also observes the quintile. See the [server guide](server/README.md) for submission and recovery instructions.
 
+## Read one calculation at a time
+
+1. Start with [category price outcomes](supply/category_pricing.py). Read
+   the dot product as price times probability, summed over flavors. Follow
+   the two second-week branches and their first-week probability weights.
+2. Open [the price solver](supply/quintile_theory.py) to see the firm solve
+   both second-week prices before choosing the first price. The
+   [bounded search](supply/pricing_model.py) first checks a grid of prices,
+   then refines candidates near the peaks.
+3. Read [the category likelihood](demand/category_switching.py) from one
+   draw through the final average. Rows are weeks and columns are flavors.
+   Look for the added singleton axis in the history term, the sum by
+   household with NumPy's bincount, and the integration across draws.
+4. Find [the fit loop](server/run_category_switching.py) and its call
+   to SciPy's minimize. The objective returns the value to minimize and
+   its gradient together. The quick fit starts the larger integration run.
+
 ## Earlier uncontrolled split-history and coupon workflow
 
 Empirical reads and writes are research-server-only. `Code/privacy/server_data_policy.py` enforces that boundary; local path overrides cannot authorize empirical processing. Copy back only the job's allowlisted `RESULTS_ONLY` folder. Never copy raw panels, purchase histories, household tables, weekly inputs, data partitions, or logs.

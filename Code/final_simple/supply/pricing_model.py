@@ -15,29 +15,36 @@ LABELS = dict(zip(CASES, ["Known state (base)", "Hidden initial state", "Ex ante
 
 # === 1. Choice probabilities and numerical price search === #
 def expit(x):
+    """Convert logit utility to probability while keeping the exponential bounded."""
     x = np.asarray(x)
     small = np.exp(-np.abs(x))
-    return np.where(x >= 0, 1/(1+small), small/(1+small))
+    return np.where(x >= 0, 1 / (1 + small), small / (1 + small))
+
 
 def golden_maximum(function, lo, hi):
-    ratio = (math.sqrt(5)-1)/2
-    left, right = hi-ratio*(hi-lo), lo+ratio*(hi-lo)
-    fl, fr = function(left), function(right)
+    """Refine the best price in a bracket by reusing one evaluation per step."""
+    lower, upper = lo, hi
+    ratio = (math.sqrt(5) - 1) / 2
+    left = upper - ratio * (upper - lower)
+    right = lower + ratio * (upper - lower)
+    left_value, right_value = function(left), function(right)
     for _ in range(100):
-        if hi-lo <= 1e-10*(1+abs(left)+abs(right)):
+        if upper - lower <= 1e-10 * (1 + abs(left) + abs(right)):
             break
-        if fl > fr:
-            hi, right, fr = right, left, fl
-            left = hi-ratio*(hi-lo)
-            fl = function(left)
+        # Discard the weaker end of the interval and reuse the surviving value.
+        if left_value > right_value:
+            upper, right, right_value = right, left, left_value
+            left = upper - ratio * (upper - lower)
+            left_value = function(left)
         else:
-            lo, left, fl = left, right, fr
-            right = lo+ratio*(hi-lo)
-            fr = function(right)
-    return (left, fl) if fl > fr else (right, fr)
+            lower, left, left_value = left, right, right_value
+            right = lower + ratio * (upper - lower)
+            right_value = function(right)
+    return (left, left_value) if left_value > right_value else (right, right_value)
+
 
 def scalar_maximum(function, bounds, points=161):
-    """Search every grid-local maximum, including boundaries (mixtures may multimode)."""
+    """Search both endpoints and refine each peak detected on the price grid."""
     grid = np.linspace(*bounds, points)
     # Supply objectives support array evaluation; profiles are scalar functions.
     try:
@@ -45,29 +52,41 @@ def scalar_maximum(function, bounds, points=161):
         if values.shape != grid.shape:
             raise ValueError("Scalar objective")
     except (ValueError, TypeError):
-        values = np.array([function(x) for x in grid])
+        values = np.array([function(price) for price in grid])
     candidates = [(values[0], grid[0]), (values[-1], grid[-1])]
-    for i in range(1, points - 1):
-        if values[i] >= max(values[i - 1], values[i + 1]) and values[i] > min(values[i - 1], values[i + 1]):
-            price, value = golden_maximum(function, grid[i - 1], grid[i + 1])
+    for index in range(1, points - 1):
+        left_value, middle_value, right_value = values[index - 1:index + 2]
+        is_local_peak = (
+            middle_value >= max(left_value, right_value)
+            and middle_value > min(left_value, right_value)
+        )
+        if is_local_peak:
+            price, value = golden_maximum(function, grid[index - 1], grid[index + 1])
             candidates.append((value, price))
     value, price = max(candidates)
     return float(price), float(value)
 
+
 def static_price(intercept, alpha, effective_cost=0.):
-    """Signed alpha<0; monotone transformed FOC, including introductory subsidies."""
-    def foc(p):
-        return alpha*(p-effective_cost)+1+np.exp(np.clip(intercept+alpha*p, -745, 700))
-    lo, hi = effective_cost, effective_cost+max(2., 2/abs(alpha))
-    while foc(hi) > 0:
-        hi = lo+2*(hi-lo)
+    """Find the price where the transformed first-order condition crosses zero."""
+    def first_order_condition(price):
+        utility = intercept + alpha * price
+        markup = price - effective_cost
+        return alpha * markup + 1 + np.exp(np.clip(utility, -745, 700))
+
+    lower = effective_cost
+    upper = effective_cost + max(2., 2 / abs(alpha))
+    # Find a sign change, then halve the bracket around the root.
+    while first_order_condition(upper) > 0:
+        upper = lower + 2 * (upper - lower)
     for _ in range(100):
-        mid = (lo+hi)/2
-        if foc(mid) > 0:
-            lo = mid
+        midpoint = (lower + upper) / 2
+        if first_order_condition(midpoint) > 0:
+            lower = midpoint
         else:
-            hi = mid
-    return (lo+hi)/2
+            upper = midpoint
+    return (lower + upper) / 2
+
 
 def supply_solution(gamma, prior=.5, beta=2., alpha=-1., delta=1.0, cost=0.):
     """Personalized pricing; hidden h0, then either observe h1 or commit to p1,p2."""

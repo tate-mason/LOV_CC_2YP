@@ -30,54 +30,80 @@ def objective(theta, data, integration, household=False):
     Flavor utilities enter only through their inclusive value. Neither package
     quantity nor which flavor was purchased defines the binary outcome or history.
     """
-    b0, berry, plain, mu_a, sd_a, mu_g, sd_g = theta
-    beta = b0+np.array([0., berry, plain])
-    hh, n = data['hh'], data['n_households']
-    sign = data['history_sign']
-    likelihoods, gradients = [], []
-    for za, zg in integration:
-        alpha = -np.exp(mu_a+sd_a*za)
-        gamma = mu_g+sd_g*zg
-        utility = beta+alpha*data['prices']+gamma*sign[:, None]
+    (
+        inside_constant, berry, plain,
+        mean_log_price_sensitivity, sd_log_price_sensitivity,
+        mean_gamma, sd_gamma,
+    ) = theta
+    beta = inside_constant + np.array([0., berry, plain])
+    household_ids, household_count = data['hh'], data['n_households']
+    history_weight = data['history_sign']
+    purchase = data['purchase']
+    log_likelihood_by_draw = []
+    score_by_draw = []
+
+    for price_draw, gamma_draw in integration:
+        alpha = -np.exp(mean_log_price_sensitivity + sd_log_price_sensitivity * price_draw)
+        gamma = mean_gamma + sd_gamma * gamma_draw
+        # Utility is a matrix with one row per week and one column per flavor.
+        # [:, None] gives each week's history weight to all three flavors.
+        utility = beta + alpha * data['prices'] + gamma * history_weight[:, None]
         utility = np.where(data['available'], utility, -np.inf)
-        all_utility = np.column_stack([utility, np.zeros(len(hh))])
-        logp = all_utility-logsumexp(all_utility, axis=1, keepdims=True)
-        purchase = data['purchase']
-        inside_lse = logsumexp(utility, axis=1, keepdims=True)
-        log_category = inside_lse[:, 0]-logsumexp(all_utility, axis=1)
-        ll = purchase*log_category+(1-purchase)*logp[:,3]
-        likelihoods.append(np.bincount(hh, weights=ll, minlength=n))
-        conditional = np.exp(utility-inside_lse)
-        residual = purchase[:,None]*conditional-np.exp(logp[:,:3])
-        intercept_score = residual.sum(axis=1)
-        price_score = alpha*(residual*data['prices']).sum(axis=1)
-        gamma_score = sign*intercept_score
-        scores = [intercept_score, residual[:, 1], residual[:, 2],
-                  price_score, price_score*za, gamma_score, gamma_score*zg]
-        gradients.append(np.column_stack([
-            np.bincount(hh, weights=score, minlength=n) for score in scores]))
-    likelihoods = np.asarray(likelihoods)
-    normalizer = logsumexp(likelihoods, axis=0)
-    posterior = np.exp(likelihoods-normalizer)
-    score = (posterior[:, :, None]*np.asarray(gradients)).sum(axis=0)
-    loglike = normalizer-np.log(len(integration))
+        all_utility = np.column_stack([utility, np.zeros(len(household_ids))])
+        all_choice_logsum = logsumexp(all_utility, axis=1, keepdims=True)
+        log_probability = all_utility - all_choice_logsum
+
+        # Adding up the three yogurt probabilities gives the binary event.
+        yogurt_logsum = logsumexp(utility, axis=1, keepdims=True)
+        log_yogurt_probability = yogurt_logsum[:, 0] - all_choice_logsum[:, 0]
+        log_outside_probability = log_probability[:, 3]
+        weekly_log_likelihood = (
+            purchase * log_yogurt_probability + (1 - purchase) * log_outside_probability
+        )
+        # Weighted bincount adds each week's contribution to its household.
+        log_likelihood_by_draw.append(np.bincount(household_ids, weights=weekly_log_likelihood, minlength=household_count))
+        flavor_given_yogurt = np.exp(utility-yogurt_logsum)
+        # The derivative compares the flavor shares conditional on the
+        # observed yogurt event with the model's unconditional flavor shares.
+        flavor_share = np.exp(log_probability[:, :3])
+        flavor_score = purchase[:, None] * flavor_given_yogurt - flavor_share
+        intercept_score = flavor_score.sum(axis=1)
+        price_score = alpha*(flavor_score*data['prices']).sum(axis=1)
+        gamma_score = history_weight*intercept_score
+        scores = [intercept_score, flavor_score[:, 1], flavor_score[:, 2],
+                  price_score, price_score*price_draw, gamma_score, gamma_score*gamma_draw]
+        score_by_draw.append(np.column_stack([
+            np.bincount(household_ids, weights=score, minlength=household_count) for score in scores]))
+    # A type persists across weeks. Sum weeks within household first,
+    # then integrate over the draw axis for each household.
+    log_likelihood_by_draw = np.asarray(log_likelihood_by_draw)
+    household_logsum = logsumexp(log_likelihood_by_draw, axis=0)
+    draw_weights = np.exp(log_likelihood_by_draw-household_logsum)
+    # Add a parameter axis to apply the same draw weight to every score.
+    score = (draw_weights[:, :, None] * np.asarray(score_by_draw)).sum(axis=0)
+    household_log_likelihood = household_logsum-np.log(len(integration))
     if household:
-        return loglike, score
-    return -float(loglike.mean()), -score.mean(axis=0)
+        return household_log_likelihood, score
+    # SciPy minimizes, so return the negative mean and its derivative.
+    return -float(household_log_likelihood.mean()), -score.mean(axis=0)
 
 
 def pooled_prediction(theta, data, integration, return_participation=False):
     """Aggregate fit checks only; caller aggregates before persisting anything."""
-    b0, berry, plain, mu_a, sd_a, mu_g, sd_g = theta
-    beta = b0+np.array([0., berry, plain])
+    (
+        inside_constant, berry, plain,
+        mean_log_price_sensitivity, sd_log_price_sensitivity,
+        mean_gamma, sd_gamma,
+    ) = theta
+    beta = inside_constant + np.array([0., berry, plain])
     probability = np.zeros((len(data['hh']), 4))
     participation = np.zeros(len(data['hh']))
-    for za, zg in integration:
-        u = beta-np.exp(mu_a+sd_a*za)*data['prices']
-        u += (mu_g+sd_g*zg)*data['history_sign'][:, None]
-        u = np.where(data['available'], u, -np.inf)
-        u = np.column_stack([u, np.zeros(len(u))])
-        current = np.exp(u-logsumexp(u, axis=1, keepdims=True))
-        probability += current/len(integration)
-        participation += current[:,:3].sum(axis=1)/len(integration)
+    for price_draw, gamma_draw in integration:
+        utility = beta-np.exp(mean_log_price_sensitivity + sd_log_price_sensitivity * price_draw)*data['prices']
+        utility += (mean_gamma + sd_gamma * gamma_draw)*data['history_sign'][:, None]
+        utility = np.where(data['available'], utility, -np.inf)
+        utility = np.column_stack([utility, np.zeros(len(utility))])
+        probability_for_draw = np.exp(utility-logsumexp(utility, axis=1, keepdims=True))
+        probability += probability_for_draw/len(integration)
+        participation += probability_for_draw[:,:3].sum(axis=1)/len(integration)
     return (probability, participation) if return_participation else probability

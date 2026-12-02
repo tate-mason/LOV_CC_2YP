@@ -49,19 +49,43 @@ def run(args, *, resolved_flavors=None, validate_inputs=None, diagnostics=None):
         validate_inputs(frame, data, first_stage)
     parameters = names(args.spec, flavors, data['control'])
     integration = draws(args.draws, args.seed, args.spec, flavors)
-    bounds = [(0., 3.) if n.startswith('sd_') else (-6., 3.) if n == 'mu_log_minus_alpha' else (-20., 20.) for n in parameters]
-    start = np.array([.3 if n.startswith('sd_') else 0. for n in parameters])
-    rng = np.random.default_rng(args.seed+1)
+    bounds = []
+    for parameter in parameters:
+        if parameter.startswith('sd_'):
+            bounds.append((0., 3.))
+        elif parameter == 'mu_log_minus_alpha':
+            bounds.append((-6., 3.))
+        else:
+            bounds.append((-20., 20.))
+
+    # Start standard deviations above zero, where their gradient can move.
+    first_start = np.array([.3 if name.startswith('sd_') else 0. for name in parameters])
+    lower_bounds, upper_bounds = np.asarray(bounds).T
+    rng = np.random.default_rng(args.seed + 1)
     fits = []
-    for k in range(args.starts):
-        initial = start if k == 0 else np.clip(start+rng.normal(0,.5,len(start)), np.array(bounds)[:,0], np.array(bounds)[:,1])
-        fit = minimize(objective, initial, args=(data,integration,args.spec,flavors), jac=True,
-                       method='L-BFGS-B', bounds=bounds,
-                       options=dict(maxiter=args.maxiter, ftol=1e-10, gtol=1e-6))
+    for start_index in range(args.starts):
+        initial = first_start
+        if start_index > 0:
+            jitter = rng.normal(0, .5, len(first_start))
+            initial = np.clip(first_start + jitter, lower_bounds, upper_bounds)
+
+        # args supplies the remaining arguments to objective after the parameters.
+        # With jac=True, SciPy expects (objective value, gradient) from one call.
+        fit = minimize(
+            objective,
+            initial,
+            args=(data, integration, args.spec, flavors),
+            jac=True,
+            method='L-BFGS-B',
+            bounds=bounds,
+            options=dict(maxiter=args.maxiter, ftol=1e-10, gtol=1e-6),
+        )
         fits.append(fit)
-        print(f'Start {k+1}: converged={fit.success}; NLL={fit.fun*data["n_households"]:.6f}', flush=True)
-    converged = [f for f in fits if f.success]
-    best = min(converged or fits, key=lambda f:f.fun)
+        total_nll = fit.fun * data['n_households']
+        print(f'Start {start_index + 1}: converged={fit.success}; NLL={total_nll:.6f}', flush=True)
+
+    converged = [fit for fit in fits if fit.success]
+    best = min(converged or fits, key=lambda fit: fit.fun)
     args.output.mkdir(parents=True)
     table = pd.DataFrame(dict(parameter=parameters, estimate=best.x,
         at_bound=[min(abs(v-lo),abs(v-hi)) < 1e-4 for v,(lo,hi) in zip(best.x,bounds)]))

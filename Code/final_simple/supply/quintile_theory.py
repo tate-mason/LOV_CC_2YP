@@ -29,32 +29,68 @@ def solve_distribution(gamma, weights, h0, alpha, beta, delta, price_floor=0.):
             or not np.isfinite([alpha, beta, delta]).all()
             or (price_floor is not None and (not np.isfinite(price_floor) or price_floor < 0))):
         raise ValueError('Need finite types, positive normalized weights and valid pricing parameters.')
-    scale = (30+abs(beta)+np.max(abs(g)))/abs(alpha)
-    def share(p, h):
-        return expit(beta+alpha*p+(-g if h == 'j' else g))
-    terminal_floor = 0. if price_floor is None else price_floor
-    scale = max(scale, terminal_floor+1.)
-    terminal = [scalar_maximum(lambda p: p*float(mass@share(p, h)), (terminal_floor, scale))
-                for h in ['j', '0']]
-    pj, p0 = terminal[0][0], terminal[1][0]
-    rj, r0 = pj*share(pj, 'j'), p0*share(p0, '0')
-    def objective(p):
-        q = share(p, h0)
-        return float(mass@(p*q+delta*(q*rj+(1-q)*r0)))
-    lower = -scale if price_floor is None else price_floor
-    wider_lower = -2*scale if price_floor is None else price_floor
-    p1, value = scalar_maximum(objective, (lower, scale))
-    _, wide = scalar_maximum(objective, (wider_lower, 2*scale), 321)
-    np.testing.assert_allclose(value, wide, atol=1e-7)
-    actual = evaluate_policy(g, h0, alpha, beta, delta, p1, pj, p0)
-    np.testing.assert_allclose(value, mass@actual['revenue'], rtol=1e-11, atol=1e-12)
-    q = share(p1, h0)
-    derivative = float(mass@(q+alpha*q*(1-q)*(p1+delta*(rj-r0))))
-    at_floor = price_floor is not None and abs(p1-price_floor) < 1e-7
-    kkt_residual = max(derivative,0.) if at_floor else abs(derivative)
-    return dict(p1=p1, p2j=pj, p20=p0, objective=value,
-                reported_revenue=float(mass@actual['revenue']), first_order_residual=derivative,
-                kkt_residual=kkt_residual, at_price_floor=at_floor)
+    price_scale = (30 + abs(beta) + np.max(abs(g))) / abs(alpha)
+    second_price_floor = 0. if price_floor is None else price_floor
+    price_scale = max(price_scale, second_price_floor + 1.)
+
+    def purchase_probability(price, history):
+        history_shift = -g if history == 'j' else g
+        return expit(beta + alpha * price + history_shift)
+
+    def best_second_price(history):
+        def expected_revenue(price):
+            # A dot product weights each type's share by its population mass.
+            return price * float(mass @ purchase_probability(price, history))
+
+        price, _ = scalar_maximum(expected_revenue, (second_price_floor, price_scale))
+        return price
+
+    price_after_yogurt = best_second_price('j')
+    price_after_no_yogurt = best_second_price('0')
+    revenue_after_yogurt = price_after_yogurt * purchase_probability(price_after_yogurt, 'j')
+    revenue_after_no_yogurt = price_after_no_yogurt * purchase_probability(price_after_no_yogurt, '0')
+
+    def first_price_objective(price):
+        first_share = purchase_probability(price, h0)
+        # Compute expected continuation for each persistent type before averaging.
+        second_revenue = (
+            first_share * revenue_after_yogurt
+            + (1 - first_share) * revenue_after_no_yogurt
+        )
+        return float(mass @ (price * first_share + delta * second_revenue))
+
+    lower = -price_scale if price_floor is None else price_floor
+    wider_lower = -2 * price_scale if price_floor is None else price_floor
+    first_price, value = scalar_maximum(first_price_objective, (lower, price_scale))
+    # Repeat the search over a wider, denser grid as a numerical check.
+    _, wide_value = scalar_maximum(first_price_objective, (wider_lower, 2 * price_scale), 321)
+    np.testing.assert_allclose(value, wide_value, atol=1e-7)
+
+    outcomes = evaluate_policy(
+        g, h0, alpha, beta, delta, first_price, price_after_yogurt, price_after_no_yogurt,
+    )
+    reported_revenue = float(mass @ outcomes['revenue'])
+    np.testing.assert_allclose(value, reported_revenue, rtol=1e-11, atol=1e-12)
+
+    first_share = purchase_probability(first_price, h0)
+    share_derivative = alpha * first_share * (1 - first_share)
+    continuation_difference = revenue_after_yogurt - revenue_after_no_yogurt
+    derivative = float(mass @ (
+        first_share + share_derivative * (first_price + delta * continuation_difference)
+    ))
+    at_floor = price_floor is not None and abs(first_price - price_floor) < 1e-7
+    # At the floor, only an increase in price is feasible.
+    kkt_residual = max(derivative, 0.) if at_floor else abs(derivative)
+    return dict(
+        p1=first_price,
+        p2j=price_after_yogurt,
+        p20=price_after_no_yogurt,
+        objective=value,
+        reported_revenue=reported_revenue,
+        first_order_residual=derivative,
+        kkt_residual=kkt_residual,
+        at_price_floor=at_floor,
+    )
 
 
 def run(output, mean=0., sd=1.25, nodes=21, beta=2., alpha=-1., delta=1.,

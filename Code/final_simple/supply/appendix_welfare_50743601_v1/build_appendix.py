@@ -26,6 +26,11 @@ LABELS = {"j": "Initially inside", "0": "Initially outside", "both": "Both histo
 TITLES = {"consumer_surplus": "Consumer surplus", "profit": "Firm profit",
           "total_welfare": "Total welfare"}
 PARTS = ("period1", "expected_period2", "total")
+# The plain-only revision b2b4992 predates the flavor field and server_only layout.
+# The later berry-support revision changes input preparation, while the node
+# builder, utilities, policy evaluator, and welfare summary are identical.
+PLAIN_ONLY_SOURCE = "45896e615a7d7a2bed8ca3f704dd49e300e7380c5f425bca43bac3c078ac935f"
+FLAVOR_AWARE_SOURCE = "0fefb899c85d373ffb2968774623dc78be438585973d0590d7404a9064262e7a"
 
 
 class Checks:
@@ -75,26 +80,36 @@ def load_job(job, checks):
     validation = json.loads(read_text(job / "validation.json"))
     if status["status"] != "complete" or not validation["passed"]:
         raise ValueError("The saved pricing job must have completed and passed validation.")
-    if manifest["focal_flavor"] != "plain" or manifest["central_mass"] != .90:
+    source = Path(pricing.__file__).resolve()
+    source_key = str(source.relative_to(pricing.ROOT))
+    saved_hash = manifest["source_sha256"][source_key]
+    local_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+    plain_only = saved_hash == PLAIN_ONLY_SOURCE
+    flavor = manifest.get("focal_flavor", "plain" if plain_only else None)
+    if flavor != "plain" or manifest["central_mass"] != .90:
         raise ValueError("Unexpected focal flavor or retained population.")
     if manifest["learning"] or manifest["mixture_continuation"]:
         raise ValueError("Unexpected pricing setup.")
-    source = Path(pricing.__file__).resolve()
-    source_key = str(source.relative_to(pricing.ROOT))
-    if hashlib.sha256(source.read_bytes()).hexdigest() != manifest["source_sha256"][source_key]:
+    if local_hash != saved_hash and not (plain_only and local_hash == FLAVOR_AWARE_SOURCE):
         raise ValueError("Pricing module differs from the saved job's source fingerprint.")
+    checks.results["pricing source provenance"] = dict(
+        passed=True, saved_sha256=saved_hash, checkout_sha256=local_hash,
+        exact_source_match=local_hash == saved_hash,
+    )
     demand = pricing.Demand(**manifest["current_calibration"])
     if demand.q_after_yogurt != 0 or not demand.switching_to_outside or demand.alpha >= 0:
         raise ValueError("Unexpected symmetric switching calibration.")
     population = pricing.build_trimmed_empirical_population(demand, manifest["points_per_quintile"])
-    server = job / "server_only"
+    server = job if plain_only else job / "server_only"
+    policy_file = ("optimal_offered_prices.csv" if plain_only
+                   else "optimal_offered_prices_by_environment.csv")
     environment = read_csv(server / "price_environment_diagnostics.csv", usecols=[
         "environment_id", "weight", "represented_pairs", "source_pair_count",
         "baseline_period1", "baseline_period2",
         "targeted_minus_common_profit_initially_inside",
         "targeted_minus_common_profit_initially_outside",
     ]).set_index("environment_id", verify_integrity=True).sort_index()
-    policy = read_csv(server / "optimal_offered_prices_by_environment.csv").set_index(
+    policy = read_csv(server / policy_file).set_index(
         ["environment_id", "regime", "quintile", "decision"], verify_integrity=True
     )
     groups = [("common", "ALL"), *(("targeted", f"Q{q}") for q in range(1, 6))]

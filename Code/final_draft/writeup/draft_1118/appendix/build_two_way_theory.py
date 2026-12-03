@@ -92,7 +92,7 @@ def evaluate(prices, gamma, history):
         logsum(first_price, history)
         + buy * logsum(second_inside, 0)
         + (1 - buy) * logsum(second_outside, 1)
-    ) / abs(ALPHA)
+    ) / (-ALPHA)
     return np.array([surplus, profit, surplus + profit])
 
 
@@ -191,7 +191,7 @@ def build(output):
                 if negative_ticks:
                     row[0].set_ylim(max(negative_ticks), upper)
         figure.supxlabel('Switching-preference quintile')
-        figure.supylabel('Change relative to common pricing (%)')
+        figure.supylabel('Change in utility units vs. common pricing (%)')
     save(figure, output, 'information-welfare.pdf')
 
 

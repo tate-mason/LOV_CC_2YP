@@ -181,7 +181,7 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
             sums = [
                 np.logaddexp(demand.beta + demand.alpha * price
                              + (population if last == "0" else 0.),
-                             population if last == "j" else 0.) / abs(demand.alpha)
+                             population if last == "j" else 0.) / (-demand.alpha)
                 for price, last in zip(prices, (row.history, *HISTORIES))
             ]
             buy, buy_inside, buy_outside = probabilities
@@ -247,7 +247,7 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
 
 
 def write_exhibits(output, demand, *, focal_flavor="plain"):
-    from build_corrected_draft_exhibits import plot_welfare_by_initial_history, write_rows
+    from build_corrected_draft_exhibits import plot_welfare_by_initial_history, write_rows, write_welfare_percent_table
     from build_observed_discount_results import plot_gamma
 
     if demand.gamma_sd > 0:
@@ -269,13 +269,7 @@ def write_exhibits(output, demand, *, focal_flavor="plain"):
     ])
     welfare = pd.read_csv(output / "welfare_by_initial_state.csv", dtype={"history": str}).set_index("history")
     welfare.loc["both"] = pd.read_csv(output / "aggregate_welfare.csv").iloc[0]
-    labels = {"j": "Initially inside", "0": "Initially outside", "both": "Both histories"}
-    write_rows(output, "discount-summary.tex", [
-        [label] + [f"{welfare.at[history, column]:+.{places}f}" if pd.notna(welfare.at[history, column]) else "--"
-                   for metric in ("consumer_surplus", "profit", "total_welfare")
-                   for column, places in ((f"dollar_change_{metric}", 5), (f"pct_change_{metric}", 2))]
-        for history, label in labels.items()
-    ])
+    write_welfare_percent_table(welfare, output, focal_flavor=focal_flavor)
     plot_welfare_by_initial_history(welfare, output, labels=("Inside", "Outside", "Both"))
 
 

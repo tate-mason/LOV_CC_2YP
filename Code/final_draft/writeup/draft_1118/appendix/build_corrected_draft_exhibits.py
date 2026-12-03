@@ -25,6 +25,29 @@ def write_rows(output, name, rows):
     )
 
 
+def write_welfare_percent_table(history, output, *, focal_flavor="plain",
+                                label="tab:observed-discount-summary", filename="discount-summary.tex"):
+    headings = r"""Initial history & Consumer surplus & Profit & Total welfare \\"""
+    title = f"{focal_flavor.capitalize()} Yogurt Welfare Changes under Quintile-Targeted Discount Pricing"
+    lines = [
+        r"\begin{table}[htbp]", r"\centering\small", r"\caption{" + title + "}",
+        r"\label{" + label + "}", r"\begin{tabular}{lrrr}", r"\toprule",
+        headings, r"\midrule",
+    ]
+    for key, description in HISTORIES.items():
+        values = [history.at[key, f"pct_change_{metric}"] for metric in METRICS]
+        cells = [f"{value:+.2f}" + r"\%" if pd.notna(value) else "Undefined" for value in values]
+        lines.append(" & ".join([description, *cells]) + r" \\")
+    lines += [
+        r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
+        r"{\footnotesize\raggedright",
+        r"\textit{Note:} Percentage changes use utility units and the absolute common-pricing baseline.",
+        r"The pooled comparison gives equal weight to both initial histories.",
+        r"\par}", r"\end{table}",
+    ]
+    (output / filename).write_text("\n".join(lines) + "\n")
+
+
 def plot_welfare_by_initial_history(history, output, labels=("Inside", "Outside", "Pooled")):
     fig, axes = plt.subplots(1, 3, figsize=(9, 3.2), sharey=True, layout="constrained")
     for axis, metric, title in zip(axes, METRICS, ("Consumer surplus", "Revenue", "Total welfare")):
@@ -36,7 +59,7 @@ def plot_welfare_by_initial_history(history, output, labels=("Inside", "Outside"
             if pd.isna(value):
                 axis.annotate("Undefined", (index, 0), ha="center", va="bottom")
     fig.supxlabel("Initial history")
-    fig.supylabel("Change relative to common-discount pricing (%)")
+    fig.supylabel("Utility change vs. common (%)")
     save(fig, output, "welfare_by_initial_history")
 
 

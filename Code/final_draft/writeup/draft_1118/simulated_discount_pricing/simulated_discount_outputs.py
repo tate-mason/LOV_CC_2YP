@@ -170,7 +170,7 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
     plot_policy(policy, output, 'discount_percent', 'Change relative to uniform discount (%)',
                 'discount_difference_from_uniform', relative_to_common=True)
     plot_policy(policy, output, 'price', 'Offered price ($)', 'optimal_offered_prices')
-    plot_welfare(by_group, output, 'pct', 'Change relative to common-discount pricing (%)',
+    plot_welfare(by_group, output, 'pct', 'Change in utility units vs. common pricing (%)',
                  'welfare_percentage_changes')
     if not percentage_plots_only:
         plot_welfare(by_group, output, 'dollar', 'Targeted minus common-discount pricing ($ per consumer)',

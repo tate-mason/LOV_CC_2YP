@@ -1,0 +1,728 @@
+{
+  "job_id": 50743601,
+  "passed": true,
+  "absolute_tolerance": 1e-08,
+  "table5": "discount-summary.tex",
+  "environments": 88,
+  "nodes_per_quintile": 25,
+  "negative_surplus_counts_across_evaluations": {
+    "common": {
+      "conditional_inside": 14080,
+      "conditional_outside": 0,
+      "expected": 9856
+    },
+    "targeted": {
+      "conditional_inside": 13728,
+      "conditional_outside": 0,
+      "expected": 10472
+    }
+  },
+  "checks": {
+    "pricing source provenance": {
+      "passed": true,
+      "saved_sha256": "45896e615a7d7a2bed8ca3f704dd49e300e7380c5f425bca43bac3c078ac935f",
+      "checkout_sha256": "0fefb899c85d373ffb2968774623dc78be438585973d0590d7404a9064262e7a",
+      "exact_source_match": false
+    },
+    "policy environment weights": {
+      "passed": true,
+      "comparisons": 2112,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "saved baseline prices in both regimes": {
+      "passed": true,
+      "comparisons": 2112,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "environment weights from represented pair counts": {
+      "passed": true,
+      "comparisons": 88,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "environment weights sum to one": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "population quintile masses": {
+      "passed": true,
+      "comparisons": 5,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "population node count by quintile": {
+      "passed": true,
+      "comparisons": 5,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "period reconstruction vs original evaluator: consumer_surplus": {
+      "passed": true,
+      "comparisons": 1760,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 4.440892098500626e-16
+    },
+    "period reconstruction vs original evaluator: profit": {
+      "passed": true,
+      "comparisons": 1760,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    "period reconstruction vs original evaluator: total_welfare": {
+      "passed": true,
+      "comparisons": 1760,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 3.3306690738754696e-16
+    },
+    "outside Q1 continuation identity at every node": {
+      "passed": true,
+      "comparisons": 2200,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.204170427930421e-18
+    },
+    "negative continuation surplus vs symmetric utility logsum": {
+      "passed": true,
+      "comparisons": 48136,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "continuation surplus sign mismatches": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "welfare_by_quintile: common_consumer_surplus": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 3.469446951953614e-18
+    },
+    "welfare_by_quintile: common_profit": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.3877787807814457e-17
+    },
+    "welfare_by_quintile: common_revenue": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.3877787807814457e-17
+    },
+    "welfare_by_quintile: common_total_welfare": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "welfare_by_quintile: dollar_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "welfare_by_quintile: dollar_change_profit": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "welfare_by_quintile: dollar_change_revenue": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "welfare_by_quintile: dollar_change_total_welfare": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.6653345369377348e-16
+    },
+    "welfare_by_quintile: pct_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 4.973799150320701e-14
+    },
+    "welfare_by_quintile: pct_change_profit": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 4.263256414560601e-14
+    },
+    "welfare_by_quintile: pct_change_revenue": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 4.263256414560601e-14
+    },
+    "welfare_by_quintile: pct_change_total_welfare": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 3.6415315207705135e-14
+    },
+    "welfare_by_quintile: targeted_consumer_surplus": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "welfare_by_quintile: targeted_profit": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "welfare_by_quintile: targeted_revenue": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "welfare_by_quintile: targeted_total_welfare": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "welfare_by_quintile: common CS plus profit": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "welfare_by_quintile: targeted CS plus profit": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "welfare_by_initial_state: common_consumer_surplus": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: common_profit": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "welfare_by_initial_state: common_revenue": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "welfare_by_initial_state: common_total_welfare": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 8.673617379884035e-18
+    },
+    "welfare_by_initial_state: dollar_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "welfare_by_initial_state: dollar_change_profit": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: dollar_change_revenue": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: dollar_change_total_welfare": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: pct_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    "welfare_by_initial_state: pct_change_profit": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.4210854715202004e-14
+    },
+    "welfare_by_initial_state: pct_change_revenue": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.4210854715202004e-14
+    },
+    "welfare_by_initial_state: pct_change_total_welfare": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 4.440892098500626e-14
+    },
+    "welfare_by_initial_state: targeted_consumer_surplus": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: targeted_profit": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: targeted_revenue": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: targeted_total_welfare": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "welfare_by_initial_state: common CS plus profit": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 3.122502256758253e-17
+    },
+    "welfare_by_initial_state: targeted CS plus profit": {
+      "passed": true,
+      "comparisons": 2,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "aggregate_welfare: common_revenue": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "aggregate_welfare: common_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "aggregate_welfare: common_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 6.938893903907228e-18
+    },
+    "aggregate_welfare: common_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: targeted_revenue": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "aggregate_welfare: targeted_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "aggregate_welfare: targeted_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: targeted_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: dollar_change_revenue": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: pct_change_revenue": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 4.440892098500626e-16
+    },
+    "aggregate_welfare: dollar_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: pct_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 4.440892098500626e-16
+    },
+    "aggregate_welfare: dollar_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 6.938893903907228e-18
+    },
+    "aggregate_welfare: pct_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.509903313490213e-14
+    },
+    "aggregate_welfare: dollar_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: pct_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: common CS plus profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "aggregate_welfare: targeted CS plus profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "saved per-environment profit change: inside": {
+      "passed": true,
+      "comparisons": 88,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "saved per-environment profit change: outside": {
+      "passed": true,
+      "comparisons": 88,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "appendix period totals: common": {
+      "passed": true,
+      "comparisons": 20,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "appendix period totals: targeted": {
+      "passed": true,
+      "comparisons": 20,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    "appendix period totals: delta": {
+      "passed": true,
+      "comparisons": 20,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 3.191891195797325e-16
+    },
+    "appendix consumer_surplus common vs welfare summary": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "appendix consumer_surplus targeted vs welfare summary": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "appendix consumer_surplus change vs welfare summary": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    "appendix profit common vs welfare summary": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "appendix profit targeted vs welfare summary": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 5.551115123125783e-17
+    },
+    "appendix profit change vs welfare summary": {
+      "passed": true,
+      "comparisons": 10,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    "outside Q1 aggregate continuation attribution": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "outside Q1 continuation vs period table: common": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "outside Q1 continuation vs period table: targeted": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "outside Q1 continuation vs period table: delta": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 0.0
+    },
+    "pooled quintile contributions sum to total": {
+      "passed": true,
+      "comparisons": 3,
+      "failures": 0,
+      "tolerance": 1e-08,
+      "max_abs_error": 3.686287386450715e-17
+    },
+    "Table 5 displayed j: dollar_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed j: pct_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed j: dollar_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed j: pct_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed j: dollar_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed j: pct_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed 0: dollar_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed 0: pct_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed 0: dollar_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed 0: pct_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed 0: dollar_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed 0: pct_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed both: dollar_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed both: pct_change_consumer_surplus": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed both: dollar_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed both: pct_change_profit": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed both: dollar_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    },
+    "Table 5 displayed both: pct_change_total_welfare": {
+      "passed": true,
+      "comparisons": 1,
+      "failures": 0,
+      "tolerance": 0,
+      "max_abs_error": 0.0
+    }
+  }
+}

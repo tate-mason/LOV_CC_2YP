@@ -108,6 +108,61 @@ def save(figure, output, name):
     plt.close(figure)
 
 
+def write_welfare_tables(output, informed, baseline):
+    header = [
+        r'\begin{table}[htbp]',
+        r'\centering\small',
+    ]
+    note = (
+        r'\textit{Note.} Percentage changes are relative to fixed-belief common pricing '
+        r'over two periods and use the absolute value of that baseline as the denominator. '
+    )
+    for by_quintile in (False, True):
+        if by_quintile:
+            title = 'Theoretical Welfare Changes by Switching-Preference Quintile'
+            label = 'theory-welfare-quintiles'
+            row_header = 'Quintile'
+            table_note = note + r'Each quintile represents one of the five illustrative switching types.'
+        else:
+            title = 'Theoretical Welfare Changes under Type-Targeted Pricing'
+            label = 'theory-welfare-summary'
+            row_header = 'Initial history'
+            table_note = note + r'Aggregates give equal weight to the five types. The pooled comparison gives equal weight to both initial histories.'
+        lines = [
+            *header, rf'\caption{{{title}}}', rf'\label{{tab:{label}}}',
+            r'\begin{tabular}{lrrr}', r'\toprule',
+            row_header + r' & Consumer surplus (\%) & Profit (\%) & Total welfare (\%) \\',
+            r'\midrule',
+        ]
+        rows = []
+        for history, name in enumerate(HISTORY_NAMES):
+            if by_quintile:
+                rows.append((rf'\multicolumn{{4}}{{l}}{{\textit{{Initially {name.lower()}}}}} \\', None, None))
+                rows.extend(
+                    (f'Q{index}', new, old)
+                    for index, (new, old) in enumerate(zip(informed[history], baseline[history]), 1)
+                )
+                if history == 0:
+                    rows.append((r'\addlinespace', None, None))
+            else:
+                rows.append((f'Initially {name.lower()}', informed[history].mean(0), baseline[history].mean(0)))
+        if not by_quintile:
+            rows.append(('Both histories', informed.mean((0, 1)), baseline.mean((0, 1))))
+        for label_text, new, old in rows:
+            if new is None:
+                lines.append(label_text)
+                continue
+            cells = [label_text]
+            for percent in percentage_change(new, old):
+                cells.append(f'{percent:+,.2f}' if np.isfinite(percent) else 'Undefined')
+            lines.append(' & '.join(cells) + r' \\')
+        lines.extend([
+            r'\bottomrule', r'\end{tabular}', r'\par\smallskip', r'{\footnotesize\raggedright',
+            table_note, r'\par}', r'\end{table}',
+        ])
+        (output / f'{label}.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
 def build(output):
     output.mkdir(parents=True, exist_ok=False)
     gamma = np.linspace(-3, 3, 601)
@@ -118,7 +173,7 @@ def build(output):
     for period, axis in enumerate(axes):
         for history, name in enumerate(HISTORY_NAMES):
             axis.plot(gamma, prices[:, 2 * period + history], label=name)
-        axis.set(title=f'Period {period + 1}', xlabel=r'Switching utility $\gamma$')
+        axis.set(title=f'Period {period + 1}', xticks=[0])
         axis.legend(frameon=False)
     axes[0].set_ylabel('Optimal price ($)')
     save(figure, output, 'known-type-prices.pdf')
@@ -128,8 +183,7 @@ def build(output):
         for first_choice, name in enumerate(HISTORY_NAMES):
             ratio = prices[:, initial] / prices[:, 2 + first_choice]
             axis.plot(gamma, ratio, label=f'First choice: {name.lower()}')
-        axis.axhline(1, color='.55', lw=.8)
-        axis.set(title=f'Initially {HISTORY_NAMES[initial].lower()}', xlabel=r'Switching utility $\gamma$')
+        axis.set(title=f'Initially {HISTORY_NAMES[initial].lower()}', xticks=[0])
         axis.legend(frameon=False)
     axes[0].set_ylabel('First price / second price')
     save(figure, output, 'known-type-price-ratios.pdf')
@@ -146,8 +200,7 @@ def build(output):
                 path_profit += prices[:, initial]
             change = percentage_change(path_profit, path_profit[len(gamma) // 2])
             axis.plot(gamma, change, label=f'First choice: {name.lower()}')
-        axis.axhline(0, color='.55', lw=.8)
-        axis.set(title=f'Initially {HISTORY_NAMES[initial].lower()}', xlabel=r'Switching utility $\gamma$')
+        axis.set(title=f'Initially {HISTORY_NAMES[initial].lower()}', xticks=[0])
         axis.legend(frameon=False)
     axes[0].set_ylabel(r'Profit change vs. same path at $\gamma=0$ (%)')
     save(figure, output, 'known-type-path-profit.pdf')
@@ -166,21 +219,26 @@ def build(output):
     figure.supylabel('Optimal price ($)')
     save(figure, output, 'information-prices.pdf')
 
+    baseline = np.array([
+        [evaluate(common, value, initial) for value in TYPES] for initial in HISTORIES
+    ])
+    informed = np.array([
+        [evaluate(policy, value, initial) for policy, value in zip(known, TYPES)]
+        for initial in HISTORIES
+    ])
+    changes = percentage_change(informed, baseline)
+    write_welfare_tables(output, informed, baseline)
+
     with plt.rc_context({'axes.unicode_minus': False}):
         figure, axes = plt.subplots(
             2, 3, figsize=(10, 5.2), sharex=True, sharey='row', layout='constrained',
         )
         for initial, row in enumerate(axes):
             state = HISTORY_NAMES[initial].lower()
-            baseline = np.array([evaluate(common, value, initial) for value in TYPES])
-            informed = np.array([
-                evaluate(policy, value, initial) for policy, value in zip(known, TYPES)
-            ])
-            changes = percentage_change(informed, baseline)
             for column, (axis, measure) in enumerate(zip(
                 row, ('Consumer surplus', 'Profit', 'Total welfare'),
             )):
-                axis.bar(['Q1', 'Q2', 'Q3', 'Q4', 'Q5'], changes[:, column], color='#31586f')
+                axis.bar(['Q1', 'Q2', 'Q3', 'Q4', 'Q5'], changes[initial, :, column], color='#31586f')
                 axis.axhline(0, color='0.4', linewidth=0.8)
                 axis.set_title(f'{measure}\\nInitially {state}', fontsize=10)
             row[0].yaxis.set_major_locator(MaxNLocator(nbins=7))

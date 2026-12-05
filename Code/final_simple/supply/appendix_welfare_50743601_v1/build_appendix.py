@@ -369,7 +369,7 @@ def dollars(value, *, change=False):
 
 
 NOTE = (
-    r"Plain-yogurt pricing over two modeled shopping periods (Sapelo job 50743601). "
+    r"Plain-yogurt pricing over two modeled shopping periods. "
     r"Inside denotes a previous plain-yogurt purchase and outside denotes no previous "
     r"inside purchase. Both policies condition on history, and targeted pricing also "
     r"conditions on switching quintile. Dollar amounts are per modeled consumer. "

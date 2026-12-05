@@ -23,7 +23,7 @@ def write_table(output, name, rows, note, *, title=None):
     filename = name + '.tex'
     template = (templates / filename).read_text()
     titles = {
-        'demand-estimates': 'Random-Coefficient Demand Estimates with Price Control',
+        'demand-estimates': 'Random-Coefficient Demand Estimates',
         'implied_wtp': 'Implied Willingness to Pay from Controlled Demand Estimates',
     }
     caption_start = template.index(r'\caption{') + len(r'\caption{')

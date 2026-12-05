@@ -127,7 +127,8 @@ def aggregate_policy(policy):
 
 
 def write_results(output, menus, counts, exact, environments, method, policy, welfare,
-                  diagnostics, demand, controlled, args, *, percentage_plots_only=False, focal_flavor="plain"):
+                  diagnostics, demand, controlled, args, *, percentage_plots_only=False,
+                  focal_flavor="plain", report_offered_prices=True):
     server_only = output / 'server_only'
     server_only.mkdir(mode=0o700, exist_ok=True)
     baseline_output = output if focal_flavor == 'plain' else server_only
@@ -148,14 +149,16 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
     environment_report = environment_report.merge(profit, on='environment_id', validate='one_to_one')
     environment_report.to_csv(server_only / 'price_environment_diagnostics.csv', index=False)
     policy.drop(columns='price').to_csv(server_only / 'optimal_discounts_by_environment.csv', index=False)
-    policy.drop(columns='discount_percent').rename(columns={'price': 'offered_price'}).to_csv(
-        server_only / 'optimal_offered_prices_by_environment.csv', index=False)
+    if report_offered_prices:
+        policy.drop(columns='discount_percent').rename(columns={'price': 'offered_price'}).to_csv(
+            server_only / 'optimal_offered_prices_by_environment.csv', index=False)
     diagnostics.to_csv(server_only / 'optimization_diagnostics.csv', index=False)
 
     summary = aggregate_policy(policy)
     summary.drop(columns='price').to_csv(output / 'optimal_discounts_by_quintile.csv', index=False)
-    summary.drop(columns='discount_percent').rename(columns={'price': 'offered_price'}).to_csv(
-        output / 'optimal_offered_prices.csv', index=False)
+    if report_offered_prices:
+        summary.drop(columns='discount_percent').rename(columns={'price': 'offered_price'}).to_csv(
+            output / 'optimal_offered_prices.csv', index=False)
     by_group = welfare_summary(welfare, ['history', 'quintile'])
     by_history = welfare_summary(welfare, ['history'])
     aggregate = welfare_summary(welfare, [])
@@ -169,7 +172,8 @@ def write_results(output, menus, counts, exact, environments, method, policy, we
     plot_policy(policy, output, 'discount_percent', 'Discount from observed baseline (%)', 'optimal_discounts')
     plot_policy(policy, output, 'discount_percent', 'Change relative to uniform discount (%)',
                 'discount_difference_from_uniform', relative_to_common=True)
-    plot_policy(policy, output, 'price', 'Offered price ($)', 'optimal_offered_prices')
+    if report_offered_prices:
+        plot_policy(policy, output, 'price', 'Offered price ($)', 'optimal_offered_prices')
     plot_welfare(by_group, output, 'pct', 'Change in utility units vs. common pricing (%)',
                  'welfare_percentage_changes')
     if not percentage_plots_only:

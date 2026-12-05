@@ -1,232 +1,162 @@
+% Appendix A: rewritten exposition; retains mathematical derivations.
+% Intended for \input{appendix/supply_derivations} in mason_draft(7).tex.
 \section{Supply-Side Derivations}
 \label{app:supply}
 
-\subsection{Demand identities}
-The initial history is $h_0$, and the first-period choice $h_1$ becomes
-the history entering period two. For a consumer of type $\gamma$, the
-inside purchase probability after history $h$ is
+\subsection{Demand Identities}
+The consumer enters the first period with history $h_0$. Their first-period choice $h_1$ determines the history entering period two. For a consumer with switching preference $\gamma$, the probability of purchasing the inside good is
 \begin{equation}
- s_t(h)=\frac{\exp[\beta+\alpha p_t(h)+\gamma q(h)]}
- {1+\exp[\beta+\alpha p_t(h)+\gamma q(h)]},
- \qquad q(j)=-1,\quad q(0)=1.
+ s_t(h)=\frac{\exp[\beta+\alpha p_t(h)+\gamma d(h)]}{1+\exp[\beta+\alpha p_t(h)+\gamma d(h)]},\qquad d(j)=-1,\quad d(0)=1.
 \end{equation}
-Differentiating the logit share gives
+Differentiating with respect to price and switching preferences gives
 \begin{align}
- \frac{\partial s_t(h)}{\partial p_t(h)}
- &=\alpha s_t(h)[1-s_t(h)],\\
- \left.\frac{\partial s_t(h)}{\partial\gamma}\right|_{p_t(h)}
- &=q(h)s_t(h)[1-s_t(h)],\\
- \frac{d s_t^*(h)}{d\gamma}
- &=s_t^*(h)[1-s_t^*(h)]
-   \left[q(h)+\alpha\frac{d p_t^*(h)}{d\gamma}\right].
+ \frac{\partial s_t(h)}{\partial p_t(h)}&=\alpha s_t(h)[1-s_t(h)],\\
+ \left.\frac{\partial s_t(h)}{\partial\gamma}\right|_{p_t(h)}&=d(h)s_t(h)[1-s_t(h)].
 \end{align}
-The partial derivative holds the price fixed, whereas the total derivative
-also includes the response of the optimal price.
+These derivatives hold price fixed. When the firm observes switching type, however, its optimal price also responds to $\gamma$. The total derivative is therefore
+\begin{equation}
+ \frac{ds_t^*(h)}{d\gamma}=s_t^*(h)[1-s_t^*(h)]\left[d(h)+\alpha\frac{dp_t^*(h)}{d\gamma}\right].
+\end{equation}
+This accounts for both the direct demand effect of switching preferences and the firm's price response.
 
-\subsection{Backward induction}
-The terminal problem and its interior first-order condition are
-\begin{align}
- \pi_2^*(h_1)&=\max_{p_2(h_1)\geq0}[p_2(h_1)-c]s_2(h_1),\\
- 0&=s_2^*(h_1)+\alpha s_2^*(h_1)[1-s_2^*(h_1)][p_2^*(h_1)-c].
-\end{align}
-Dividing by $s_2^*(h_1)>0$ and solving for the price gives
+\subsection{Backward Induction}
+I solve the firm's problem through backward induction. Given history $h_1$, the terminal problem is
+\begin{equation}
+ \pi_2^*(h_1)=\max_{p_2(h_1)\ge0}[p_2(h_1)-c]s_2(h_1).
+\end{equation}
+The first-order condition for an interior price is
+\begin{equation}
+ 0=s_2^*(h_1)+\alpha s_2^*(h_1)[1-s_2^*(h_1)][p_2^*(h_1)-c].
+\end{equation}
+Dividing by the purchase probability and rearranging gives
 \begin{equation}
  p_2^*(h_1)-c=-\frac{1}{\alpha[1-s_2^*(h_1)]}.
 \end{equation}
-Multiplying by $s_2^*(h_1)$ gives terminal profit:
+Substituting into the terminal profit function yields
 \begin{equation}
  \pi_2^*(h_1)=-\frac{s_2^*(h_1)}{\alpha[1-s_2^*(h_1)]}.
 \end{equation}
-The two periods receive equal weight. Collecting the terms multiplied by
-the first-period purchase probability gives
+In the first period, the firm accounts for current profit and the two possible continuation states. Both periods receive equal weight. Rearranging the objective,
 \begin{align}
- \Pi(p_1(h_0);h_0)
- &=s_1(h_0)[p_1(h_0)-c]+s_1(h_0)\pi_2^*(j)
-       +[1-s_1(h_0)]\pi_2^*(0)\\
+ \Pi(p_1(h_0);h_0)&=s_1(h_0)[p_1(h_0)-c]+s_1(h_0)\pi_2^*(j)+[1-s_1(h_0)]\pi_2^*(0)\\
  &=\pi_2^*(0)+s_1(h_0)[p_1(h_0)-c+\pi_2^*(j)-\pi_2^*(0)].
 \end{align}
-Differentiating with respect to the first-period price, then evaluating at
-an interior optimum, yields
+Differentiating with respect to the first-period price gives
+\begin{equation}
+ 0=s_1^*(h_0)+\alpha s_1^*(h_0)[1-s_1^*(h_0)]\left[p_1^*(h_0)-c+\pi_2^*(j)-\pi_2^*(0)\right].
+\end{equation}
+The optimal first-period price is
+\begin{equation}
+ p_1^*(h_0)=c-\frac{1}{\alpha[1-s_1^*(h_0)]}-[\pi_2^*(j)-\pi_2^*(0)].
+\end{equation}
+The final term is the difference in continuation profits. When the inside state is more profitable, the firm has an incentive to lower the first-period price to induce an inside purchase. The opposite holds when the outside state is more profitable.
+
+Substituting the pricing condition into total profit gives
 \begin{align}
- 0 &= s_1^*(h_0) \notag\\
-  &\quad+\alpha s_1^*(h_0)[1-s_1^*(h_0)]
-       [p_1^*(h_0)-c+\pi_2^*(j)-\pi_2^*(0)],\\
- p_1^*(h_0)&=c-\frac{1}{\alpha[1-s_1^*(h_0)]}
-                 -[\pi_2^*(j)-\pi_2^*(0)].
-\end{align}
-The price adds the current logit markup to marginal cost and subtracts the
-continuation-profit gain from a first-period purchase. Substitution gives
-\begin{align}
- \Pi^*(h_0)
- &=\pi_2^*(0)+s_1^*(h_0)[p_1^*(h_0)-c+\pi_2^*(j)-\pi_2^*(0)]\\
+ \Pi^*(h_0)&=\pi_2^*(0)+s_1^*(h_0)[p_1^*(h_0)-c+\pi_2^*(j)-\pi_2^*(0)]\\
  &=\pi_2^*(0)-\frac{s_1^*(h_0)}{\alpha[1-s_1^*(h_0)]}.
 \end{align}
+These conditions apply to interior solutions. Prices cannot be negative, so the constraint may bind at zero. When the right derivative of profit at zero is nonpositive, the firm chooses zero rather than an interior price. In these cases, I evaluate profits from the original objective. The comparative statics below concern interior solutions.
 
-At zero price the right derivative of the objective must be nonpositive.
-To check the constrained optimum, divide each price derivative by its
-positive purchase probability. In period two the resulting expression is
-$1+\alpha[1-s_2(h_1)][p_2(h_1)-c]$. In period one it is
-$1+\alpha[1-s_1(h_0)][p_1(h_0)-c+\pi_2^*(j)-\pi_2^*(0)]$.
-Each expression is positive while its final bracket is nonpositive. Once
-the bracket is positive, both the bracket and the probability of purchasing
-outside increase with price, so the expression strictly decreases. If the
-right derivative at zero is nonpositive, the optimum is zero. Otherwise the
-interior first-order condition selects the optimum. At a binding zero price
-compute profit from the original objective. The smooth derivative
-calculations below are for interior optima.
-
-\subsection{Comparative statics in switching preferences}
-
-To derive equation~\ref{eq:p2-gamma}, start with the period-two pricing
-condition and differentiate with respect to $\gamma$:
-\begin{align*}
- \frac{dp_2^*(h_1)}{d\gamma}
- &= -\frac{1}{\alpha[1-s_2^*(h_1)]^2}
-       \frac{ds_2^*(h_1)}{d\gamma},\\
- \frac{ds_2^*(h_1)}{d\gamma}
- &= s_2^*(h_1)[1-s_2^*(h_1)]
-      \left[q(h_1)+\alpha\frac{dp_2^*(h_1)}{d\gamma}\right].
-\end{align*}
-Substitute the second equation into the first and multiply through by
-$1-s_2^*(h_1)$:
-\begin{align*}
- [1-s_2^*(h_1)]\frac{dp_2^*(h_1)}{d\gamma}
- &= -\frac{q(h_1)s_2^*(h_1)}{\alpha}
-       -s_2^*(h_1)\frac{dp_2^*(h_1)}{d\gamma},\\
- \frac{dp_2^*(h_1)}{d\gamma}
- &= -\frac{q(h_1)s_2^*(h_1)}{\alpha}.
-\end{align*}
-
-At the optimum, the marginal effect of the price on profit is zero.
-The envelope theorem gives the change in profit from the change in demand
-at the optimal price:
-\begin{align*}
- \frac{d\pi_2^*(h_1)}{d\gamma}
- &= [p_2^*(h_1)-c]\,
-       q(h_1)s_2^*(h_1)[1-s_2^*(h_1)]\\
- &= -\frac{q(h_1)s_2^*(h_1)}{\alpha}.
-\end{align*}
-The second line substitutes the period-two markup. Since $q(j)=-1$ and
-$q(0)=1$, the difference in continuation profits responds as follows:
-\begin{align*}
- \frac{d[\pi_2^*(j)-\pi_2^*(0)]}{d\gamma}
- &= \frac{d\pi_2^*(j)}{d\gamma}-\frac{d\pi_2^*(0)}{d\gamma}\\
- &= \frac{s_2^*(j)+s_2^*(0)}{\alpha}.
-\end{align*}
-
-The period-one pricing condition has both the current markup and the
-difference in continuation profits. Differentiating both terms gives
-\begin{align*}
- \frac{dp_1^*(h_0)}{d\gamma}
- &= -\frac{1}{\alpha[1-s_1^*(h_0)]^2}
-          \frac{ds_1^*(h_0)}{d\gamma}
-       -\frac{s_2^*(j)+s_2^*(0)}{\alpha}.
-\end{align*}
-The total change in the period-one share is
-\begin{align*}
- \frac{ds_1^*(h_0)}{d\gamma}
- &= s_1^*(h_0)[1-s_1^*(h_0)]
-     \left[q(h_0)+\alpha\frac{dp_1^*(h_0)}{d\gamma}\right].
-\end{align*}
-Substitute the share derivative and multiply through by $1-s_1^*(h_0)$:
-\begin{align*}
- [1-s_1^*(h_0)]\frac{dp_1^*(h_0)}{d\gamma}
- &= -\frac{q(h_0)s_1^*(h_0)}{\alpha}
-       -s_1^*(h_0)\frac{dp_1^*(h_0)}{d\gamma}\\
- &\quad-\frac{[1-s_1^*(h_0)][s_2^*(j)+s_2^*(0)]}{\alpha}.
-\end{align*}
-Moving the second term on the right to the left gives equation~\ref{eq:p1-gamma}:
-\begin{align*}
- \frac{dp_1^*(h_0)}{d\gamma}
- &= -\frac{q(h_0)s_1^*(h_0)+(1-s_1^*(h_0))[s_2^*(j)+s_2^*(0)]}{\alpha}.
-\end{align*}
-
-The envelope theorem also applies in period one. Holding the period-one
-price at its optimum, $\gamma$ changes both the probability of entering
-each period-two history and the profit earned in that history:
-\begin{align*}
- \frac{d\Pi^*(h_0)}{d\gamma}
- &= q(h_0)s_1^*(h_0)[1-s_1^*(h_0)]
-     [p_1^*(h_0)-c+\pi_2^*(j)-\pi_2^*(0)]\\
- &\quad+s_1^*(h_0)\frac{d\pi_2^*(j)}{d\gamma}
-         +[1-s_1^*(h_0)]\frac{d\pi_2^*(0)}{d\gamma}.
-\end{align*}
-The period-one pricing condition replaces the bracket on the first line
-with $-1/(\alpha[1-s_1^*(h_0)])$. Substituting the terminal profit
-derivatives then gives equation~\ref{eq:pi-gamma}:
-\begin{align*}
- \frac{d\Pi^*(h_0)}{d\gamma}
- &= -\frac{q(h_0)s_1^*(h_0)}{\alpha}
-       +s_1^*(h_0)\frac{s_2^*(j)}{\alpha}
-       -[1-s_1^*(h_0)]\frac{s_2^*(0)}{\alpha}\\
- &= \frac{-q(h_0)s_1^*(h_0)
-       +[s_1^*(h_0)s_2^*(j)-(1-s_1^*(h_0))s_2^*(0)]}{\alpha}.
-\end{align*}
-In the realized-path figure, the first choice is already given. Conditional
-expected profit is $p_1^*(h_0)-c+\pi_2^*(j)$ following a purchase and
-$\pi_2^*(0)$ following an outside choice.
-
-For each purchase path $(h_0,h_1)$ with $p_2^*(h_1)>0$, apply the quotient
-rule to $R(h_0,h_1)=p_1^*(h_0)/p_2^*(h_1)$:
-\begin{align*}
- \frac{dR(h_0,h_1)}{d\gamma}
- &= \frac{p_2^*(h_1)\dfrac{dp_1^*(h_0)}{d\gamma}
-          -p_1^*(h_0)\dfrac{dp_2^*(h_1)}{d\gamma}}
-         {[p_2^*(h_1)]^2}.
-\end{align*}
-
-\subsection{Fixed-belief mixture-price conditions}
-Write $s_{rt}(h)$ for the period-$t$ purchase probability of type $r$ at the
-common price following history $h$. With fixed population weights $\mu_r$,
-terminal profit and its interior first-order condition are
+\subsection{Comparative Statics in Switching Preferences}
+I begin with the second-period pricing condition. Differentiating with respect to $\gamma$ gives
 \begin{align}
- \pi_2(h_1;\mu)&=\max_{p_2(h_1)\geq0}
-       [p_2(h_1)-c]\sum_r\mu_r s_{r2}(h_1),\\
- 0&=\sum_r\mu_r s_{r2}(h_1)
-       +[p_2(h_1)-c]\alpha
-        \sum_r\mu_r s_{r2}(h_1)[1-s_{r2}(h_1)].
+ \frac{dp_2^*(h_1)}{d\gamma}&=-\frac{1}{\alpha[1-s_2^*(h_1)]^2}\frac{ds_2^*(h_1)}{d\gamma},\\
+ \frac{ds_2^*(h_1)}{d\gamma}&=s_2^*(h_1)[1-s_2^*(h_1)]\left[d(h_1)+\alpha\frac{dp_2^*(h_1)}{d\gamma}\right].
 \end{align}
-In period one, rearranging the sum over both continuation states gives
-\begin{align}
- \Pi^{\mathrm{fixed}}(h_0,\mu)
- &=\max_{p_1(h_0)\geq0}\Big\{\pi_2(0;\mu)\notag\\
- &\qquad+\sum_r\mu_r s_{r1}(h_0)
-       [p_1(h_0)-c+\pi_2(j;\mu)-\pi_2(0;\mu)]\Big\}.
-\end{align}
-Differentiating the bracketed objective gives the interior condition
-\begin{align}
- 0&=\sum_r\mu_r s_{r1}(h_0)\notag\\
-  &\quad+\alpha\sum_r\mu_r s_{r1}(h_0)[1-s_{r1}(h_0)]
-       [p_1(h_0)-c+\pi_2(j;\mu)-\pi_2(0;\mu)].
-\end{align}
-At zero price use the right-derivative condition and compare feasible
-candidate values. The same weights enter both terminal states and period one.
-The common-price condition evaluates every type's demand and slope at a
-single price, so averaging individually optimal prices generally does not
-solve it.
-
-\subsection{Welfare accounting}
-The expected maximum of the two logit utilities is the logsum plus the
-common extreme-value location constant. Normalizing relative to availability
-of the outside option alone cancels the constant. Dividing by the marginal
-utility of income, $-\alpha$, gives
-\begin{align}
- CS_t(h;\gamma)
- &=\frac{\log\!\left[1+\exp\!\left(\beta+\alpha p_t(h)+\gamma q(h)\right)\right]}
-         {-\alpha},\\
- CS(h_0;\gamma)&=CS_1(h_0;\gamma)+s_1(h_0)CS_2(j;\gamma)
-                          +[1-s_1(h_0)]CS_2(0;\gamma).
-\end{align}
-Total welfare adds expected profit to consumer surplus. Revenue equals
-profit at $c=0$. The logsum uses the price. Expected expenditure
-weights payment by purchase probability and the probability of reaching
-each history. When reporting welfare over types, compute each type's
-transition probabilities and outcomes under its assigned policy and average
-with the stated evaluation weights. The fixed-belief solver uses the same
-mixture weights for each pricing state. Welfare percentage changes are
+Substituting the second expression into the first and multiplying by $1-s_2^*(h_1)$,
 \begin{equation}
- 100\times\frac{\text{welfare under informed pricing}
-                    -\text{welfare under common pricing}}
-                   {|\text{welfare under common pricing}|}.
+ [1-s_2^*(h_1)]\frac{dp_2^*(h_1)}{d\gamma}=-\frac{d(h_1)s_2^*(h_1)}{\alpha}-s_2^*(h_1)\frac{dp_2^*(h_1)}{d\gamma}.
 \end{equation}
-A zero baseline leaves the percentage undefined.
+Collecting the price derivatives yields
+\begin{equation}
+ \frac{dp_2^*(h_1)}{d\gamma}=-\frac{d(h_1)s_2^*(h_1)}{\alpha}.
+\end{equation}
+At the optimal price, the envelope theorem allows me to hold price fixed when differentiating terminal profit:
+\begin{align}
+ \frac{d\pi_2^*(h_1)}{d\gamma}&=[p_2^*(h_1)-c]d(h_1)s_2^*(h_1)[1-s_2^*(h_1)]\\
+ &=-\frac{d(h_1)s_2^*(h_1)}{\alpha}.
+\end{align}
+The difference in continuation profits is $\Delta\pi_2^*=\pi_2^*(j)-\pi_2^*(0)$. Since $d(j)=-1$ and $d(0)=1$,
+\begin{equation}
+ \frac{d\Delta\pi_2^*}{d\gamma}=\frac{d\pi_2^*(j)}{d\gamma}-\frac{d\pi_2^*(0)}{d\gamma}=\frac{s_2^*(j)+s_2^*(0)}{\alpha}.
+\end{equation}
+I use this result to derive the first-period pricing response. Differentiating the first-period condition gives
+\begin{equation}
+ \frac{dp_1^*(h_0)}{d\gamma}=-\frac{1}{\alpha[1-s_1^*(h_0)]^2}\frac{ds_1^*(h_0)}{d\gamma}-\frac{s_2^*(j)+s_2^*(0)}{\alpha}.
+\end{equation}
+The total derivative of the first-period share is
+\begin{equation}
+ \frac{ds_1^*(h_0)}{d\gamma}=s_1^*(h_0)[1-s_1^*(h_0)]\left[d(h_0)+\alpha\frac{dp_1^*(h_0)}{d\gamma}\right].
+\end{equation}
+Substituting this expression and multiplying through by $1-s_1^*(h_0)$ gives
+\begin{align}
+ [1-s_1^*(h_0)]\frac{dp_1^*(h_0)}{d\gamma}&=-\frac{d(h_0)s_1^*(h_0)}{\alpha}-s_1^*(h_0)\frac{dp_1^*(h_0)}{d\gamma}\\
+ &\quad-\frac{[1-s_1^*(h_0)][s_2^*(j)+s_2^*(0)]}{\alpha}.
+\end{align}
+Collecting terms gives
+\begin{equation}
+ \boxed{\frac{dp_1^*(h_0)}{d\gamma}=-\frac{d(h_0)s_1^*(h_0)+[1-s_1^*(h_0)][s_2^*(j)+s_2^*(0)]}{\alpha}}.
+\end{equation}
+The first term captures the direct effect of switching preferences on current demand. The second accounts for changes in continuation profit. These effects may work in opposite directions for an initially inside consumer.
+
+I next derive the change in total expected profit. Applying the envelope theorem to the first-period objective,
+\begin{align}
+ \frac{d\Pi^*(h_0)}{d\gamma}&=d(h_0)s_1^*(h_0)[1-s_1^*(h_0)]\left[p_1^*(h_0)-c+\pi_2^*(j)-\pi_2^*(0)\right]\\
+ &\quad+s_1^*(h_0)\frac{d\pi_2^*(j)}{d\gamma}+[1-s_1^*(h_0)]\frac{d\pi_2^*(0)}{d\gamma}.
+\end{align}
+Substituting the optimal markup and the terminal profit derivatives gives
+\begin{equation}
+ \frac{d\Pi^*(h_0)}{d\gamma}=\frac{-d(h_0)s_1^*(h_0)+s_1^*(h_0)s_2^*(j)-[1-s_1^*(h_0)]s_2^*(0)}{\alpha}.
+\end{equation}
+For the realized-path profit figure, first-period choice is taken as given. Following an inside purchase, conditional expected profit is $p_1^*(h_0)-c+\pi_2^*(j)$. Following an outside choice, it is $\pi_2^*(0)$.
+
+Finally, for a path $(h_0,h_1)$ with $p_2^*(h_1)>0$, define the price ratio $R(h_0,h_1)=p_1^*(h_0)/p_2^*(h_1)$. The quotient rule gives
+\begin{equation}
+ \frac{dR(h_0,h_1)}{d\gamma}=\frac{p_2^*(h_1)\frac{dp_1^*(h_0)}{d\gamma}-p_1^*(h_0)\frac{dp_2^*(h_1)}{d\gamma}}{[p_2^*(h_1)]^2}.
+\end{equation}
+This measures how the relative timing of prices changes with switching preferences.
+
+\subsection{Fixed-Belief Mixture-Price Conditions}
+Under common pricing, the firm observes purchase history but not switching type. It uses fixed type weights $\mu_r$ in both periods. Let $s_{rt}(h)$ be the purchase probability of type $r$ at the common price. Terminal profit is
+\begin{equation}
+ \pi_2(h_1;\mu)=\max_{p_2(h_1)\ge0}[p_2(h_1)-c]\sum_r\mu_rs_{r2}(h_1).
+\end{equation}
+The interior first-order condition is
+\begin{equation}
+ 0=\sum_r\mu_rs_{r2}(h_1)+[p_2(h_1)-c]\alpha\sum_r\mu_rs_{r2}(h_1)[1-s_{r2}(h_1)].
+\end{equation}
+In period one, the firm accounts for continuation profits under the same type distribution:
+\begin{align}
+ \Pi^{\mathrm{fixed}}(h_0,\mu)=\max_{p_1(h_0)\ge0}\bigg\{&\pi_2(0;\mu)\\
+ &+\sum_r\mu_rs_{r1}(h_0)[p_1(h_0)-c+\pi_2(j;\mu)-\pi_2(0;\mu)]\bigg\}.
+\end{align}
+Differentiating with respect to the common first-period price gives
+\begin{align}
+ 0={}&\sum_r\mu_rs_{r1}(h_0)\\
+ &+\alpha\sum_r\mu_rs_{r1}(h_0)[1-s_{r1}(h_0)][p_1(h_0)-c+\pi_2(j;\mu)-\pi_2(0;\mu)].
+\end{align}
+The firm must choose one price for consumers with different switching preferences. Since each type has a different probability of purchasing and response to price, averaging individually optimal prices generally does not yield the optimal common price. As before, a binding zero-price constraint is evaluated using the original objective.
+
+\subsection{Welfare Accounting}
+With independent standard Type-I extreme-value shocks, expected maximum utility is the logsum, up to a common additive constant:
+\begin{align}
+ \mathbb E\!\left[\max_x\{V_x+\varepsilon_x\}\right]
+ &=\log\!\left(e^{V_0}+\sum_{x\ne0}e^{V_x}\right)+\text{constant}\\
+ &=V_0+\log\!\left(1+\sum_{x\ne0}e^{V_x-V_0}\right)+\text{constant}.
+\end{align}
+For the single-product model, the deterministic outside utility is $V_0=\gamma q(0,h)$. Dividing expected utility, net of the common constant, by the marginal utility of income $-\alpha$ gives
+\begin{equation}
+ CS_t(h;\gamma)=\frac{\gamma q(0,h)+\log\!\left[1+\exp\!\left(\beta+\alpha p_t(h)+\gamma d(h)\right)\right]}{-\alpha}.
+\end{equation}
+This retains utility from switching to the outside option while using the normalized choice index inside the logsum. Expected consumer surplus across both periods is
+\begin{equation}
+ CS(h_0;\gamma)=CS_1(h_0;\gamma)+s_1(h_0)CS_2(j;\gamma)+[1-s_1(h_0)]CS_2(0;\gamma).
+\end{equation}
+The second-period terms are weighted by the probabilities of reaching their respective histories. Since the first-period price affects these probabilities, the welfare calculation also captures the change in expected continuation outcomes.
+
+Total welfare adds expected profit to consumer surplus. At $c=0$, profit equals revenue. I calculate each type's outcomes under its assigned policy and average using the stated evaluation weights. The percentage change in any welfare measure $W$ is
+\begin{equation}
+ 100\times\frac{W^{\mathrm{targeted}}-W^{\mathrm{common}}}{|W^{\mathrm{common}}|}.
+\end{equation}
+If the common-pricing baseline is zero, the percentage change is undefined.

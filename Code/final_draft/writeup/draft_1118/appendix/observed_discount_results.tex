@@ -1,77 +1,62 @@
-\clearpage
+% Appendix B: revised exposition with the original baseline-price table.
+% The main file already inputs the consumer-surplus and profit decomposition
+% tables after this file; keep those existing \input statements in place.
 \section{Simulated Purchase Paths with Observed Prices}
-\label{app:observed-discount}
+\label{app:observed}
 
-I use the price-controlled demand estimates from
-Table~\ref{tab:demand-estimates} to calibrate the plain-yogurt pricing
-exercise. The demand estimation uses 15,760 households and the corrected
-flavor classification. In the first stage, I use the same-week price for the
-same flavor in other DMAs, giving each DMA equal weight, and include DMA,
-year-quarter, and recurring week-of-quarter fixed effects and the three
-flavor-specific novelty controls. The estimated mean price coefficient is
-$-3.5331$. The estimated switching parameter has a mean of $-0.7366$ and a
-standard deviation of $2.0328$. The plain intercept is
-$\beta_0+\beta_{\mathrm{plain}}=-0.8904$. The control-function residual enters
-demand estimation. Equation~\ref{eq:indirect-est} gives the utility used for
-pricing.
+I use the estimated demand parameters from Section~4 to calibrate the two-period monopoly pricing exercise. The firm sells plain yogurt and treats other purchases as the outside option. The inside-good constant is $\beta_0+\beta_{\mathrm{plain}}=-0.8904$, and mean estimated price sensitivity is $-3.5331$. Switching preferences have an estimated mean of $-0.7366$ and standard deviation of $2.0328$.
 
-I use one observed plain-yogurt menu price per store and week. I pair prices
-seven days apart at the same store. The estimation panel supplies 34,852
-direct store-week prices and 4,957 consecutive pairs. I select 100
-representative pairs at the midpoints of rank groups and weight each pair by
-the number of original pairs it represents. Both pricing policies use the
-same weighted pairs.
-Table~\ref{tab:simulated-baseline-prices} and
-Figure~\ref{fig:simulated-baseline-prices} describe these prices.
+The empirical model measures novelty using shares of the previous yogurt basket. In the pricing exercise, I use the estimated distribution of these preferences to calibrate the binary inside/outside switching model. This is a mapping from the empirical novelty preference to the theoretical switching preference, rather than a separate estimate of inside/outside switching behavior.
 
-\input{../../../../novelty_corrected_pricing_50677609/baseline-summary}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{assets/novelty_corrected_pricing_50743601/observed_baseline_price_distribution.pdf}
-\caption{Observed plain-yogurt prices and the baseline price environments used in the exercise.}
-\label{fig:simulated-baseline-prices}
-\end{figure}
+\subsection{Observed Price Environments}
+I use one observed plain-yogurt menu price per store and week and pair prices from the same store seven days apart. The sample contains 34,852 store-week prices and 4,957 consecutive price pairs. To reduce the number of pricing environments, I select 100 representative pairs from the midpoints of ranked groups. Each representative pair receives a weight equal to the number of original pairs it represents. Both pricing regimes use the same pairs and weights.
 
-I trim the fitted switching distribution at the fifth and ninety-fifth
-percentiles and divide the retained distribution into five equally weighted
-quintiles. Each quintile has 25 integration points. I evaluate both initial
-histories for the same type distribution. The simulated period-one choice
-determines the period-two history. I calculate expected outcomes using the
-probabilities of the two period-one choices. Observed purchases do not
-determine simulated outcomes, and I do not assign consumers in the panel to
-quintiles.
+\begin{table}[htbp]
+\centering\small
+\caption{Observed Plain-Yogurt Baseline Prices}
+\label{tab:simulated-baseline-prices}
+\begin{tabular}{lrrrrrr}
+\toprule
+Price sample & Observations & Mean & SD & 5th pct. & Median & 95th pct. \\
+\midrule
+Direct store-week menus & 34,852 & 2.63 & 1.58 & 0.75 & 2.50 & 5.72 \\
+All pairs, period one & 4,957 & 2.86 & 1.65 & 0.81 & 2.79 & 5.99 \\
+All pairs, period two & 4,957 & 2.87 & 1.67 & 0.84 & 2.81 & 5.99 \\
+Used pairs, period one & 4,957 & 2.86 & 1.65 & 0.85 & 2.84 & 5.99 \\
+Used pairs, period two & 4,957 & 2.91 & 1.66 & 0.85 & 2.89 & 5.99 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright\textit{Note.} Prices are dollars per package. For the used pairs, the observation count represents the original pair ranks covered by the 100 weighted price environments.\par}
+\end{table}
 
-The firm's price is the observed baseline price multiplied by one minus the
-discount. The common policy chooses a discount by history and baseline
-price pair. The targeted policy can also choose a different discount for
-each quintile. Discounts range from zero to 100\%. At each history, the firm
-keeps its type weights fixed. It solves the period-two pricing decisions
-first. Its period-one objective weights each history's fixed-mixture
-continuation profit by the corresponding mixture transition probability.
-Welfare evaluation uses each persistent type's own transition probabilities
-before averaging over types. Figure~\ref{fig:simulated-discounts} shows the discounts
-underlying the offered prices in Figure~\ref{fig:pl_price}.
+Table~\ref{tab:simulated-baseline-prices} describes the observed menu prices and the price pairs used to evaluate the two policies. The weighted pairs represent the 4,957 observed consecutive pairs, although only 100 distinct environments are evaluated.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/novelty_corrected_pricing_50743601/optimal_discounts.pdf}
-\caption{Average discounts under common and quintile-targeted pricing, weighted across the same observed baseline price environments.}
-\label{fig:simulated-discounts}
-\end{figure}
+% OPTIONAL FIGURE: Restore the original Figure 11 here, using its actual
+% graphics path from your project if you decide to retain it.
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=\linewidth]{<original-price-distribution-figure-path>}
+% \caption{Observed plain-yogurt prices and the baseline price environments used in the exercise.}
+% \label{fig:appendix-price-environments}
+% \end{figure}
 
-Table~\ref{tab:observed-discount-summary} reports welfare changes in dollars
-and percentages by initial history. Figure~\ref{fig:simulated-welfare-by-history}
-shows percentage changes by initial history and for both histories pooled. I use zero marginal cost, so profit
-equals revenue. The estimated demand model measures novelty using previous
-flavor shares, while this exercise uses the binary switching term $q(h)$.
-The estimates therefore calibrate switching heterogeneity in the pricing
-model.
+\subsection{Switching Types and Pricing Regimes}
+I trim the fitted switching distribution at the fifth and ninety-fifth percentiles and divide the remaining distribution into five equally weighted quintiles, with 25 integration points per quintile. I use the same switching-type distribution for both initial histories: previously plain yogurt and previously outside.
 
+For each observed baseline price, the firm chooses a discount between zero and 100\%. The offered price equals the baseline price multiplied by one minus the discount, so prices are nonnegative and do not exceed the observed baseline. Under common-discount pricing, the firm observes history and the baseline price environment, but not switching quintile. Targeted pricing also conditions the discount on quintile.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/welfare_utils/plain/welfare_by_initial_history.pdf}
-\caption{Percentage changes over two periods under quintile-targeted pricing relative to common-discount pricing. The pooled comparison gives equal weight to both initial histories.}
-\label{fig:simulated-welfare-by-history}
-\end{figure}
-\FloatBarrier
+The firm solves the pricing problem through backward induction. The period-one choice determines which purchase history enters period two. Under common pricing, type weights do not change following a purchase or nonpurchase, so the firm does not learn about type between periods.
+
+\subsection{Simulated Histories and Welfare}
+I calculate expected outcomes using the purchase probabilities from the calibrated demand model. The simulation does not take households' realized purchases as its simulated choices, and observed households are not assigned to switching quintiles. Instead, both initial histories are evaluated using the same estimated type distribution.
+
+Consumer surplus and profit are calculated under each regime. Expected period-two outcomes use each type's own probability of entering the inside or outside state, before averaging across types and the weighted price environments. This captures how targeting changes first-period purchases and, consequently, the distribution of future histories.
+
+The period-specific consumer-surplus and profit tables following this appendix section report targeted minus common-discount outcomes. They distinguish the current-period changes from changes in expected continuation outcomes. A discount can raise first-period consumer surplus while lowering expected second-period surplus, and the firm can accept lower current profit in exchange for higher continuation profit. The consumer-surplus level table is also useful when the common-pricing baseline is close to zero, since a small dollar change can then produce a very large percentage change.
+
+% The main manuscript already inputs these existing exhibits after this file:
+%   appendix_cs_by_period
+%   appendix_profit_by_period
+%   appendix_welfare_dollar_levels_paper
+% Do not duplicate their \input statements inside this appendix file.

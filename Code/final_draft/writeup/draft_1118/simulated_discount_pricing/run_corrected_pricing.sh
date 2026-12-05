@@ -17,18 +17,33 @@ fi
 root=/scratch/dtm63837/Kilts_Panel
 baseline="$root/rebuilds/run_49942107"
 focal_flavor=plain
-if [[ "${1:-}" == "--focal-flavor" ]]; then
-    focal_flavor="${2:-}"
-    if [[ "$focal_flavor" != plain && "$focal_flavor" != berry ]]; then
-        echo "Use --focal-flavor plain or --focal-flavor berry." >&2
-        exit 1
-    fi
+price_environments=100
+while [[ "${1:-}" == "--focal-flavor" || "${1:-}" == "--price-environments" ]]; do
+    case "$1" in
+        --focal-flavor)
+            focal_flavor="${2:-}"
+            if [[ "$focal_flavor" != plain && "$focal_flavor" != berry ]]; then
+                echo "Use --focal-flavor plain or --focal-flavor berry." >&2
+                exit 1
+            fi
+            ;;
+        --price-environments)
+            price_environments="${2:-}"
+            if [[ ! "$price_environments" =~ ^[1-9][0-9]*$ ]]; then
+                echo "Use a positive integer for --price-environments." >&2
+                exit 1
+            fi
+            ;;
+    esac
     shift 2
-fi
+done
 if [[ $# == 0 ]]; then
     output_prefix=novelty_corrected_pricing
     if [[ "$focal_flavor" == berry ]]; then
         output_prefix=novelty_corrected_berry_pricing
+    fi
+    if [[ "$price_environments" != 100 ]]; then
+        output_prefix="${output_prefix}_${price_environments}pairs"
     fi
     reference="$baseline/data/summary_outputs/recovered_flavor_reference.csv"
     if [[ ! -f "$reference" ]]; then
@@ -38,7 +53,7 @@ if [[ $# == 0 ]]; then
         "$baseline/fits/novelty_only_controlled_quarter_week_of_quarter_fe_50628092" \
         "$root/${output_prefix}_${SLURM_JOB_ID}"
 elif [[ $# != 4 ]]; then
-    echo "Usage: sbatch $0 [--focal-flavor plain|berry] [CORRECTED_FIT_DIR DESCRIPTOR_CSV PRIOR_FIT_DIR NEW_OUTPUT_DIR]"
+    echo "Usage: sbatch $0 [--focal-flavor plain|berry] [--price-environments N] [CORRECTED_FIT_DIR DESCRIPTOR_CSV PRIOR_FIT_DIR NEW_OUTPUT_DIR]"
     exit 1
 fi
 project="$(git rev-parse --show-toplevel)"
@@ -50,4 +65,5 @@ export MPLCONFIGDIR="${SLURM_TMPDIR:-/tmp}/corrected_pricing_mpl_${SLURM_JOB_ID}
 export PYTHONDONTWRITEBYTECODE=1
 # Library error text can include restricted values. The runner logs safe failure phases.
 python3 -u "$project/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py" \
-    "$@" --code-revision "$revision" --focal-flavor "$focal_flavor" 2>/dev/null
+    "$@" --code-revision "$revision" --focal-flavor "$focal_flavor" \
+    --price-environments "$price_environments" 2>/dev/null

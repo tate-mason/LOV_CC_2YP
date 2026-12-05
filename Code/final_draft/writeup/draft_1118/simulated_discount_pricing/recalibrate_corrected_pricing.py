@@ -76,7 +76,7 @@ def audit_share(price, history, gamma, demand):
     return np.exp(inside - np.logaddexp(inside, outside))
 
 
-def validate(environments, demand, policy, welfare, optimizer, tighter):
+def validate(environments, demand, policy, welfare, optimizer, tighter, representative_limit):
     gamma, quintiles, weights = pricing.build_trimmed_empirical_population(demand, POINTS)
     failures = []
 
@@ -87,7 +87,7 @@ def validate(environments, demand, policy, welfare, optimizer, tighter):
     check(np.isfinite(environments[PAIR_KEYS]).all().all() and (environments[PAIR_KEYS] > 0).all().all(),
           "Invalid positive observed baselines.")
     check(np.isfinite(environments.weight).all() and (environments.weight > 0).all()
-          and np.isclose(environments.weight.sum(), 1.) and len(environments) <= LIMIT
+          and np.isclose(environments.weight.sum(), 1.) and len(environments) <= representative_limit
           and np.allclose(environments.weight, environments.represented_pairs / environments.represented_pairs.sum()),
           "Invalid environment weights or number of representatives.")
     check(np.isfinite(gamma).all() and np.isfinite(weights).all() and (weights > 0).all()
@@ -409,7 +409,8 @@ def run(args, status):
     )
     demand = replace(demand, q_after_yogurt=0.0, switching_to_outside=True)
     history_manifest = {}
-    if args.focal_flavor == "plain":
+    replay_history = args.focal_flavor == "plain" and args.price_environments == LIMIT
+    if replay_history:
         earlier, prior_estimates, archived_history, old_environments = load_plain_history(args)
         history_manifest = dict(
             previous_fit_sha256=fingerprint(args.prior_fit / "fit.json"),
@@ -422,7 +423,7 @@ def run(args, status):
         fit, resolved_flavors=mapping, focal_flavor=args.focal_flavor,
     )
     exact, environments, method = pricing.build_price_environments(
-        menus, LIMIT, focal_flavor=args.focal_flavor,
+        menus, args.price_environments, focal_flavor=args.focal_flavor,
     )
     if not np.isfinite(environments[PAIR_KEYS]).all().all() or not (environments[PAIR_KEYS] > 0).all().all():
         raise RunError("Invalid observed price pairs.")
@@ -437,7 +438,8 @@ def run(args, status):
             Path(__file__).with_name("simulated_discount_outputs.py"), Path(__file__).with_name("run_corrected_pricing.sh"),
             draft / "appendix/build_corrected_draft_exhibits.py", draft / "appendix/build_observed_discount_results.py")},
         central_mass=.90, points_per_quintile=POINTS, discount_bounds=[0., CAP],
-        representative_limit=LIMIT, environment_selection="existing empirical pair rank midpoints",
+        representative_limit=args.price_environments, representative_count=len(environments),
+        environment_selection="existing empirical pair rank midpoints",
         period_one_objective="persistent-type expected profit before averaging over fixed type weights",
         mixture_continuation=False,
         welfare_transition="persistent-type first-period probabilities", learning=False,
@@ -446,19 +448,21 @@ def run(args, status):
     status["phase"] = "solve and validate corrected pricing"
     policy, welfare, diagnostics = solve(environments, demand)
     report, terminal, firm = validate(environments, demand, policy, welfare, diagnostics,
-                                      solve(environments, demand, tighter=True))
+                                      solve(environments, demand, tighter=True), args.price_environments)
     write_json(args.output / "validation.json", report)
     server_only = args.output / "server_only"
     server_only.mkdir(mode=0o700, exist_ok=True)
     terminal.to_csv(server_only / "terminal_policy.csv", index=False)
     firm.to_csv(server_only / "period_one_firm_objective.csv", index=False)
     status["phase"] = "render exhibits and compare calibrations"
-    settings = SimpleNamespace(points_per_quintile=POINTS, max_discount=CAP, price_environments=LIMIT,
+    settings = SimpleNamespace(points_per_quintile=POINTS, max_discount=CAP,
+                               price_environments=args.price_environments,
                                tolerance=TOL, grid_points=GRID, mixture_continuation=False)
     write_results(args.output, menus, counts, exact, environments, method, policy, welfare, diagnostics,
-                  demand, True, settings, percentage_plots_only=True, focal_flavor=args.focal_flavor)
+                  demand, True, settings, percentage_plots_only=True, focal_flavor=args.focal_flavor,
+                  report_offered_prices=args.price_environments == LIMIT)
     write_exhibits(args.output, demand, focal_flavor=args.focal_flavor)
-    if args.focal_flavor == "plain":
+    if replay_history:
         reproduced, historical = compare(
             args.output, earlier, demand, old_environments, environments, welfare,
             archived_history=archived_history,
@@ -484,13 +488,16 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("--code-revision", required=True)
     parser.add_argument("--focal-flavor", choices=("plain", "berry"), default="plain")
+    parser.add_argument("--price-environments", type=int, default=LIMIT)
     args = parser.parse_args()
+    if args.price_environments < 1:
+        parser.error("--price-environments must be positive")
     status = dict(status="running", phase="verify server paths")
     try:
         require_server()
         for path in (args.fit_dir, args.reference, args.output):
             require_data_path(path)
-        if args.focal_flavor == "plain":
+        if args.focal_flavor == "plain" and args.price_environments == LIMIT:
             require_data_path(args.prior_fit)
         args.output.mkdir(exist_ok=False, mode=0o700)
     except (OSError, ValueError) as error:

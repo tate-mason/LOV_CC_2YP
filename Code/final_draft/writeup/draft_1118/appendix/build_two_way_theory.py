@@ -163,12 +163,83 @@ def write_welfare_tables(output, informed, baseline):
         (output / f'{label}.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def plot_information_prices(output, common, known, filename):
+    figure, axes = plt.subplots(2, 2, figsize=(8.4, 6), layout='constrained', sharex=True, sharey=True)
+    labels = ('Period 1, initially inside', 'Period 1, initially outside',
+              'Period 2, after inside', 'Period 2, after outside')
+    for index, axis in enumerate(axes.flat):
+        axis.axhline(common[index], label='Common price', linestyle='--', color='0.35')
+        axis.plot(TYPES, known[:, index], 'o-', label='Type known')
+        axis.set(title=labels[index], xticks=TYPES)
+    axes[0, 0].legend(frameon=False)
+    figure.supxlabel(r'Switching utility $\gamma$')
+    figure.supylabel('Optimal price ($)')
+    save(figure, output, filename)
+
+
+def write_distribution_sensitivity(output, common, known, informed):
+    scenarios = [('Equal weights', common)]
+    for index, gamma in enumerate(TYPES):
+        weights = np.full(len(TYPES), 0.10)
+        weights[index] = 0.60
+        np.testing.assert_allclose(weights.sum(), 1.)
+        scenarios.append((rf'$\gamma={gamma:g}$', solve_policy(TYPES, weights)))
+
+    price_rows = []
+    figures = []
+    for index, (label, policy) in enumerate(scenarios):
+        price_rows.append(' & '.join([label, *(f'{price:.3f}' for price in policy)]) + r' \\')
+        if index == 0:
+            continue
+        gamma = TYPES[index - 1]
+        filename = f'theory-prices-majority-{gamma:g}.pdf'
+        plot_information_prices(output, policy, known, filename)
+        baseline = evaluate_by_type([policy] * len(TYPES))
+        plot_information_welfare(
+            output, percentage_change(informed, baseline),
+            f'theory-welfare-majority-{gamma:g}.pdf', by_quintile=False,
+        )
+        if index == 1:
+            continue
+        figures.extend([
+            r'\begin{figure}[p]',
+            r'\centering',
+            rf'\includegraphics[width=\linewidth]{{assets/theory_distribution_sensitivity/{filename}}}',
+            rf'\caption{{Optimal common and type-known prices when {label} has a 60\% share.}}',
+            r'\end{figure}',
+        ])
+
+    lines = [
+        r'\section{Sensitivity to the Distribution of Switching Types}',
+        r'\label{app:theory-type-distributions}',
+        r'Each alternative assigns 60\% of consumers to the indicated switching type and 10\% to each other type. '
+        r'Both pricing regimes use the same type shares for every history. '
+        r'Type-known prices depend on the consumer\textquotesingle s switching type and purchase history, so they are the same across distributions.',
+        r'\begin{table}[htbp]',
+        r'\centering\small',
+        r'\caption{Optimal common prices by type distribution (dollars)}',
+        r'\label{tab:theory-distribution-prices}',
+        r'\begin{tabular}{lrrrr}',
+        r'\toprule',
+        r' & \multicolumn{2}{c}{Period 1, initially} & \multicolumn{2}{c}{Period 2, after} \\',
+        r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
+        r'Type with 60\% share & Inside & Outside & Inside & Outside \\',
+        r'\midrule',
+        *price_rows,
+        r'\bottomrule',
+        r'\end{tabular}',
+        r'\end{table}',
+        r'\FloatBarrier',
+        *figures,
+        r'\FloatBarrier',
+    ]
+    (output / 'theory_distribution_sensitivity.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
 def build(output):
     output.mkdir(parents=True, exist_ok=False)
     gamma = np.linspace(-3, 3, 601)
     prices = np.array([known_type_prices(value) for value in gamma])
-    labels = ('Period 1, initially inside', 'Period 1, initially outside',
-              'Period 2, after inside', 'Period 2, after outside')
     figure, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), layout='constrained', sharey=True)
     for period, axis in enumerate(axes):
         for history, name in enumerate(HISTORY_NAMES):
@@ -209,26 +280,24 @@ def build(output):
     for value, policy in zip(TYPES, known):
         np.testing.assert_allclose(solve_policy(np.array([value]), np.ones(1)), policy, atol=3e-7)
     common = solve_policy(TYPES, np.full(len(TYPES), 1 / len(TYPES)))
-    figure, axes = plt.subplots(2, 2, figsize=(8.4, 6), layout='constrained', sharex=True, sharey=True)
-    for index, axis in enumerate(axes.flat):
-        axis.axhline(common[index], label='Common price', linestyle='--', color='0.35')
-        axis.plot(TYPES, known[:, index], 'o-', label='Type known')
-        axis.set(title=labels[index], xticks=TYPES)
-    axes[0, 0].legend(frameon=False)
-    figure.supxlabel(r'Switching utility $\gamma$')
-    figure.supylabel('Optimal price ($)')
-    save(figure, output, 'information-prices.pdf')
+    plot_information_prices(output, common, known, 'information-prices.pdf')
 
-    baseline = np.array([
-        [evaluate(common, value, initial) for value in TYPES] for initial in HISTORIES
-    ])
-    informed = np.array([
-        [evaluate(policy, value, initial) for policy, value in zip(known, TYPES)]
-        for initial in HISTORIES
-    ])
-    changes = percentage_change(informed, baseline)
+    baseline = evaluate_by_type([common] * len(TYPES))
+    informed = evaluate_by_type(known)
     write_welfare_tables(output, informed, baseline)
+    write_distribution_sensitivity(output, common, known, informed)
+    plot_information_welfare(output, percentage_change(informed, baseline), 'information-welfare.pdf')
 
+
+def evaluate_by_type(policies):
+    return np.array([
+        [evaluate(policy, gamma, history) for policy, gamma in zip(policies, TYPES)]
+        for history in HISTORIES
+    ])
+
+
+def plot_information_welfare(output, changes, filename, *, by_quintile=True):
+    labels = [f'Q{i}' if by_quintile else f'{gamma:g}' for i, gamma in enumerate(TYPES, 1)]
     with plt.rc_context({'axes.unicode_minus': False}):
         figure, axes = plt.subplots(
             2, 3, figsize=(10, 5.2), sharex=True, sharey='row', layout='constrained',
@@ -238,7 +307,7 @@ def build(output):
             for column, (axis, measure) in enumerate(zip(
                 row, ('Consumer surplus', 'Profit', 'Total welfare'),
             )):
-                axis.bar(['Q1', 'Q2', 'Q3', 'Q4', 'Q5'], changes[initial, :, column], color='#31586f')
+                axis.bar(labels, changes[initial, :, column], color='#31586f')
                 axis.axhline(0, color='0.4', linewidth=0.8)
                 axis.set_title(f'{measure}\\nInitially {state}', fontsize=10)
             row[0].yaxis.set_major_locator(MaxNLocator(nbins=7))
@@ -248,9 +317,9 @@ def build(output):
                 negative_ticks = [tick for tick in ticks if tick < 0]
                 if negative_ticks:
                     row[0].set_ylim(max(negative_ticks), upper)
-        figure.supxlabel('Switching-preference quintile')
-        figure.supylabel('Change in utility units vs. common pricing (%)')
-    save(figure, output, 'information-welfare.pdf')
+        figure.supxlabel('Switching-preference quintile' if by_quintile else r'Switching utility $\gamma$')
+        figure.supylabel('Change relative to common pricing (%)')
+    save(figure, output, filename)
 
 
 if __name__ == '__main__':

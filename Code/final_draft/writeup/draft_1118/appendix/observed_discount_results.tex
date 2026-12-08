@@ -9,7 +9,7 @@ I use the estimated demand parameters from Section~4 to calibrate the two-period
 The empirical model measures novelty using shares of the previous yogurt basket. In the pricing exercise, I use the estimated distribution of these preferences to calibrate the binary inside/outside switching model. This is a mapping from the empirical novelty preference to the theoretical switching preference, rather than a separate estimate of inside/outside switching behavior.
 
 \subsection{Observed Price Environments}
-I use one observed plain-yogurt menu price per store and week and pair prices from the same store seven days apart. The sample contains 34,852 store-week prices and 4,957 consecutive price pairs. To reduce the number of pricing environments, I select 100 representative pairs from the midpoints of ranked groups. Each representative pair receives a weight equal to the number of original pairs it represents. Both pricing regimes use the same pairs and weights.
+I use one observed plain-yogurt menu price per store and week and pair prices from the same store seven days apart. The sample contains 34,852 store-week prices and 4,957 consecutive price pairs. To reduce the number of pricing environments, I select 100 representative pairs from the midpoints of ranked groups. Each representative pair receives a weight equal to the number of original pairs it represents. Both pricing regimes use the same pairs and weights. Testing with 200, 500, 1000 pairs shows stability in results. 100 chosen to reduce computational burden.
 
 \begin{table}[htbp]
 \centering\small
@@ -27,10 +27,8 @@ Used pairs, period two & 4,957 & 2.91 & 1.66 & 0.85 & 2.89 & 5.99 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-{\footnotesize\raggedright\textit{Note.} Prices are dollars per package. For the used pairs, the observation count represents the original pair ranks covered by the 100 weighted price environments.\par}
+{\footnotesize\raggedright\textit{Note.} Prices are dollars per package.\par}
 \end{table}
-
-Table~\ref{tab:simulated-baseline-prices} describes the observed menu prices and the price pairs used to evaluate the two policies. The weighted pairs represent the 4,957 observed consecutive pairs, although only 100 distinct environments are evaluated.
 
 % OPTIONAL FIGURE: Restore the original Figure 11 here, using its actual
 % graphics path from your project if you decide to retain it.

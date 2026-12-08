@@ -5,46 +5,44 @@ The style file: aer.bst
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: final_bib/final_bib.bib
-Warning--I didn't find a database entry for "dube_multiple_2006"
-You've used 13 entries,
+You've used 14 entries,
             2984 wiz_defined-function locations,
-            734 strings with 5967 characters,
-and the built_in function-call counts, 11084 in all, are:
-= -- 1848
-> -- 519
-< -- 166
-+ -- 157
-- -- 84
-* -- 674
-:= -- 2521
-add.period$ -- 13
-call.type$ -- 13
-change.case$ -- 91
-chr.to.int$ -- 13
-cite$ -- 13
-duplicate$ -- 143
-empty$ -- 368
-format.name$ -- 262
-if$ -- 2754
+            739 strings with 6081 characters,
+and the built_in function-call counts, 11858 in all, are:
+= -- 1985
+> -- 548
+< -- 177
++ -- 164
+- -- 88
+* -- 715
+:= -- 2702
+add.period$ -- 14
+call.type$ -- 14
+change.case$ -- 98
+chr.to.int$ -- 14
+cite$ -- 14
+duplicate$ -- 154
+empty$ -- 395
+format.name$ -- 276
+if$ -- 2949
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 13
-newline$ -- 45
-num.names$ -- 156
-pop$ -- 194
+missing$ -- 14
+newline$ -- 48
+num.names$ -- 168
+pop$ -- 209
 preamble$ -- 1
-purify$ -- 104
+purify$ -- 112
 quote$ -- 0
 skip$ -- 0
 stack$ -- 0
-substring$ -- 447
-swap$ -- 52
+substring$ -- 477
+swap$ -- 56
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 52
+type$ -- 56
 warning$ -- 0
-while$ -- 155
+while$ -- 167
 width$ -- 0
-write$ -- 225
-(There was 1 warning)
+write$ -- 242

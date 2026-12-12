@@ -1,4 +1,4 @@
-"""Build an appendix from saved job 50743601 policies on Sapelo."""
+"""Build an appendix from saved plain-yogurt policies on Sapelo."""
 import argparse
 import hashlib
 import json
@@ -76,6 +76,8 @@ def read_text(path):
 
 def load_job(job, checks):
     manifest = json.loads(read_text(job / "manifest.json"))
+    if job.name != JOB and manifest.get("novelty_measure") != "last_purchase_share":
+        raise ValueError("Expected a last-purchase demand calibration.")
     status = json.loads(read_text(job / "execution_status.json"))
     validation = json.loads(read_text(job / "validation.json"))
     if status["status"] != "complete" or not validation["passed"]:
@@ -484,8 +486,9 @@ def main():
     output = args.output_dir.resolve()
     for path in (job, output):
         require_data_path(path)
-    if job.name != JOB or output.is_relative_to(job) or output.exists():
-        parser.error("Use the job 50743601 directory and a new output directory outside it.")
+    refit = re.fullmatch(r"novelty_last_purchase_pricing_([0-9]+)", job.name)
+    if (job.name != JOB and not refit) or output.is_relative_to(job) or output.exists():
+        parser.error("Use the archived or last-purchase pricing directory and a new output directory outside it.")
     checks = Checks()
     demand, population, env, policy = load_job(job, checks)
     periods, welfare, diagnostic, negative = evaluate(demand, population, env, policy, checks)
@@ -499,7 +502,7 @@ def main():
 
     passed = all(check["passed"] for check in checks.results.values())
     output.mkdir(mode=0o700, exist_ok=False)
-    report = dict(job_id=50743601, passed=passed, absolute_tolerance=TOL,
+    report = dict(job_id=int(refit[1]) if refit else 50743601, passed=passed, absolute_tolerance=TOL,
                   table5=(args.table5 or job / "discount-summary.tex").name,
                   environments=len(env), nodes_per_quintile=len(population[0]) // 5,
                   negative_surplus_counts_across_evaluations=negative, checks=checks.results)

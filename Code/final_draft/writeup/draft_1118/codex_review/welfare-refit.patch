@@ -1,0 +1,123 @@
+diff --git a/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py b/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py
+index 6a86e22..45d6dbb 100644
+--- a/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py
++++ b/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py
+@@ -39,10 +39,13 @@ def load_corrected(fit_dir, reference, *, focal_flavor="plain"):
+         if not path.is_file():
+             raise RunError(f"Missing completed-fit artifact: {path.name}.")
+     status, manifest, fit = (json.loads(files[name].read_text()) for name in filenames[:3])
++    expected = EXPECTED
++    if fit_dir.name.startswith("novelty_last_purchase_"):
++        expected = dict(EXPECTED, novelty_measure="last_purchase_share")
+     if (status.get("status") != "complete" or not fit.get("converged")
+             or fit.get("spec") != "novelty_only" or fit.get("flavors") != FLAVORS
+-            or manifest.get("settings") != EXPECTED
+-            or any(fit["settings"].get(name) != value for name, value in EXPECTED.items())
++            or manifest.get("settings") != expected
++            or any(fit["settings"].get(name) != value for name, value in expected.items())
+             or manifest.get("likelihood") != "demand_models.objective: count-weighted multinomial by household"):
+         raise RunError("Expected a completed, converged original controlled count-weighted fit.")
+     code = ROOT / "Code"
+@@ -409,7 +412,10 @@ def run(args, status):
+     )
+     demand = replace(demand, q_after_yogurt=0.0, switching_to_outside=True)
+     history_manifest = {}
+-    replay_history = args.focal_flavor == "plain" and args.price_environments == LIMIT
++    # Only the calendar-share calibration can reproduce the historical policies.
++    measure = fit["settings"]["novelty_measure"]
++    replay_history = (measure == "previous_share" and args.focal_flavor == "plain"
++                      and args.price_environments == LIMIT)
+     if replay_history:
+         earlier, prior_estimates, archived_history, old_environments = load_plain_history(args)
+         history_manifest = dict(
+@@ -431,6 +437,7 @@ def run(args, status):
+           f"representative environments: {len(environments):,}.", flush=True)
+     write_json(args.output / "manifest.json", dict(
+         code_revision=args.code_revision, fitted_inputs_sha256=inputs, corrected_mapping_sha256=mapping_hash,
++        novelty_measure=measure, demand_run=args.fit_dir.name,
+         current_calibration=vars(demand), focal_flavor=args.focal_flavor,
+         **history_manifest,
+         source_sha256={str(path.relative_to(ROOT)): fingerprint(path) for path in (
+diff --git a/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/run_corrected_pricing.sh b/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/run_corrected_pricing.sh
+index 080e88b..6563229 100644
+--- a/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/run_corrected_pricing.sh
++++ b/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/run_corrected_pricing.sh
+@@ -37,6 +37,15 @@ while [[ "${1:-}" == "--focal-flavor" || "${1:-}" == "--price-environments" ]];
+     esac
+     shift 2
+ done
++refit=""
++if [[ "${1:-}" == "--last-purchase" ]]; then
++    if [[ $# != 2 || ! "$2" =~ ^[0-9]+$ || "$focal_flavor" != plain || "$price_environments" != 100 ]]; then
++        echo "Usage: sbatch $0 --last-purchase DEMAND_JOB_ID" >&2
++        exit 1
++    fi
++    refit="$2"
++    shift 2
++fi
+ if [[ $# == 0 ]]; then
+     output_prefix=novelty_corrected_pricing
+     if [[ "$focal_flavor" == berry ]]; then
+@@ -49,7 +58,12 @@ if [[ $# == 0 ]]; then
+     if [[ ! -f "$reference" ]]; then
+         reference="$root/nielsen_extracts/nielsen_extracts/RMS/Reference_Documentation/2006-2020_Documentation/Latest_Flavor_2010.csv"
+     fi
+-    set -- "$root/novelty_corrected_mapping_controlled" "$reference" \
++    fit_dir="$root/novelty_corrected_mapping_controlled"
++    if [[ -n "$refit" ]]; then
++        fit_dir="$root/novelty_last_purchase_$refit"
++        output_prefix=novelty_last_purchase_pricing
++    fi
++    set -- "$fit_dir" "$reference" \
+         "$baseline/fits/novelty_only_controlled_quarter_week_of_quarter_fe_50628092" \
+         "$root/${output_prefix}_${SLURM_JOB_ID}"
+ elif [[ $# != 4 ]]; then
+@@ -67,3 +81,8 @@ export PYTHONDONTWRITEBYTECODE=1
+ python3 -u "$project/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py" \
+     "$@" --code-revision "$revision" --focal-flavor "$focal_flavor" \
+     --price-environments "$price_environments" 2>/dev/null
++
++if [[ -n "$refit" ]]; then
++    python3 -B -u "$project/Code/final_simple/supply/appendix_welfare_50743601_v1/build_appendix.py" \
++        --job-dir "$4" --output-dir "$root/appendix_welfare_last_purchase_${SLURM_JOB_ID}"
++fi
+diff --git a/Code/final_simple/supply/appendix_welfare_50743601_v1/build_appendix.py b/Code/final_simple/supply/appendix_welfare_50743601_v1/build_appendix.py
+index 4e6faf2..1a29059 100644
+--- a/Code/final_simple/supply/appendix_welfare_50743601_v1/build_appendix.py
++++ b/Code/final_simple/supply/appendix_welfare_50743601_v1/build_appendix.py
+@@ -1,4 +1,4 @@
+-"""Build an appendix from saved job 50743601 policies on Sapelo."""
++"""Build an appendix from saved plain-yogurt policies on Sapelo."""
+ import argparse
+ import hashlib
+ import json
+@@ -76,6 +76,8 @@ def read_text(path):
+ 
+ def load_job(job, checks):
+     manifest = json.loads(read_text(job / "manifest.json"))
++    if job.name != JOB and manifest.get("novelty_measure") != "last_purchase_share":
++        raise ValueError("Expected a last-purchase demand calibration.")
+     status = json.loads(read_text(job / "execution_status.json"))
+     validation = json.loads(read_text(job / "validation.json"))
+     if status["status"] != "complete" or not validation["passed"]:
+@@ -484,8 +486,9 @@ def main():
+     output = args.output_dir.resolve()
+     for path in (job, output):
+         require_data_path(path)
+-    if job.name != JOB or output.is_relative_to(job) or output.exists():
+-        parser.error("Use the job 50743601 directory and a new output directory outside it.")
++    refit = re.fullmatch(r"novelty_last_purchase_pricing_([0-9]+)", job.name)
++    if (job.name != JOB and not refit) or output.is_relative_to(job) or output.exists():
++        parser.error("Use the archived or last-purchase pricing directory and a new output directory outside it.")
+     checks = Checks()
+     demand, population, env, policy = load_job(job, checks)
+     periods, welfare, diagnostic, negative = evaluate(demand, population, env, policy, checks)
+@@ -499,7 +502,7 @@ def main():
+ 
+     passed = all(check["passed"] for check in checks.results.values())
+     output.mkdir(mode=0o700, exist_ok=False)
+-    report = dict(job_id=50743601, passed=passed, absolute_tolerance=TOL,
++    report = dict(job_id=int(refit[1]) if refit else 50743601, passed=passed, absolute_tolerance=TOL,
+                   table5=(args.table5 or job / "discount-summary.tex").name,
+                   environments=len(env), nodes_per_quintile=len(population[0]) // 5,
+                   negative_surplus_counts_across_evaluations=negative, checks=checks.results)

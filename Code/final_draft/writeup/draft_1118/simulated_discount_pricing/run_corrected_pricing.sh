@@ -37,6 +37,15 @@ while [[ "${1:-}" == "--focal-flavor" || "${1:-}" == "--price-environments" ]]; 
     esac
     shift 2
 done
+refit=""
+if [[ "${1:-}" == "--last-purchase" ]]; then
+    if [[ $# != 2 || ! "$2" =~ ^[0-9]+$ || "$focal_flavor" != plain || "$price_environments" != 100 ]]; then
+        echo "Usage: sbatch $0 --last-purchase DEMAND_JOB_ID" >&2
+        exit 1
+    fi
+    refit="$2"
+    shift 2
+fi
 if [[ $# == 0 ]]; then
     output_prefix=novelty_corrected_pricing
     if [[ "$focal_flavor" == berry ]]; then
@@ -49,7 +58,12 @@ if [[ $# == 0 ]]; then
     if [[ ! -f "$reference" ]]; then
         reference="$root/nielsen_extracts/nielsen_extracts/RMS/Reference_Documentation/2006-2020_Documentation/Latest_Flavor_2010.csv"
     fi
-    set -- "$root/novelty_corrected_mapping_controlled" "$reference" \
+    fit_dir="$root/novelty_corrected_mapping_controlled"
+    if [[ -n "$refit" ]]; then
+        fit_dir="$root/novelty_last_purchase_$refit"
+        output_prefix=novelty_last_purchase_pricing
+    fi
+    set -- "$fit_dir" "$reference" \
         "$baseline/fits/novelty_only_controlled_quarter_week_of_quarter_fe_50628092" \
         "$root/${output_prefix}_${SLURM_JOB_ID}"
 elif [[ $# != 4 ]]; then
@@ -67,3 +81,8 @@ export PYTHONDONTWRITEBYTECODE=1
 python3 -u "$project/Code/final_draft/writeup/draft_1118/simulated_discount_pricing/recalibrate_corrected_pricing.py" \
     "$@" --code-revision "$revision" --focal-flavor "$focal_flavor" \
     --price-environments "$price_environments" 2>/dev/null
+
+if [[ -n "$refit" ]]; then
+    python3 -B -u "$project/Code/final_simple/supply/appendix_welfare_50743601_v1/build_appendix.py" \
+        --job-dir "$4" --output-dir "$root/appendix_welfare_last_purchase_${SLURM_JOB_ID}"
+fi

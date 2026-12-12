@@ -1,15 +1,14 @@
 # Fdb version 4
-["bibtex mason_draft"] 1797094430.23526 "mason_draft.aux" "mason_draft.bbl" "mason_draft" 1797094431.82167 0
+["bibtex mason_draft"] 1797095797.63179 "mason_draft.aux" "mason_draft.bbl" "mason_draft" 1797095799.38232 0
   "./final_bib/final_bib.bib" 1797092128.00284 12918 9e4431a9210874782c9b4d8e8aa2f3b1 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/economic/aer.bst" 1389482635 26812 2ae6e48450a8c17a93d98067b7084a7a ""
-  "mason_draft.aux" 1797094431.518 17937 4645d57e03428c19641de8b06d236fc4 "pdflatex"
+  "mason_draft.aux" 1797095799.03553 17937 cca179f193778d8be335190fb3f2740c "pdflatex"
   (generated)
   "mason_draft.bbl"
   "mason_draft.blg"
   (rewritten before read)
-["pdflatex"] 1797094430.3552 "mason_draft.tex" "mason_draft.pdf" "mason_draft" 1797094431.82185 0
+["pdflatex"] 1797095797.74861 "mason_draft.tex" "mason_draft.pdf" "mason_draft" 1797095799.38248 0
   "../../../../full_panel_vs_yogurt.tex" 1796398736.65001 923 20fa19508d7e6109439eefcc86cc5b59 ""
-  "../../../../novelty_corrected_mapping_controlled/demand-estimates.tex" 1797092128.00951 1132 6e53a8ad29897da2d20ed10af520d73a ""
   "../../../../novelty_corrected_mapping_controlled/first-stage.tex" 1796398736.65385 1145 a98b9539b373ff243739436a5c0ade72 ""
   "../../../../novelty_corrected_mapping_controlled/implied_wtp.tex" 1797092128.00961 898 f3cfee3c9e01d14488e29dd9781b21db ""
   "../../../../novelty_corrected_mapping_controlled/raw-distribution.pdf" 1796398736.65409 16834 92514a4d801bc99f39917ef12dbceb09 ""
@@ -183,12 +182,13 @@
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
   "appendix/observed_discount_results.tex" 1797092127.99603 5457 6d31d983f84a88e8d96efdb1e0949778 ""
   "appendix/supply_derivations.tex" 1797092127.99632 9183 20c74d30ddf4d78f4bdfe279158e0804 ""
-  "appendix/theory_distribution_sensitivity.tex" 1797092127.99638 2053 29c4bdd80c87346abcb23e15eb27f8b2 ""
+  "appendix/theory_distribution_sensitivity.tex" 1797095631.70824 3458 9feba87ba15eb96987b9d655eb8fd51d ""
   "assets/current/theory-history-profit-change.pdf" 1797092127.9967 17081 d3555c9b67c405d131bd150b349d79a2 ""
   "assets/current/theory-prices.pdf" 1797092127.99696 13118 cc72c5f47b9a10af8d093c61c37a8a0b ""
   "assets/current/theory-ratios.pdf" 1797092127.99718 11991 4179e27e51537be7a1068027db8096b8 ""
+  "assets/demand-estimates-log.tex" 1797095795.11505 923 73faf0ca34c9b62354c34dce8033e3a2 ""
   "assets/novelty_corrected_pricing_50741877/optimal_offered_prices.pdf" 1796398736.58182 18148 bf679ec2513ee32b15bf8612a56e02a3 ""
-  "assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf" 1796398736.58339 16760 12ef513c61bbe966597be336e0f8b72d ""
+  "assets/plain_only_20261130/aggregated_flavors/flavor_transitions_rising.pdf" 1797095689.25397 19711 c6eaf4c454d9da5cbf853b829c072ae4 ""
   "assets/plain_only_20261130/flavor_hhi_histogram.pdf" 1796398736.58404 14796 55db202c35fd16e3f74c90c081649468 ""
   "assets/plain_only_20261130/flavor_shares.pdf" 1796398736.58413 16808 e091459b6b074cc9fc4a1f3b114d5860 ""
   "assets/pricing_comparison/theory-prices.pdf" 1796398736.58643 19397 3cf9d181ba93c3464cc921d3638f474f ""
@@ -199,10 +199,10 @@
   "assets/theory_distribution_sensitivity/theory-prices-majority-1.25.pdf" 1797092127.99879 19407 60d10bdc7e1e2f96ce8326da9a3e19ad ""
   "assets/theory_distribution_sensitivity/theory-prices-majority-2.5.pdf" 1797092127.99888 19405 2d3e33b0b99b10b6268a18206bfc33a6 ""
   "assets/trimmed-demand-fit.pdf" 1797092128.00244 33496 60332ad6d9048469c6d46d0ebca71bef ""
-  "mason_draft.aux" 1797094431.518 17937 4645d57e03428c19641de8b06d236fc4 "pdflatex"
-  "mason_draft.bbl" 1797094430.35223 3215 96a234249ead0c24b7c7daf4fd7b6bf4 "bibtex mason_draft"
-  "mason_draft.out" 1797094431.52058 5232 21270fa6e6b68e7c3e9c039115049c84 "pdflatex"
-  "mason_draft.tex" 1797093937.99734 64214 9595fa499180a621565eb0436ffd1e60 ""
+  "mason_draft.aux" 1797095799.03553 17937 cca179f193778d8be335190fb3f2740c "pdflatex"
+  "mason_draft.bbl" 1797095797.74545 3215 96a234249ead0c24b7c7daf4fd7b6bf4 "bibtex mason_draft"
+  "mason_draft.out" 1797095799.0383 5232 21270fa6e6b68e7c3e9c039115049c84 "pdflatex"
+  "mason_draft.tex" 1797095795.11519 65538 1e7d99f81534fb234823261b374f91ea ""
   (generated)
   "mason_draft.aux"
   "mason_draft.log"

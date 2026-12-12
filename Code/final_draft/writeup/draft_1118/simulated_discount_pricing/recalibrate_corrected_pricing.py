@@ -39,10 +39,13 @@ def load_corrected(fit_dir, reference, *, focal_flavor="plain"):
         if not path.is_file():
             raise RunError(f"Missing completed-fit artifact: {path.name}.")
     status, manifest, fit = (json.loads(files[name].read_text()) for name in filenames[:3])
+    expected = EXPECTED
+    if fit_dir.name.startswith("novelty_last_purchase_"):
+        expected = dict(EXPECTED, novelty_measure="last_purchase_share")
     if (status.get("status") != "complete" or not fit.get("converged")
             or fit.get("spec") != "novelty_only" or fit.get("flavors") != FLAVORS
-            or manifest.get("settings") != EXPECTED
-            or any(fit["settings"].get(name) != value for name, value in EXPECTED.items())
+            or manifest.get("settings") != expected
+            or any(fit["settings"].get(name) != value for name, value in expected.items())
             or manifest.get("likelihood") != "demand_models.objective: count-weighted multinomial by household"):
         raise RunError("Expected a completed, converged original controlled count-weighted fit.")
     code = ROOT / "Code"
@@ -409,7 +412,10 @@ def run(args, status):
     )
     demand = replace(demand, q_after_yogurt=0.0, switching_to_outside=True)
     history_manifest = {}
-    replay_history = args.focal_flavor == "plain" and args.price_environments == LIMIT
+    # Only the calendar-share calibration can reproduce the historical policies.
+    measure = fit["settings"]["novelty_measure"]
+    replay_history = (measure == "previous_share" and args.focal_flavor == "plain"
+                      and args.price_environments == LIMIT)
     if replay_history:
         earlier, prior_estimates, archived_history, old_environments = load_plain_history(args)
         history_manifest = dict(
@@ -431,6 +437,7 @@ def run(args, status):
           f"representative environments: {len(environments):,}.", flush=True)
     write_json(args.output / "manifest.json", dict(
         code_revision=args.code_revision, fitted_inputs_sha256=inputs, corrected_mapping_sha256=mapping_hash,
+        novelty_measure=measure, demand_run=args.fit_dir.name,
         current_calibration=vars(demand), focal_flavor=args.focal_flavor,
         **history_manifest,
         source_sha256={str(path.relative_to(ROOT)): fingerprint(path) for path in (

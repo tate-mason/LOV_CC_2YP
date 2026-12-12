@@ -265,6 +265,7 @@ And then differentiate with respect to switching preferences,
 \includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-prices.pdf}
 \caption{Optimal prices by switching utility and previous choice.}
 \label{fig:supply-prices}
+\caption*{\footnotesize\textit{Note.} Prices are in dollars. Inside and outside refer to the initial choice in period 1 and to the period 1 choice in period 2. Each point gives the optimal price for a known switching type $\gamma$.}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -272,6 +273,7 @@ And then differentiate with respect to switching preferences,
 \includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-ratios.pdf}
 \caption{First-to-second-period price ratios by purchase history.}
 \label{fig:supply-history-ratios}
+\caption*{\footnotesize\textit{Note.} Panels identify the initial choice. Each curve divides the first price by the second price following the indicated first choice. A ratio above one means the price falls in period 2.}
 \end{figure}
 
 Equation \ref{eq:p-ratio-der} describes the change in relative timing of pricing responses as $\gamma$ changes. If $R>1$, the firm has higher period-one prices relative to period-two, if $R<1$, period-one prices are lower relative to period-two, and if $R=1$, prices are equal across periods. Consider the consumption path $(0,j)$, representing an initially outside consumer who purchased inside in period-one. From equation \ref{eq:p1-gamma}, period-one price will increase while \ref{eq:p2-gamma} shows prices will decrease with $\gamma$. Therefore, for any $p_1^*, \ p_2^* > 0$, $R$ increases with $\gamma$, implying consumers are priced higher in the first period relative to the second period as $\gamma$ increases.
@@ -296,6 +298,7 @@ From equation \ref{eq:pi-gamma}, profit will display different responses to chan
 \includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-history-profit-change.pdf}
 \caption{Percentage change in profit conditional on the initial state and period-one choice, relative to the same history at $\gamma=0$.}
 \label{fig:supply-history-profit}
+\caption*{\footnotesize\textit{Note.} Panels identify the initial choice and curves identify the period 1 choice. Each percentage compares profit along that path with profit along the same path for a consumer indifferent to switching ($\gamma=0$).}
 \end{figure}
 
 Figure~\ref{fig:supply-history-profit} illustrates how profitability varies with switching preferences and realized purchase histories. For switching-averse consumers, profits are highest following consecutive inside purchases, exhibiting the value of retaining consumers who prefer repeated consumption. Alternatively, consumers with positive switching preferences provide conditional profitability  increases following an outside period one purchase. These consumers become more valuable as their likelihood of switching to the inside good in period-two increases since the firm can charge a higher price in the second period. The difference in profit responses illustrates the importance of the continuation-profit term in the first-period pricing decision. Switching-averse consumers are beneficial to retain, while novelty-seeking consumers make the outside state more profitable in the first period. Switching preferences alter both the profitability of individual purchase histories as well as the firm's incentive to influence future consumption states. 
@@ -341,6 +344,7 @@ The difference in type-specific targeting versus the fixed-belief benchmark is d
         {assets/pricing_comparison/theory-prices.pdf}
     \caption{Theoretical pricing given equal distribution.}
     \label{fig:theory-prices-equal}
+\caption*{\footnotesize\textit{Note.} Each type has a 20\% share. Within each panel the common price applies to all types. The type-known price uses the consumer’s switching preference. Panels distinguish the initial choice in period 1 and the preceding choice in period 2. Prices are in dollars.}
 \end{figure}
 
 Figure \ref{fig:theory-prices-equal} depicts the pricing decision under a distribution with an equal amount of consumers in each quintile. For the initially inside, the known price distribution still follows the convex shape presented in figure~\ref{fig:supply-prices}. However, the firm biases prices towards the level they would charge consumers in the first quintile of the type distribution since they exhibit the highest willingness to pay despite high prices. This makes them the most profitable group. For the outside, we see the linearly increasing pattern in both periods. Through welfare analysis, we can understand which consumers are most impacted by the different pricing regimes. 
@@ -351,6 +355,7 @@ Figure \ref{fig:theory-prices-equal} depicts the pricing decision under a distri
       {../draft_1118/assets/theory_distribution_sensitivity/theory-prices-majority--2.5.pdf}
     \caption{Theoretical pricing given low biased distribution.}
     \label{fig:theory-prices-low}
+\caption*{\footnotesize\textit{Note.} The type with $\gamma=-2.5$ has a 50\% share. Each other type has a 10\% share. Within each panel the common price applies to all types. The type-known price uses the consumer’s switching preference. Panels distinguish the initial choice in period 1 and the preceding choice in period 2. Prices are in dollars.}
 \end{figure}
 
 Figure~\ref{fig:theory-prices-low} depicts the pricing decision under a distribution which is mostly consumers with low switching preferences. While the within-history patterns look similar, with inside consumers having prices biased towards the low type targeted price and outside consumers being around the targeted price for a consumer with no preference for switching. However, the firm now varies its pricing by history in this schema. For the inside consumer, the uniform price is higher than the outside consumer. This reflects the fact that they can price highly given a majority of the distribution has the higher willingness to pay that accompanies state dependence. Outside consumers see a lower uniform price, with the firm still trying to induce purchase through price reductions. The difference is even larger in period two, with the firm charging previously inside consumers more and attempting to attract previously outside consumers with reductions in price. Thus, changing the distributional assumption does not vary the within-history pricing greatly, primarily shifting the uniform price towards the targeted level of whichever consumer is most represented. However, across-history there are substantial changes in the pricing levels, driven mainly by how consumers' purchase probability changes with $\gamma$. This leads to differences in how the firm will price to attract consumers between periods or otherwise price to take advantage of consumers who are very switching-prone in consumption.
@@ -477,7 +482,7 @@ Consumers in the full sample are around 52 years old, have lower median earnings
 The heatmap in figure \ref{fig:flavor-heat} depicts switching patterns for the three flavor categories between consecutive shopping weeks. For instance, conditional on choosing other in the last shopping week, consumers choose other again in 76\% of consecutive purchase-week pairs. Plain also has a high rate of repetition of 83\%. This is likely a more natural occurrence as plain is a more unique flavor. Berry-to-berry is observed in 80\% of consecutive period flavor pairs. Overall, the heatmap indicates the presence of both flavor-persistence and switching behavior between aggregated categories, motivating the estimation of heterogeneous switching preferences. Using the data as motivation, I move to demand estimation.
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{assets/plain_only_20261130/aggregated_flavors/flavor_transitions.pdf}
+  \includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{assets/plain_only_20261130/aggregated_flavors/flavor_transitions_rising.pdf}
   \caption{Flavor switching paths (aggregated flavor categories). The descriptive sample includes pairs of adjacent calendar weeks in which a single-person repeat matched yogurt buyer purchased exactly one grouped flavor in each week.}
   \label{fig:flavor-heat}
 \end{figure}
@@ -505,7 +510,8 @@ of flavor $j$ purchased in week $t$. For observed shopping-panel weeks, let util
 \end{align}
 Deterministic utility is comprised of an inside constant, $\beta_0$ and $\beta_j$ is a flavor-specific constant which is common across households, $\gamma_i$ captures heterogeneous switching preferences, $\alpha_i$ captures heterogeneous price sensitivity. Finally, there is a type-I extreme value shock. 
 
-Novelty is the share of the previous week's consumption basket consisting of flavors other than $j$:
+Let \(\mathcal T_i\) denote the set of shopping-panel weeks for consumer \(i\), and let \(\mathcal H_i\subseteq\mathcal T_i\) denote the subset of weeks in which yogurt is purchased. For \(t\in\mathcal H_i\), novelty is the share of the previous week's consumption basket consisting of flavors other than $j$:
+
 \begin{equation}
  N_{ijt}=\begin{cases}
  \displaystyle\sum_{k\in\mathcal J,\,k\ne j}w_{ik,t-1}=1-w_{ij,t-1},
@@ -515,9 +521,8 @@ Novelty is the share of the previous week's consumption basket consisting of fla
  \label{eq:empirical-novelty}
 \end{equation}
 
-Novelty takes the place of the binary switching indicator $d(h_{t-1})$ from the theoretical specification. Since consumers are not observed to purchase single units of yogurt often, I need to use a multi-purchase measure of switching. 
+Novelty takes the place of the binary switching indicator $d(h_{t-1})$ from the theoretical specification. Since consumers are not observed to purchase single units of yogurt often, I need to use a multi-purchase measure of switching. Define the share of a flavor $j$ in a consumption basket as
 
-Let \(\mathcal T_i\) denote the set of shopping-panel weeks for consumer \(i\), and let \(\mathcal H_i\subseteq\mathcal T_i\) denote the subset of weeks in which yogurt is purchased. For \(t\in\mathcal H_i\), the share of each inside flavor in the consumer's purchase basket is
 \begin{equation}
  w_{ijt}=\frac{y_{ijt}}{Q_{it}},\qquad t\in\mathcal H_i.
 \end{equation}
@@ -526,7 +531,7 @@ where,
  Q_{it}&=\sum_{j\in\mathcal J}y_{ijt}.
 \end{align}
 
-Since $0\le w_{ij,t-1}\le1$, novelty satisfies $N_{ijt}\in[0,1]$. It equals one when last week's basket contained other flavors and no $j$, and zero when the basket contained only $j$. Further, if the household did not purchase yogurt last period, novelty is also equal to zero. Suppose last week a consumer bought three berry yogurts and one plain yogurt. The novelty of each possible flavor choice this week is
+Since $0\le w_{ij,t-1}\le1$, novelty satisfies $N_{ijt}\in[0,1]$. It equals one when last week's basket contained other flavors and no $j$, and zero when the basket contained only $j$. Further, if the household did not purchase yogurt last period, novelty is unaltered from the last yogurt purchase. Suppose last week a consumer bought three berry yogurts and one plain yogurt. The novelty of each possible flavor choice this week is
 \begin{equation}
  \begin{aligned}
  N_{i,\mathrm{berry},t}&=1-\frac{3}{4}=0.25,\\
@@ -535,7 +540,7 @@ Since $0\le w_{ij,t-1}\le1$, novelty satisfies $N_{ijt}\in[0,1]$. It equals one 
  \end{aligned}
  \label{eq:novelty-example}
 \end{equation}
-Choosing berry differs from 25\% of last period's purchases, the plain yogurt; choosing plain differs from 75\%, the three berry yogurts; choosing other differs entirely from last week's consumption basket. Thus $N_{ijt}$ measures switching intensity relative to the previous basket for a possible choice of $j$, rather than the realized change in the entire basket. Its contribution to utility is $\gamma_iN_{ijt}$: positive $\gamma_i$ rewards novelty, while negative $\gamma_i$ penalizes it.
+Choosing berry differs from 25\% of the last observed period's purchases, the plain yogurt; choosing plain differs from 75\%, the three berry yogurts; choosing other differs entirely from the last week's consumption basket. Thus $N_{ijt}$ measures switching intensity relative to the previous basket for a possible choice of $j$, rather than the realized change in the entire basket. Its contribution to utility is $\gamma_iN_{ijt}$: positive $\gamma_i$ rewards novelty, while negative $\gamma_i$ penalizes it.
 
 Choice probabilities are given by,
 \begin{align}
@@ -642,7 +647,7 @@ Because consumers make multiple consumption decisions within a week, I model wee
 \subsection{Estimation Results}
 \label{sec:results}
 
-\input{../../../../novelty_corrected_mapping_controlled/demand-estimates.tex}
+\input{assets/demand-estimates-log.tex}
 
 \begin{figure}[htbp]
 \centering

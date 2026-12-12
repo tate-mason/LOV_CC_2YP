@@ -590,16 +590,17 @@ def add_stocks(weekly, habit_weight=0.7, novelty_measure="previous_share",
                stock_retention=DEFAULT_STOCK_RETENTION, stock_measure=DEFAULT_STOCK_MEASURE):
     """Record average purchase-share history and novelty before current purchases.
 
+    last_purchase_share: retain the last nonempty basket across all gaps.
     previous_share: legacy N = 1 - own share in the preceding calendar week.
     lagged_switch_away: N in t is the binary switch-away event from t-2 to t-1.
-    Both transitions must be adjacent calendar weeks; missing history gives 0.
+    For lagged_switch_away, both transitions must be adjacent calendar weeks; missing history gives 0.
     Average: H_t = mean of all preceding observed purchase-week shares.
     Empty prehistory gives zero; missing calendar weeks add no occasions.
     Decaying and cumulative measures remain available for saved-fit reproduction.
     """
     update_history(np.zeros(len(FLAVORS)), np.zeros(len(FLAVORS)), 0,
                    measure=stock_measure, retention=stock_retention)
-    if novelty_measure not in {"previous_share", "lagged_switch_away"}:
+    if novelty_measure not in {"previous_share", "last_purchase_share", "lagged_switch_away"}:
         raise ValueError("Unknown novelty measure: " + str(novelty_measure))
     result = (
         weekly.sort_values(["household_code", "week"]).reset_index(drop=True).copy()
@@ -610,6 +611,7 @@ def add_stocks(weekly, habit_weight=0.7, novelty_measure="previous_share",
     for _, group in result.groupby("household_code", sort=False):
         stock = np.zeros(len(FLAVORS))
         occasions = 0
+        last_novelty = np.zeros(len(FLAVORS))
         previous_share = np.zeros(len(FLAVORS))
         previous_week = None
         previous_event = np.zeros(len(FLAVORS))
@@ -622,13 +624,18 @@ def add_stocks(weekly, habit_weight=0.7, novelty_measure="previous_share",
             stocks[index] = stock
             history_occasions[index] = occasions
             adjacent = previous_week is not None and (row["week"] - previous_week).days == 7
-            if adjacent:
+            if novelty_measure == "last_purchase_share":
+                novelty[index] = last_novelty
+            elif adjacent:
                 novelty[index] = (previous_share.sum() - previous_share
                                   if novelty_measure == "previous_share" else previous_event)
             counts = row[FLAVORS].to_numpy(float)
             current_share = counts / counts.sum() if counts.sum() > 0 else np.zeros(len(FLAVORS))
             previous_event = (switch_away_event(previous_share, current_share)
                               if adjacent else np.zeros(len(FLAVORS)))
+            # Update only after scoring this choice. Habit stocks still use actual weekly shares.
+            if novelty_measure == "last_purchase_share" and counts.sum() > 0:
+                last_novelty = 1.0 - current_share
             previous_share = current_share
             previous_week = row["week"]
     if stock_measure == "average":
@@ -1401,8 +1408,8 @@ def read_command_line(settings):
     )
     parser.add_argument("--bootstrap-reps", type=int, default=49)
     parser.add_argument("--bootstrap-starts", type=int, default=2)
-    parser.add_argument("--novelty-measure", choices=["previous_share", "lagged_switch_away"],
-                        default="previous_share", help="Legacy share or lagged binary recovery event")
+    parser.add_argument("--novelty-measure", choices=["previous_share", "last_purchase_share", "lagged_switch_away"],
+                        default="previous_share", help="Calendar share, last purchase share or lagged binary recovery event")
     parser.add_argument("--habit-weight", type=float, default=0.7)
     parser.add_argument("--stock-measure", choices=["average", "decaying", "cumulative"],
                         default=DEFAULT_STOCK_MEASURE)

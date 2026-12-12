@@ -125,7 +125,7 @@ if __name__ == '__main__':
     p.add_argument('--panel',type=Path)
     p.add_argument('--flavor-spec',choices=['three','five'],default='three')
     p.add_argument('--observation-mode',choices=['observed_panel','purchase_weeks'],default='observed_panel')
-    p.add_argument('--novelty-measure',choices=['previous_share'],default='previous_share')
+    p.add_argument('--novelty-measure',choices=['previous_share','last_purchase_share'],default='previous_share')
     p.add_argument('--first-year',type=int,default=2006)
     p.add_argument('--last-year',type=int,default=2015)
     p.add_argument('--capacity',type=int,default=7)

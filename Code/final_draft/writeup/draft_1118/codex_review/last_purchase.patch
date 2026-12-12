@@ -1,0 +1,140 @@
+diff --git a/Code/final_simple/demand/estimation.py b/Code/final_simple/demand/estimation.py
+index 4087b78..ac31e62 100644
+--- a/Code/final_simple/demand/estimation.py
++++ b/Code/final_simple/demand/estimation.py
+@@ -590,16 +590,17 @@ def add_stocks(weekly, habit_weight=0.7, novelty_measure="previous_share",
+                stock_retention=DEFAULT_STOCK_RETENTION, stock_measure=DEFAULT_STOCK_MEASURE):
+     """Record average purchase-share history and novelty before current purchases.
+ 
++    last_purchase_share: retain the last nonempty basket across all gaps.
+     previous_share: legacy N = 1 - own share in the preceding calendar week.
+     lagged_switch_away: N in t is the binary switch-away event from t-2 to t-1.
+-    Both transitions must be adjacent calendar weeks; missing history gives 0.
++    For lagged_switch_away, both transitions must be adjacent calendar weeks; missing history gives 0.
+     Average: H_t = mean of all preceding observed purchase-week shares.
+     Empty prehistory gives zero; missing calendar weeks add no occasions.
+     Decaying and cumulative measures remain available for saved-fit reproduction.
+     """
+     update_history(np.zeros(len(FLAVORS)), np.zeros(len(FLAVORS)), 0,
+                    measure=stock_measure, retention=stock_retention)
+-    if novelty_measure not in {"previous_share", "lagged_switch_away"}:
++    if novelty_measure not in {"previous_share", "last_purchase_share", "lagged_switch_away"}:
+         raise ValueError("Unknown novelty measure: " + str(novelty_measure))
+     result = (
+         weekly.sort_values(["household_code", "week"]).reset_index(drop=True).copy()
+@@ -610,6 +611,7 @@ def add_stocks(weekly, habit_weight=0.7, novelty_measure="previous_share",
+     for _, group in result.groupby("household_code", sort=False):
+         stock = np.zeros(len(FLAVORS))
+         occasions = 0
++        last_novelty = np.zeros(len(FLAVORS))
+         previous_share = np.zeros(len(FLAVORS))
+         previous_week = None
+         previous_event = np.zeros(len(FLAVORS))
+@@ -622,13 +624,18 @@ def add_stocks(weekly, habit_weight=0.7, novelty_measure="previous_share",
+             stocks[index] = stock
+             history_occasions[index] = occasions
+             adjacent = previous_week is not None and (row["week"] - previous_week).days == 7
+-            if adjacent:
++            if novelty_measure == "last_purchase_share":
++                novelty[index] = last_novelty
++            elif adjacent:
+                 novelty[index] = (previous_share.sum() - previous_share
+                                   if novelty_measure == "previous_share" else previous_event)
+             counts = row[FLAVORS].to_numpy(float)
+             current_share = counts / counts.sum() if counts.sum() > 0 else np.zeros(len(FLAVORS))
+             previous_event = (switch_away_event(previous_share, current_share)
+                               if adjacent else np.zeros(len(FLAVORS)))
++            # Update only after scoring this choice. Habit stocks still use actual weekly shares.
++            if novelty_measure == "last_purchase_share" and counts.sum() > 0:
++                last_novelty = 1.0 - current_share
+             previous_share = current_share
+             previous_week = row["week"]
+     if stock_measure == "average":
+@@ -1401,8 +1408,8 @@ def read_command_line(settings):
+     )
+     parser.add_argument("--bootstrap-reps", type=int, default=49)
+     parser.add_argument("--bootstrap-starts", type=int, default=2)
+-    parser.add_argument("--novelty-measure", choices=["previous_share", "lagged_switch_away"],
+-                        default="previous_share", help="Legacy share or lagged binary recovery event")
++    parser.add_argument("--novelty-measure", choices=["previous_share", "last_purchase_share", "lagged_switch_away"],
++                        default="previous_share", help="Calendar share, last purchase share or lagged binary recovery event")
+     parser.add_argument("--habit-weight", type=float, default=0.7)
+     parser.add_argument("--stock-measure", choices=["average", "decaying", "cumulative"],
+                         default=DEFAULT_STOCK_MEASURE)
+diff --git a/Code/final_simple/experiments/estimate.py b/Code/final_simple/experiments/estimate.py
+index 6c7a59b..1e5e8dc 100644
+--- a/Code/final_simple/experiments/estimate.py
++++ b/Code/final_simple/experiments/estimate.py
+@@ -125,7 +125,7 @@ if __name__ == '__main__':
+     p.add_argument('--panel',type=Path)
+     p.add_argument('--flavor-spec',choices=['three','five'],default='three')
+     p.add_argument('--observation-mode',choices=['observed_panel','purchase_weeks'],default='observed_panel')
+-    p.add_argument('--novelty-measure',choices=['previous_share'],default='previous_share')
++    p.add_argument('--novelty-measure',choices=['previous_share','last_purchase_share'],default='previous_share')
+     p.add_argument('--first-year',type=int,default=2006)
+     p.add_argument('--last-year',type=int,default=2015)
+     p.add_argument('--capacity',type=int,default=7)
+diff --git a/Code/final_simple/server/run_corrected_novelty.py b/Code/final_simple/server/run_corrected_novelty.py
+index 8bf1d61..449485f 100644
+--- a/Code/final_simple/server/run_corrected_novelty.py
++++ b/Code/final_simple/server/run_corrected_novelty.py
+@@ -236,11 +236,11 @@ def run(args, status):
+     if sources["final_simple/flavor_specs.py"] != CLASSIFIER_SHA256:
+         raise RunError("Classifier source does not match the audited corrected version.")
+     manifest = dict(
+-        settings=EXPECTED, classifier_revision="5a0f5bb8aaedcfb1835182fd1a58ba89d19881ff",
++        settings=dict(EXPECTED, novelty_measure="last_purchase_share"), classifier_revision="5a0f5bb8aaedcfb1835182fd1a58ba89d19881ff",
+         code_revision=args.code_revision, source_sha256=sources,
+         baseline_fit_sha256=hashlib.sha256((args.baseline_fit / "fit.json").read_bytes()).hexdigest(),
+         likelihood="demand_models.objective: count-weighted multinomial by household",
+-        novelty="estimation.add_stocks: 1 minus adjacent-calendar basket share, otherwise zero",
++        novelty="estimation.add_stocks: 1 minus last nonempty basket share across all gaps, zero before first purchase",
+         outside="estimation.prepare_data: max(7 - packages, 0)",
+         first_stage=("estimation.add_price_controls: separate flavor OLS, DMA, year-quarter "
+                      "and recurring week-of-quarter effects, all three novelty controls, "
+@@ -281,6 +281,12 @@ def run(args, status):
+             raise RunError("Outside counts failed validation.")
+         novelty = data["novelty"]
+         sums = novelty.sum(axis=1)
++        # Filtered weeks may contain purchases. Once history exists it cannot disappear.
++        seen = pd.Series((inside > 0) | (sums > 0)).groupby(
++            frame["household_code"].to_numpy(), sort=False).cummax()
++        prior = seen.groupby(frame["household_code"].to_numpy(), sort=False).shift(fill_value=False)
++        if not np.isclose(sums[prior.to_numpy()], 2).all():
++            raise RunError("Novelty history was lost after a yogurt purchase.")
+         if (not np.array_equal(data["xi"], novelty) or not np.isfinite(novelty).all()
+                 or (novelty < -1e-10).any() or (novelty > 1 + 1e-10).any()
+                 or not (np.isclose(sums, 0) | np.isclose(sums, 2)).all()):
+@@ -300,6 +306,8 @@ def run(args, status):
+ 
+     status["phase"] = "prepare corrected controlled estimation sample"
+     diagnostics = {}
++    # Only the archived replication above uses calendar-adjacent shares.
++    settings.novelty_measure = "last_purchase_share"
+     settings.output = args.output / "fit"
+     estimate(settings, resolved_flavors=mapping, validate_inputs=validate, diagnostics=diagnostics)
+     write_json(args.output / "optimization.json", diagnostics)
+@@ -317,8 +325,8 @@ def main():
+         require_server()
+         for path in (args.baseline_fit, args.descriptor_reference, args.output):
+             require_data_path(path)
+-        if args.output.name != "novelty_corrected_mapping_controlled":
+-            raise RunError("Choose a new output directory named novelty_corrected_mapping_controlled.")
++        if not args.output.name.startswith("novelty_last_purchase_"):
++            raise RunError("Choose a new output directory with prefix novelty_last_purchase_.")
+         if not args.descriptor_reference.is_file():
+             raise RunError("The corrected descriptor reference does not exist.")
+         args.output.mkdir(parents=False, exist_ok=False, mode=0o700)
+diff --git a/Code/final_simple/server/run_corrected_novelty.sh b/Code/final_simple/server/run_corrected_novelty.sh
+index 3dc90fb..4a46168 100644
+--- a/Code/final_simple/server/run_corrected_novelty.sh
++++ b/Code/final_simple/server/run_corrected_novelty.sh
+@@ -22,7 +22,7 @@ if [[ $# == 0 ]]; then
+     if [[ ! -f "$reference" ]]; then
+         reference="$root/nielsen_extracts/nielsen_extracts/RMS/Reference_Documentation/2006-2020_Documentation/Latest_Flavor_2010.csv"
+     fi
+-    set -- "$fit" "$reference" "$root/novelty_corrected_mapping_controlled"
++    set -- "$fit" "$reference" "$root/novelty_last_purchase_${SLURM_JOB_ID}"
+ elif [[ $# != 3 ]]; then
+     echo "Usage: sbatch $0 [ORIGINAL_FIT_DIR DESCRIPTOR_CSV NEW_OUTPUT_DIR]" >&2
+     exit 1

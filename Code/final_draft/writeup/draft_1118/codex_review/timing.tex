@@ -1,0 +1,10 @@
+\section*{Timing and interpretation}
+\paragraph{Shopping weeks.} A household enters the weekly panel whenever it records at least one shopping trip. We sum yogurt packages by flavor across all trips that week. A week with any yogurt purchase is a yogurt purchase week, even if another trip contains no yogurt. A week with shopping but no yogurt is a zero-yogurt week.
+
+\paragraph{Outside counts in the fitted flavor model.} The model assigns $\max(7-Q_{it},0)$ outside choices when the household buys $Q_{it}$ yogurt packages. For example, a household that buys three packages on one trip and none on another contributes three inside choices and four outside choices. The number of trips does not determine the outside count.
+
+\paragraph{Corrected novelty for the refit.} Before the first yogurt purchase, all flavor indices are zero. Thereafter, novelty for flavor $j$ equals one minus its package share in the most recent prior yogurt basket. Shopping weeks without yogurt and calendar gaps leave the basket unchanged. A new purchase replaces the basket only after that week's choices are evaluated. Table 6 in this preview uses the earlier estimates, which reset history. The corrected estimates are pending.
+
+\paragraph{Figure 8.} Both weeks must contain yogurt purchases, and they must be adjacent calendar weeks. Multiple packages qualify if they all belong to one grouped flavor within each week. A gap or a mixed-flavor week breaks the pair.
+
+\paragraph{Separate binary experiment.} In the pooled category model each observed shopping week contributes one choice, any yogurt or none. Calendar gaps do not advance the sequence. The first observed week initializes history and the next two observed weeks are the pricing periods.

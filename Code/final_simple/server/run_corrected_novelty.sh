@@ -22,7 +22,7 @@ if [[ $# == 0 ]]; then
     if [[ ! -f "$reference" ]]; then
         reference="$root/nielsen_extracts/nielsen_extracts/RMS/Reference_Documentation/2006-2020_Documentation/Latest_Flavor_2010.csv"
     fi
-    set -- "$fit" "$reference" "$root/novelty_corrected_mapping_controlled"
+    set -- "$fit" "$reference" "$root/novelty_last_purchase_${SLURM_JOB_ID}"
 elif [[ $# != 3 ]]; then
     echo "Usage: sbatch $0 [ORIGINAL_FIT_DIR DESCRIPTOR_CSV NEW_OUTPUT_DIR]" >&2
     exit 1

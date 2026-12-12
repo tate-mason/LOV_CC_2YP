@@ -236,11 +236,11 @@ def run(args, status):
     if sources["final_simple/flavor_specs.py"] != CLASSIFIER_SHA256:
         raise RunError("Classifier source does not match the audited corrected version.")
     manifest = dict(
-        settings=EXPECTED, classifier_revision="5a0f5bb8aaedcfb1835182fd1a58ba89d19881ff",
+        settings=dict(EXPECTED, novelty_measure="last_purchase_share"), classifier_revision="5a0f5bb8aaedcfb1835182fd1a58ba89d19881ff",
         code_revision=args.code_revision, source_sha256=sources,
         baseline_fit_sha256=hashlib.sha256((args.baseline_fit / "fit.json").read_bytes()).hexdigest(),
         likelihood="demand_models.objective: count-weighted multinomial by household",
-        novelty="estimation.add_stocks: 1 minus adjacent-calendar basket share, otherwise zero",
+        novelty="estimation.add_stocks: 1 minus last nonempty basket share across all gaps, zero before first purchase",
         outside="estimation.prepare_data: max(7 - packages, 0)",
         first_stage=("estimation.add_price_controls: separate flavor OLS, DMA, year-quarter "
                      "and recurring week-of-quarter effects, all three novelty controls, "
@@ -281,6 +281,12 @@ def run(args, status):
             raise RunError("Outside counts failed validation.")
         novelty = data["novelty"]
         sums = novelty.sum(axis=1)
+        # Filtered weeks may contain purchases. Once history exists it cannot disappear.
+        seen = pd.Series((inside > 0) | (sums > 0)).groupby(
+            frame["household_code"].to_numpy(), sort=False).cummax()
+        prior = seen.groupby(frame["household_code"].to_numpy(), sort=False).shift(fill_value=False)
+        if not np.isclose(sums[prior.to_numpy()], 2).all():
+            raise RunError("Novelty history was lost after a yogurt purchase.")
         if (not np.array_equal(data["xi"], novelty) or not np.isfinite(novelty).all()
                 or (novelty < -1e-10).any() or (novelty > 1 + 1e-10).any()
                 or not (np.isclose(sums, 0) | np.isclose(sums, 2)).all()):
@@ -300,6 +306,8 @@ def run(args, status):
 
     status["phase"] = "prepare corrected controlled estimation sample"
     diagnostics = {}
+    # Only the archived replication above uses calendar-adjacent shares.
+    settings.novelty_measure = "last_purchase_share"
     settings.output = args.output / "fit"
     estimate(settings, resolved_flavors=mapping, validate_inputs=validate, diagnostics=diagnostics)
     write_json(args.output / "optimization.json", diagnostics)
@@ -317,8 +325,8 @@ def main():
         require_server()
         for path in (args.baseline_fit, args.descriptor_reference, args.output):
             require_data_path(path)
-        if args.output.name != "novelty_corrected_mapping_controlled":
-            raise RunError("Choose a new output directory named novelty_corrected_mapping_controlled.")
+        if not args.output.name.startswith("novelty_last_purchase_"):
+            raise RunError("Choose a new output directory with prefix novelty_last_purchase_.")
         if not args.descriptor_reference.is_file():
             raise RunError("The corrected descriptor reference does not exist.")
         args.output.mkdir(parents=False, exist_ok=False, mode=0o700)

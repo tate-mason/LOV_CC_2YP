@@ -1,0 +1,34 @@
+{
+  "old_households": 15752,
+  "corrected_households": 15760,
+  "common_households": 15748,
+  "old_weeks": 2034618,
+  "corrected_weeks": 2056580,
+  "common_weeks": 2019516,
+  "households_entered": 12,
+  "households_exited": 4,
+  "weeks_entered": 37064,
+  "weeks_exited": 15102,
+  "old_calendar": {
+    "observed_panel_weeks": 3014425,
+    "unmatched_or_invalid_yogurt_weeks": 423281,
+    "zero_purchase_weeks": 2348144,
+    "matched_purchase_weeks": 243000,
+    "zero_weeks_using_market_prices": 2290746,
+    "retained_weeks": 2034618,
+    "retained_zero_purchase_weeks": 1792368,
+    "retained_households": 15752,
+    "zero_week_price_rule": "Observed trip store; missing flavors use same-week consumer-DMA means; require all flavors."
+  },
+  "corrected_calendar": {
+    "observed_panel_weeks": 3014425,
+    "unmatched_or_invalid_yogurt_weeks": 423281,
+    "zero_purchase_weeks": 2348144,
+    "matched_purchase_weeks": 243000,
+    "zero_weeks_using_market_prices": 2287552,
+    "retained_weeks": 2056580,
+    "retained_zero_purchase_weeks": 1814475,
+    "retained_households": 15760,
+    "zero_week_price_rule": "Observed trip store; missing flavors use same-week consumer-DMA means; require all flavors."
+  }
+}

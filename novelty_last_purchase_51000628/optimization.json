@@ -1,0 +1,29 @@
+{
+  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "starts": [
+    {
+      "converged": true,
+      "status": 0,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 32,
+      "evaluations": 41,
+      "nll": 3821173.687558713
+    },
+    {
+      "converged": true,
+      "status": 0,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 26,
+      "evaluations": 31,
+      "nll": 3821173.687518039
+    },
+    {
+      "converged": true,
+      "status": 0,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 24,
+      "evaluations": 27,
+      "nll": 3821173.6875335183
+    }
+  ]
+}

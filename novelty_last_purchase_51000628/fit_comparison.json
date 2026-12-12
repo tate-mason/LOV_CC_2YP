@@ -1,0 +1,28 @@
+{
+  "old": {
+    "households": 15752,
+    "weeks": 2034618,
+    "nll": 3728319.509921966,
+    "converged": true,
+    "inference": {
+      "method": "observed-information Hessian",
+      "conditional_on": "estimated price controls, retail instruments, and fixed integration draws",
+      "first_stage_uncertainty": "not included",
+      "robust": false,
+      "status": "computed; normal 95% intervals; first-stage uncertainty omitted"
+    }
+  },
+  "corrected": {
+    "households": 15760,
+    "weeks": 2056580,
+    "nll": 3821173.687518039,
+    "converged": true,
+    "inference": {
+      "method": "observed-information Hessian",
+      "conditional_on": "estimated price controls, retail instruments, and fixed integration draws",
+      "first_stage_uncertainty": "not included",
+      "robust": false,
+      "status": "computed; normal 95% intervals; first-stage uncertainty omitted"
+    }
+  }
+}

@@ -4,7 +4,7 @@
 \section{Simulated Purchase Paths with Observed Prices}
 \label{app:observed}
 
-I use the estimated demand parameters from Section~4 to calibrate the two-period monopoly pricing exercise. The firm sells plain yogurt and treats other purchases as the outside option. The inside-good constant is $\beta_0+\beta_{\mathrm{plain}}=-0.8904$, and mean estimated price sensitivity is $-3.5331$. Switching preferences have an estimated mean of $-0.7366$ and standard deviation of $2.0328$.
+I use the estimated demand parameters from Section~4 to calibrate the two-period monopoly pricing exercise. The firm sells plain yogurt and treats other purchases as the outside option. The inside-good constant is $\beta_0+\beta_{\mathrm{plain}}=-0.6714$, and mean estimated price sensitivity is $-3.7327$. Switching preferences have an estimated mean of $-0.9349$ and standard deviation of $1.9240$.
 
 The empirical model measures novelty using shares of the previous yogurt basket. In the pricing exercise, I use the estimated distribution of these preferences to calibrate the binary inside/outside switching model. This is a mapping from the empirical novelty preference to the theoretical switching preference, rather than a separate estimate of inside/outside switching behavior.
 
@@ -42,16 +42,16 @@ Used pairs, period two & 4,957 & 2.91 & 1.66 & 0.85 & 2.89 & 5.99 \\
 \subsection{Switching Types and Pricing Regimes}
 I trim the fitted switching distribution at the fifth and ninety-fifth percentiles and divide the remaining distribution into five equally weighted quintiles, with 25 integration points per quintile. I use the same switching-type distribution for both initial histories: previously plain yogurt and previously outside.
 
-For each observed baseline price, the firm chooses a discount between zero and 100\%. The offered price equals the baseline price multiplied by one minus the discount, so prices are nonnegative and do not exceed the observed baseline. Under common-discount pricing, the firm observes history and the baseline price environment, but not switching quintile. Targeted pricing also conditions the discount on quintile.
+For each observed baseline price, the firm chooses a discount between zero and 100\%. The offered price equals the baseline price multiplied by one minus the discount, so prices are nonnegative and do not exceed the observed baseline. Under uniform pricing, the firm observes history and the baseline price environment, but not switching quintile. Targeted pricing also conditions the discount on quintile.
 
-The firm solves the pricing problem through backward induction. The period-one choice determines which purchase history enters period two. Under common pricing, type weights do not change following a purchase or nonpurchase, so the firm does not learn about type between periods.
+The firm solves the pricing problem through backward induction. The period-one choice determines which purchase history enters period two. Under uniform pricing, type weights do not change following a purchase or nonpurchase, so the firm does not learn about type between periods.
 
 \subsection{Simulated Histories and Welfare}
 I calculate expected outcomes using the purchase probabilities from the calibrated demand model. The simulation does not take households' realized purchases as its simulated choices, and observed households are not assigned to switching quintiles. Instead, both initial histories are evaluated using the same estimated type distribution.
 
 Consumer surplus and profit are calculated under each regime. Expected period-two outcomes use each type's own probability of entering the inside or outside state, before averaging across types and the weighted price environments. This captures how targeting changes first-period purchases and, consequently, the distribution of future histories.
 
-The period-specific consumer-surplus and profit tables following this appendix section report targeted minus common-discount outcomes. They distinguish the current-period changes from changes in expected continuation outcomes. A discount can raise first-period consumer surplus while lowering expected second-period surplus, and the firm can accept lower current profit in exchange for higher continuation profit. The consumer-surplus level table is also useful when the common-pricing baseline is close to zero, since a small dollar change can then produce a very large percentage change.
+The period-specific consumer-surplus and profit tables following this appendix section report targeted minus uniform-pricing outcomes. They distinguish the current-period changes from changes in expected continuation outcomes. A discount can raise first-period consumer surplus while lowering expected second-period surplus, and the firm can accept lower current profit in exchange for higher continuation profit. The consumer-surplus level table is also useful when the uniform-pricing baseline is close to zero, since a small dollar change can then produce a very large percentage change.
 
 % The main manuscript already inputs these existing exhibits after this file:
 %   appendix_cs_by_period

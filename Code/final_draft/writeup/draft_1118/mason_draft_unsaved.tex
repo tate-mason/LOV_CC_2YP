@@ -1,0 +1,798 @@
+\documentclass[12pt]{article}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{bbm}
+
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[authoryear,round]{natbib}
+
+\usepackage[
+    colorlinks=true,
+    citecolor=blue,
+    linkcolor=blue,
+    urlcolor=blue
+]{hyperref}
+
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+% ============================================================
+% THEOREM ENVIRONMENTS
+% ============================================================
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{assumption}{Assumption}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% ============================================================
+% CUSTOM COMMANDS
+% ============================================================
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+
+% ============================================================
+% TITLE
+% ============================================================
+
+\title{Dynamic Pricing with Preferences for Product Switching}
+\author{Tate Mason}
+\date{\today}
+
+ %============================================================
+% DOCUMENT
+ %============================================================
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  This paper investigates the welfare consequences of price discrimination based on heterogeneous preferences for switching. I propose a dynamic monopoly pricing model in which consumers exhibit persistent tastes for product switching and evaluate optimal prices across purchase histories. Using Nielsen scanner data on single-person households in the yogurt category, I estimate a demand model, implementing a continuous measure of novelty in consumption. I then quantify the value of information on consumer types by applying the estimated distribtion of types to the theoretical model. While consumers exhibit modest habit persistence on average, there is substantial preference dispersion, with over one-third of the population gaining utility from switching. I find that the distribution of types and histories greatly influences the welfare consequences of price discrimination. Revealing types decreases overall consumer surplus by 7.92\% and increases total welfare by 0.09\% relative to a uniform pricing model, though welfare effects vary by previous consumption choices.
+\end{abstract}
+
+\newpage
+
+% ============================================================
+% INTRODUCTION
+% ============================================================
+
+\section{Introduction}
+\label{sec:introduction}
+
+% PARAGRAPH 1: keep mostly intact, pad
+% PARAGRAPH 2: motivate problem, firms will only grow in their capability to price discriminate as they collect more information on purchase habits --> pricing on repetition reasonable
+% PARAGRAPH 3: Theory: what i do, what i find
+% PARAGRAPH 4: Link empirics and theory: ambiguity of theoretical results
+% PARAGRAPH 5: Discuss empirics, estimates, wtp, pricing exercise
+% PARAGRAPH 6: Structure
+%
+% BIGGER NOTES: brag a little, hype up cool stuff, motivate the reader to keep reading.
+
+Consumers differ not only in their preferences for products, but also in how their past consumption influences future purchasing decisions. A consumer may exhibit habitual consumption patterns, with past choices reinforcing present decisions. Alternatively, consumers may prefer to switch products, gaining utility from deviating from habit to experience a new product.
+
+I examine a setting in which the firm uses these heterogeneous preferences to price discriminate according to consumers' dynamic preferences. The firm's optimal pricing strategy depends not only on a consumer's preference for switching, but also on their consumption history. A firm may offer a potential consumer who is not prone to switching a lower price in an effort to induce them to purchase their product before increasing prices in the subsequent periods to extract surplus. Alternatively, if the firm has a current consumer who exhibits state-dependence, they will raise prices since they do not need to worry about them attriting to another product.
+
+To quantify the value of information on consumer types, I first solve a two-period theoretical model for optimal prices and corresponding profits under different information regimes. Then, I estimate heterogeneous consumer preferences for switching using Nielsen HomeScan and MarketScan data before mapping the estimated distribution of types to the theoretical exercise. I find consumers display negative switching preferences on average, with substantial heterogeneity. 
+
+Using estimated of consumer preferences, I quantify welfare implications of dynmamic pricing under different information regimes through my theoretical framework. I find consumers exhibit habit persistence on average, with substantial heterogeneity. The empirical pricing model shows that welfare effects differ not only across consumer types but also across purchase histories. On average, consumers who initially bought the inside good saw consumer surplus losses of over 1\% while for consumers who bought the outside good, consumer surplus fell by more than 5\% relative to uniform pricing. The losses among the most and least switching-prone consumers outweigh gains elsewhere. Finally, firm profit increases by approximately 2\% for initially inside consumers and nearly 4.5\% for initially outside. Overall, total welfare increased by 0.09\%, driven by gains in both profits despite losses in consumer surplus.
+
+This paper is organized as follows. Section 2 reviews the prior literature, followed by the theoretical model in seection 3. I then discuss the estimation and empirical pricing model in section 4. Finally, in section 5, I conclude the paper and discuss next steps. 
+
+
+% ============================================================
+% BACKGROUND AND LITERATURE
+% ============================================================
+
+\section{Related Literature}
+\label{sec:literature}
+
+Switching costs create a dynamic tradeoff for firms under a uniform pricing scheme: attract new consumers via lowered prices or extract surplus from current ones. Theoretical work from \citet{klemperer_switching} examines the effect of switching costs on firms' incentives to compete for consumers in a two-period oligopoly model, while \citet{cabral_dynamic_2016} studies a customer-market setting over an infinite horizon. Both highlight that consumer profitability depends on their purchase history. Similarly, \citet{chen_paying_1997} and \citet{fudenberg_customer_2000} derive theoretical models which incorporate firm pricing dynamics in the face of state dependence. 
+
+State-dependence generates firm incentives to differentially price based on consumer purchase history. \citet{acquisti_conditioning_2026} uses a theoretical model to study how differing consumption paths influence firm pricing. \citet{einav_selling_2025} use an empirical framework modeling subscription services to estimate a model with consumer inertia, by which the consumer's state-dependence grows through repeated interaction with the firm. Most relatedly to this paper, \citet{dube_category_2008} empirically examine category pricing with state-dependent utility and heterogeneous consumer preferences, trying to disentangle state-dependence from unobserved consumer heterogeneity.
+
+A related empirical literature examines how past purchase behavior influences current utility through preferences for variety in consumption. \citet{mcalister_dynamic_1982} develops a model of attribute satiation, by which the consumer grows fatigued with repeated consumption of a product attribute. \citet{lattin_model_1987} develops what he calls a ``balance model'', allowing consumers to exhibit variety-seeking or loyalty through the salience of products and attributes in their consumption histories. \citet{chintagunta_variety_1999} estimates preferences for switching by measuring the distance in brand choice from one purchase occasion to the next by observed product attributes. This ``lightning-bolt model'' allows for positive and negative switching preferences, informed by consumer characteristics and observed choices. Finally, \citet{dube_multiple_2004} develops a demand model for multiple-product and multiple-unit purchases within a shopping trip, allowing for variation in the composition of consumers' purchase baskets.  
+
+I contribute to these literatures by quantifying the value of information on type conditional on a specific purchase history. I estimate a model of state-dependence inspired by \citet{lattin_model_1987} and use the estimated distribution of switching preferences to inform a two-period monopoly pricing model. This framework allows me to examine the welfare and profit implications of granting the firm information on consumer switching preferences. The quantification exercise shows that welfare implications vary by type and history under complete information, with consumer surplus effects being especially heterogeneous. 
+
+% ============================================================
+% THEORETICAL SUPPLY SIDE
+% ============================================================
+
+\section{Illustrative Model}
+\label{sec:theory}
+
+
+There is a single monopolist in the market who produces a single good $j$. There is a continuum of consumers $\mathcal{N}$ who will live for two periods, making a purchase decision $h_{it} \in \{j, 0\}$, choosing between the monopolist's good and the outside option. Consumers enter the model with a type $r$, characterized by a persistent preference for switching $\gamma_r$. They also enter with an initial purchase state $h_{i0} \in \{j, 0\}$, describing their last purchase before being seen by the firm and carry single-period history $h_{i1}$ in the second period.
+
+In the baseline specification, the firm is aware of each consumer's type $\gamma_r$ and purchase history $h_{i,t-1}$. They will use this information to price discriminate according to different combinations of type and history. For the rest of this section, I will omit consumer-specific subscripts on history, leaving just time subscripts to distinguish between which period's history is being used.
+
+\subsection{Consumer's Demand}
+\label{subsec:model-demand}
+
+Let consumer utility be defined as follows:
+
+
+\begin{align}
+U_{ijt}
+    &= \beta + \alpha p_t(h_{t-1},\gamma_r)
+       + \gamma_r q(j,h_{t-1}) + \varepsilon_{ijt},
+       \qquad \alpha<0,\\
+U_{i0t}
+    &= \gamma_r q(0,h_{t-1})+\varepsilon_{i0t},\\
+q(x,h_{t-1})
+    &= \mathbbm{1}\{x\neq h_{t-1}\},
+       \qquad x\in\{j,0\}
+\end{align}
+  
+Here, $\beta$ is baseline utility from consuming the inside option, $\alpha$ is homogeneous price sensitivity, $p_t(h_{t-1}, \gamma)$ is the type and history specific price set by the firm, $\gamma_r$ captures persistent switching preference while $q(x, h_{t-1}), \ x\in\{j,0\}$ is an indicator for switching products between periods. A consumer who switches products derives $\gamma_r$ utility from switching. If the consumer consumes the same product in both periods, they derive no added utility. Finally, $\varepsilon_{ijt}$ is a Type-I extreme value shock.
+
+Define the residual deterministic utility as
+\begin{align}
+  V_{ijt} - V_{i0t} &= \beta + \alpha p_t(h_{t-1},\gamma_r)
+       + \gamma_r \Delta q(h_{t-1}) \\
+  \Delta q(h_{t-1}) &= q(j, h_{t-1}) - q(0, h_{t-1}) \\
+  &= \begin{cases}
+    = -1 &  \text{if} \ h_{t-1}=j, \\
+    = 1 &  \text{if} \ h_{t-1}=0.
+  \end{cases}
+\end{align}
+
+From this normalization, when a switching-prone consumer switches from the inside good to the outside good, they receive an increase in utility while a switching-averse consumer would experience reduced utility. We can write choice individual choice probabilities in the form:
+
+\begin{align}
+  P_{ijt}(h_{t-1}, \gamma_r) = \frac{\exp\{\beta + \alpha p_t(h_{t-1}, \gamma_r)+\gamma_r\Delta q(h_{t-1})\}}{1 + \exp\{\beta + \alpha p_t(h_{t-1}, \gamma_r)+\gamma_r\Delta q(h_{t-1})\}}
+\end{align}
+
+Given a continuum of consumers of type $r$, we can write the inside share as equivalent to the type-specific choice probability:
+
+\begin{align*}
+s_{rjt}(h_{t-1}, \gamma_r) = P_{ijt}(h_{t-1},\gamma_r)
+\end{align*}
+
+The outside share is $1 - s_{r,t}(h_{t-1})$. Taking the derivative with respect to switching utility will yield:
+\begin{align}
+  \frac{\partial s_{r,t}(h_{t-1})}{\partial\gamma} &= \Delta q(h_{t-1})s_{r,t}(h_{t-1})(1-s_{r,t}(h_{t-1})) \label{eq:s-wrt-g}
+\end{align}
+
+Equation~\ref{eq:s-wrt-g}, it is the change in own-product purchase probability in response to changes in switching preference. Here, the sign depends on previous purchase $\Delta q(h_{t-1})$, implying the effect of $\gamma_r$ on purchase probability is through a consumer's previous purchase state.
+
+
+\subsection{Firm's Problem}
+\label{subsec:firm-problem}
+
+Define the firm's total profit function given a specific consumer type as follows:
+
+\begin{align}
+\Pi^*(h_0;\gamma_r)
+&= \max_{p_1(h_0;\gamma_r)\geq 0}
+\Big\{
+\pi_1(h_0;\gamma_r)
++ s_1(h_0;\gamma_r)\pi_2(j;\gamma_r)
++ [1-s_1(h_0;\gamma_r)]\pi_2(0;\gamma_r)
+\Big\}.\\
+  \pi_1(h_0;\gamma_r) &= s_1(h_0;\gamma_r)[p_1(h_0, \gamma_r)-c] \label{eq:t1-prof}, \\
+ \pi_2(h_1;\gamma_r)&=\max_{p_2(h_1; \gamma_r)\geq 0}s_2(h_1;\gamma_r)[p_2(h_1;\gamma_r)-c],
+ \qquad \Delta \pi_2=\pi_2(j;\gamma_r)-\pi_2(0;\gamma_r),
+\end{align}
+
+The firm's total profit is composed of period-one profit and a continuation term which accounts for both potential states of the world, the consumer purchases $j$ or they do not, in period-two given a consumer's initial state $h_0$. The firm maximizes profits $\Pi$ by choosing an optimal price given purchase history $h_0$, expected future profit $\Delta\pi_2$, and consumer type $\gamma$. Marginal cost $c$ is fixed. Thus, the firm must weigh their future prospects when setting period one prices, knowing they will price optimally in the second period. 
+
+
+\subsection{Optimal Pricing and Comparative Statics}
+\label{sec:optimal-pricing}
+
+Derivation of optimal pricing conditions requires solving the problem through backwards induction.
+
+For a given first-period choice $h_1\in\{j,0\}$, the optimal second-period price is
+\begin{align}
+ p_2^*(h_1;\gamma_r)&=c-\frac{1}{\alpha[1-s_2^*(h_1;\gamma_r)]}.
+ \label{eq:supply-terminal}
+\end{align}
+The second-period profit at the optimal price is
+\begin{equation}
+\pi^*_2(h_1;\gamma_r)=-\frac{s_2^*(h_1;\gamma_r)}{\alpha[1-s_2^*(h_1;\gamma_r)]}.
+\end{equation}
+Now, using the second period optimal pricing condition, I can derive optimal total expected profit through the first order condition of total profit with respect to period one prices,
+\begin{align}
+  p_1^*(h_0;\gamma_r)&=c-\frac{1}{\alpha(1-s^*_1(h_0;\gamma_r))}-\Delta \pi_2.
+ \label{eq:supply-first}
+\end{align}
+Expected profit at the optimum is
+\begin{equation}
+  \Pi^*(h_0;\gamma_r)=\pi_2(0;\gamma_r) - \frac{s^*_1(h_0;\gamma_r)}{\alpha(1-s^*_1(h_0;\gamma_r))}.
+\end{equation}
+
+Period-two prices are the marginal cost of the good plus a history-dependent logit markup. Period-two profit is decreasing as $\gamma$ increases after an inside purchase, since the probability of being in the inside state decreases. However, following an outside purchase, the opposite is true. This condition, while simple, is important due to the firm's forward-looking price setting in period-one. Different consumption paths lead to different expected period-two profits. Thus, the firm needs to price given either past consumption state: inside or outside.
+
+When solving for period-one prices, the optimal condition comes to marginal cost, the period-one logit markup, and the continuation value. The final term introduces the dynamic tension the firm faces in the first period. The firm will set prices to optimize total expected profit. If $\Delta\pi_2>0$, the firm will lower prices to induce an inside purchase in period one. In this scenario, the continuation value of attracting a consumer outweighs the current-period losses. If $\Delta\pi_2<0$ the firm will raise prices, preferring the consumer to enter the second-period as a previously outside consumer. Here, the consumer is more valuable to the firm in the future, since they will pay higher prices to experience the utility boost from switching. If $\Delta\pi_2=0$, the firm is left with the normal logit pricing condition. Therefore, the firm may reduce current profit in order to improve expected continuation profit.  
+
+To describe how prices and profits react to changes in $\gamma$ I derive the derivatives of different objects with respect to $\gamma$, 
+\begin{align}
+  \frac{dp_2^*(h_1)}{d\gamma} &= -\frac{\Delta q(h_1)s_2^*(h_1;\gamma_r)}{\alpha}.
+  \label{eq:p2-gamma}
+\end{align}
+\begin{align}
+  \frac{dp_1^*(h_0;\gamma_r)}{d\gamma} &= -\frac{1}{\alpha}[\underbrace{\Delta q(h_0)s_1^*(h_0;\gamma_r)}_{\text{Direct demand effect}} + \underbrace{(1-s_1^*(h_0;\gamma_r))[s_2^*(j;\gamma_r) + s_2^*(0;\gamma_r)]}_{\text{Continuation effect}}]
+ \label{eq:p1-gamma}
+\end{align}
+
+Following an inside purchase, period-two prices decrease with switching preferences in an effort to retain the consumer through a lower price. Their switching preference incentivizes purchasing outside in the second period. In period-one, prices are driven by a direct demand effect given by the first term in equation~\ref{eq:p1-gamma} and the continuation effect, the second term in \ref{eq:p1-gamma}. The direct demand effect captures how much switching preferences affect the consumer's probability of purchasing in period one. The continuation effect captures how switching preferences alter possible future consumption states. These competing forces create an ambiguous effect for the inside consumer. The direct demand effect drives prices down while the continuation effect drives prices up. 
+
+For an outside consumer in either period, prices increase with switching preference $\gamma_r$. In each period, outside consumers have higher willingness to pay for the inside good.
+For each purchase path $(h_0,h_1)\in\{(0,0),(0,j),(j,j),(j,0)\}$ such that $p_2^*(h_1;\gamma_r)\ne0$ I define the ratio of optimal prices as,
+
+\begin{align}
+  R(h_0,h_1;\gamma_r)&=\frac{p_1^*(h_0;\gamma_r)}{p_2^*(h_1;\gamma_r)}, \label{eq:p-ratio}
+\end{align}
+
+And then differentiate with respect to switching preferences,
+\begin{align}
+  \frac{dR(h_0,h_1;\gamma_r)}{d\gamma} &=\frac{p_2^*(h_1;\gamma_r)\frac{dp_1^*(h_0;\gamma_r)}{d\gamma}-p_1^*(h_0;\gamma_r)\frac{dp_2^*(h_1;\gamma_r)}{d\gamma}}{[p_2^*(h_1;\gamma_r)]^2}
+  \label{eq:p-ratio-der}
+\end{align}
+
+
+
+%\input{assets/current/supply-solutions.tex}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-prices.pdf}
+\caption{Optimal prices by switching utility and previous choice.}
+\label{fig:supply-prices}
+\caption*{\footnotesize\textit{Note.} Prices are in dollars. Inside and outside refer to the initial choice in period 1 and to the period 1 choice in period 2. Each point gives the optimal price for a known switching type $\gamma$.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-ratios.pdf}
+\caption{First-to-second-period price ratios by purchase history.}
+\label{fig:supply-history-ratios}
+\caption*{\footnotesize\textit{Note.} Panels identify the initial choice. Each curve divides the first price by the second price following the indicated first choice. A ratio above one means the price falls in period 2.}
+\end{figure}
+
+Equation \ref{eq:p-ratio-der} describes the change in relative timing of pricing responses as $\gamma$ changes. If $R>1$, the firm has higher period-one prices relative to period-two, if $R<1$, period-one prices are lower relative to period-two, and if $R=1$, prices are equal across periods. Consider the consumption path $(0,j)$, representing an initially outside consumer who purchased inside in period-one. From equation \ref{eq:p1-gamma}, period-one price will increase while \ref{eq:p2-gamma} shows prices will decrease with $\gamma$. Therefore, for any $p_1^*, \ p_2^* > 0$, $R$ increases with $\gamma$, implying consumers are priced higher in the first period relative to the second period as $\gamma$ increases.
+
+
+Figure \ref{fig:supply-prices} visualizes the relationship between optimal per-period prices and $\gamma$ when $\beta=2, \ \alpha=-1, \ c=0$. The U-shaped curve for the initially inside consumer demonstrates the ambiguous effect of an increasing $\gamma$, with the firm pricing highly at the extremes of the plotted range. Initially inside consumers with low preferences for switching are valuable, exhibiting state-dependence and thus they can be priced higher. For high-switching consumers, they have a higher likelihood of switching to the outside good, thus their period one price will be higher as the firm attempts to push them towards the outside good. Then, they can price highly in the subsequent period, gaining high continuation value from these consumers. Conditional on period-one purchases, period-two prices fall for the inside consumer. From figure\ref{fig:supply-history-ratios}, consumers who purchase the inside good in consecutive periods, low values of $\gamma$ are associated with modestly higher relative prices in the second period, reflecting preferences for continuing to consume the inside good. As $\gamma$ increases, the first-period price becomes increasingly high relative to the second price. This pattern is reflective of the non-monotonic pricing pattern employed by the firm.
+
+
+For the initially outside, prices monotonically increase. Interestingly, the firm values the outside consumer so strongly that the non-negativity constraint bounds the price to zero to induce switching, indicating the continuation-profit opportunity of acquiring a switching-averse consumer. Period-two exhibits less complex patterns. and increase for the outside consumer. For consumers switching from outside to inside, the ratio increases with $\gamma$, as first-period prices rise and second-period prices fall. Therefore, the firm will shift its relative pricing strategy toward the first-period as consumers possess greater preferences for switching. The most interesting pattern is exhibited by the consumer who stays outside in the first consumption period. At low levels of $\gamma$, they give the good away for free, as seen in figure~\ref{fig:supply-prices}. However, at positive levels of $\gamma$, the firm raises period one prices to keep the customer outside. This allows them to to price highly in the second period. This exemplifies a consumer whose continuation value is greater than their current value, encouraging the firm to be patient and reap value later.
+
+Profit's response to $\gamma$ is also history dependent, given by
+
+\begin{align}
+  \frac{d\Pi^*(h_0;\gamma_r)}{d\gamma} &= \frac{-\Delta q(h_0)s_1^*(h_0;\gamma_r) + [s_1^*(h_0;\gamma_r)s_2^*(j;\gamma_r) - (1-s_1^*(h_0;\gamma_r))s_2^*(0;\gamma_r)]}{\alpha}
+\label{eq:pi-gamma}
+\end{align}
+
+From equation \ref{eq:pi-gamma}, profit will display different responses to changes in $\gamma$ by initial state $h_0$. For an initially outside consumer, $\Delta q(0)=1$, leading profits to increase as switching preferences increase. For inside consumers, the direct demand effect pushes profits to fall as switching preferences increase. As switching preferences increase, continuation profits following an inside purchase decrease, while those following an outside purchase increase. The effect on expected continuation profits is therefore ambiguous, depending on the probability of reaching either state. Therefore, the effect of an increasing switching preference on profits is generally ambiguous for an initially inside consumer while for initially outside consumers, \(\Pi\) monotonically increases with \(\gamma\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth,height=.68\textheight,keepaspectratio]{assets/current/theory-history-profit-change.pdf}
+\caption{Percentage change in profit conditional on the initial state and period-one choice, relative to the same history at $\gamma=0$.}
+\label{fig:supply-history-profit}
+\caption*{\footnotesize\textit{Note.} Panels identify the initial choice and curves identify the period 1 choice. Each percentage compares profit along that path with profit along the same path for a consumer indifferent to switching ($\gamma=0$).}
+\end{figure}
+
+Figure~\ref{fig:supply-history-profit} illustrates how profitability varies with switching preferences and realized purchase histories. For switching-averse consumers, profits are highest following consecutive inside purchases, exhibiting the value of retaining consumers who prefer repeated consumption. Alternatively, consumers with positive switching preferences provide conditional profitability  increases following an outside period one purchase. These consumers become more valuable as their likelihood of switching to the inside good in period-two increases since the firm can charge a higher price in the second period. The difference in profit responses illustrates the importance of the continuation-profit term in the first-period pricing decision. Switching-averse consumers are beneficial to retain, while novelty-seeking consumers make the outside state more profitable in the first period. Switching preferences alter both the profitability of individual purchase histories as well as the firm's incentive to influence future consumption states. 
+
+\subsection{Pricing Under Unobserved Types}
+
+Now, suppose the firm observes purchase history $h_{t-1}$, but does not know the underlying consumer type $\gamma_r$. While it cannot price discriminate by types, the firm does know the true distribution of types. The firm can only price based on purchase histories and the known overall distribution of types. The distribution of types is given by $\mu$, with consumers belonging to a quintile of type $\gamma_r$ with probability $\mu_r$,
+
+\begin{equation}
+ \gamma_r\in\{-2.5,-1.25,0,1.25,2.5\},\qquad
+ \mu_r=\Pr(\gamma=\gamma_r),\qquad\sum_r\mu_r=1.
+\end{equation}
+
+I consider six distributional assumptions: an equal amount of each type $\mu_r = 0.2 \ \forall \ r$ and the five permutations of $\mu_r = 0.6 \ \& \ \mu_{-r} = 0.1$. 
+
+History changes demand and second prices, but does not change type probabilities. The firm does not learn between periods, holding static probabilities across time.
+
+Each type responds differently to the same price as $\gamma_r$ changes deterministic utility of purchasing the inside good. Due to the nonlinearity of the demand curve, the firm faces a mixture of heterogeneous demand curves rather than evaluating the demand curve at the average level of $\gamma_r$. 
+
+Second period and the total objective are
+\begin{align}
+\Pi^{\mathrm{fixed}}(h,\mu)
+= \max_{p_1\geq 0}
+\sum_r \mu_r \Big\{
+&s_{r1}(p_1,h)(p_1-c) \notag\\
+&+s_{r1}(p_1,h)\pi_{r2}(j;\mu) \notag\\
+&+[1-s_{r1}(p_1,h)]\pi_{r2}(0;\mu)
+\Big\}.
+\label{eq:fixed_profit}
+\end{align}
+
+Because a common price conditional on a specific history must balance potentially conflicting acquisition and retention incentives across the population, the firm now takes the distribution of types into its pricing decision. 
+
+The difference in type-specific targeting versus the fixed-belief benchmark is defined as
+\begin{equation}
+ \mathcal I(h,\mu)=\sum_r\mu_r\Pi_r^*(h)
+ -\Pi^{\mathrm{fixed}}(h,\mu).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.85\linewidth]
+        {assets/pricing_comparison/theory-prices.pdf}
+    \caption{Theoretical pricing given equal distribution.}
+    \label{fig:theory-prices-equal}
+\caption*{\footnotesize\textit{Note.} Each type has a 20\% share. Within each panel the common price applies to all types. The type-known price uses the consumer’s switching preference. Panels distinguish the initial choice in period 1 and the preceding choice in period 2. Prices are in dollars.}
+\end{figure}
+
+Figure \ref{fig:theory-prices-equal} depicts the pricing decision under a distribution with an equal amount of consumers in each quintile. For the initially inside, the known price distribution still follows the convex shape presented in figure~\ref{fig:supply-prices}. However, the firm biases prices towards the level they would charge consumers in the first quintile of the type distribution since they exhibit the highest willingness to pay despite high prices. This makes them the most profitable group. For the outside, we see the linearly increasing pattern in both periods. Through welfare analysis, we can understand which consumers are most impacted by the different pricing regimes. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]
+      {../draft_1118/assets/theory_distribution_sensitivity/theory-prices-majority--2.5.pdf}
+    \caption{Theoretical pricing given low biased distribution.}
+    \label{fig:theory-prices-low}
+\caption*{\footnotesize\textit{Note.} The type with $\gamma=-2.5$ has a 50\% share. Each other type has a 10\% share. Within each panel the common price applies to all types. The type-known price uses the consumer’s switching preference. Panels distinguish the initial choice in period 1 and the preceding choice in period 2. Prices are in dollars.}
+\end{figure}
+
+Figure~\ref{fig:theory-prices-low} depicts the pricing decision under a distribution which is mostly consumers with low switching preferences. While the within-history patterns look similar, with inside consumers having prices biased towards the low type targeted price and outside consumers being around the targeted price for a consumer with no preference for switching. However, the firm now varies its pricing by history in this schema. For the inside consumer, the uniform price is higher than the outside consumer. This reflects the fact that they can price highly given a majority of the distribution has the higher willingness to pay that accompanies state dependence. Outside consumers see a lower uniform price, with the firm still trying to induce purchase through price reductions. The difference is even larger in period two, with the firm charging previously inside consumers more and attempting to attract previously outside consumers with reductions in price. Thus, changing the distributional assumption does not vary the within-history pricing greatly, primarily shifting the uniform price towards the targeted level of whichever consumer is most represented. However, across-history there are substantial changes in the pricing levels, driven mainly by how consumers' purchase probability changes with $\gamma$. This leads to differences in how the firm will price to attract consumers between periods or otherwise price to take advantage of consumers who are very switching-prone in consumption.
+
+Appendix~\ref{app:theory-type-distributions} shows results for the four remaining distributions specified. The main outcome is that as $\gamma\rightarrow2.5$, the firm begins to price outside consumers higher, with period-one prices for outside consumers being the highest price in levels across all distributional specifications.
+
+\input{assets/pricing_comparison/theory-welfare-summary}
+
+Table~\ref{tab:theory-welfare-summary} shows that under equal quintiles,targeted pricing, consumer surplus falls, firm profits rise, and overall welfare increases relative to uniform pricing. This is not uniform across groups. For the initially inside, they still lose surplus overall, the firm gains profit, and welfare rises. The loss to surplus implies the price discrimination effect was larger than any potential expansion in consumption for this group. For the initially outside, they gain surplus, the firm sees large increases to profit, and overall welfare grows. This is driven by the firm inducing outside consumers through discounts, providing lower prices, more consumption, and thus higher profits. However, these effects can be disaggregated further, showing how they vary by quintile of the distribution of $\gamma$. 
+
+\input{assets/pricing_comparison/theory-welfare-quintiles}
+
+Inside consumers see surplus losses at the extremes of the distribution. Quintile 1 sees a loss to consumer surplus because, due to their state dependence, the firm is able to price them up to a level above the uniform price, knowing their state-dependence increases willingness to pay, offsetting the increased price. For the fifth quintile, these consumers are more valuable to the firm following a switch, implying their continuation profit contributes more to expected profits than their current profitability. Thus, they will raise prices on this group in the first period to either get high revenue in the first period or to push them further to the outside good. This pays off due to the increased willingness to pay in the second period, increasing the purchase probability of switching back inside despite an increased price for period-two, after an outside purchase, relative to uniform. The firm then offers lower relative prices to the intermediate quintiles, encouraging retention, though raising prices as $\gamma$ becomes more positive.
+
+For the outside consumers, the second quintile consumer is best off due to the period one discount received under known pricing. This price decrease increases their probability of switching in period-two, implying a higher future price. Still, despite that increased cost, the initially outside consumer with negative switching preferences gains surplus due to the initial discount relative to the uniform price they would be offered. Further, the uniform price for a consumer with $h_{1}=j$ is approximately level with the targeted price for the same consumer. Thus, they do not experience the same level of price increase the first quintile consumer would. For the highest type, they see welfare losses of approximately 30\%. This is due to them having a high likelihood of switching to the inside good and facing a high price relative to the uniform price. While a relatively discounted price in period-two increases the likelihood of remaining with the inside good, their switching preference would raise the probability of atriting to the outside good, thus foregoing the pricing benefit in the second period.
+
+\begin{table}[htp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Welfare Changes by Type Distribution}
+\label{tab:theory-distribution-welfare}
+
+\begin{tabular}{llrrr}
+\toprule
+Type with 60\% share & Initial history & Consumer surplus (\%) & Profit (\%) & Total welfare (\%) \\
+\midrule
+
+\multirow{3}{*}{Equal weights}
+    & Inside  & -11.51 & +6.00  & +0.16 \\
+    & Outside & +3.20  & +31.32 & +18.67 \\
+    & Pooled  & -4.09  & +15.73 & +8.13 \\
+\addlinespace
+
+\multirow{3}{*}{$\gamma=-2.5$}
+    & Inside  & -40.69 & +3.13 & +0.72 \\
+    & Outside & -22.78 & +65.81 & +21.57 \\
+    & Pooled  & -40.71 & +16.62 & +8.40 \\
+\addlinespace
+
+\multirow{3}{*}{$\gamma=-1.25$}
+    & Inside  & -21.38 & +4.35 & -0.88 \\
+    & Outside & -16.64 & +32.70 & +8.77 \\
+    & Pooled  & -18.33 & +13.69 & +3.29 \\
+\addlinespace
+
+\multirow{3}{*}{$\gamma=0$}
+    & Inside  & -11.09 & +6.69 & -0.24 \\
+    & Outside & -4.88 & +16.25 & +6.76 \\
+    & Pooled  & -7.96 & +10.93 & +3.04 \\
+\addlinespace
+
+\multirow{3}{*}{$\gamma=1.25$}
+    & Inside  & -6.52 & +5.12 & -0.33 \\
+    & Outside & +3.82 & +12.25 & +8.63 \\
+    & Pooled  & -1.82 & +8.64 & +3.93 \\
+\addlinespace
+
+\multirow{3}{*}{$\gamma=2.5$}
+    & Inside  & -4.17 & +4.32 & +0.06 \\
+    & Outside & +7.38 & +13.91 & +11.11 \\
+    & Pooled  & +0.73 & +9.07 & +5.17 \\
+
+\bottomrule
+\end{tabular}
+
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Note:} In each majority-type scenario, the other four types each have a 10\% share. Percentage changes use the common-pricing
+baseline for each distribution and history, with its absolute
+value in the denominator. Pooled rows give each initial
+history equal weight.
+\end{tablenotes}
+
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:theory-distribution-welfare} depicts the welfare effect as the distribution types varies. For instance, when 50\% of the distribution of types has no switching preference, targeting results in the lowest overall change in total welfare, with a 3.51\% increase to total welfare when pooling across histories and types. When 50\% is endowed with the lowest switching preferences,  welfare increases the most. This is driven by firm increases, outweighing consumer surplus losses. This is the most profitable group for firms since their willingness-to-pay for a previously consumed good is highest. For the outside consumer, they're drawn in by price discounts and then faced with price hikes. Because this consumer type represents the majority, the firm is able to extract more surplus, thus leading to massive profit gains and varying levels of welfare responses. 
+
+The theoretical results demonstrate that purchase history and the distribution  of heterogeneous switching preferences influence optimal pricing decisions and the distributional consequences of price discrimination. To investigate this heterogeneity empirically, I estimate a demand model incorporating preferences for novelty using household yogurt purchases. The resulting estimates are then used in a quantification of the theoretical pricing framework.
+
+% ============================================================
+% EMPIRICAL DEMAND SIDE
+% ============================================================
+
+\section{Empirical Analysis}
+
+\subsection{Data}
+\label{sec:data}
+
+I use Nielsen HomeScan and MarketScan data to estimate consumer preferences. HomeScan contains household characteristics, shopping occasions, and purchase decisions. I then link the household data with MarketScan to supplement the consumer data with store-level data on pricing and product characteristics. I examine the yogurt market. Yogurt holds important attributes: limited storability and a wide variety of flavors. Limited storability leads to more purchase occasions and less likelihood of stockpiling. The large flavor menu allows for definition of within-product-category switching preferences. 
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.67\textheight, keepaspectratio]{assets/plain_only_20261130/flavor_shares.pdf}
+  \caption{Overall flavor shares of purchased packages. The descriptive sample contains single-person households with positive-price matched yogurt purchases in at least two calendar weeks.}
+  \label{fig:flavor-shares}
+\end{figure}
+
+Figure \ref{fig:flavor-shares} shows the large variety of flavors which are consumed. While staple flavors like strawberry, blueberry, and plain are purchased very often, there is a wide assortment across the distribution, lending credence to within-category switching being a viable mechanism to study.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.67\textheight, keepaspectratio]{assets/plain_only_20261130/flavor_hhi_histogram.pdf}
+  \caption{Household flavor concentration in the descriptive sample of single-person households with positive-price matched yogurt purchases in at least two calendar weeks.}
+  \label{fig:flavor-hhi}
+\end{figure}
+
+Figure~\ref{fig:flavor-hhi} depicts households' overall concentration in flavor consumption. That is, how many flavors contribute to a household's yogurt consumption throughout their observation period given being observed at least twice. The concentration plot displays an interesting distribution of consumption concentration. There is a large mass who have relatively low concentration, thereby consuming more flavors, a mass at the point of consuming only two flavors, and finally there is a mass of consumers who only consumed one flavor their entire observation period. This distribution, while illustrative, demonstrates the variation in consumption patterns households exhibit.
+
+
+\iffalse
+\input{../1108_writeup/assets/results/summary_statistics/full_panel_vs_yogurt.tex}
+\fi
+\input{../../../../full_panel_vs_yogurt.tex}
+\label{tab:summ-stat}
+\FloatBarrier
+
+Table \ref{tab:summ-stat} presents descriptive statistics for households in my sample as well as the full sample. In my estimation sample, I subset to single-person households to separate switching behavior from buying for multiple individuals. Households are observed on a purchase-week basis, bundling all observed purchase occasions into the week in which they occurred. If a week does not include a yogurt purchase, it remains in the panel and contributes to the outside option. To make the model tractable, I aggregate flavors into three distinct categories: plain, berry, and other flavors. Plain is defined by flavor codes linked to ``plain'' or ``unflavored''. Berry is any flavor code which contains any word or abbreviation of ``berry'' or ``cherry''. Finally, the other-flavor category contains all remaining flavors.
+
+Consumers in the full sample are around 52 years old, have lower median earnings, and are mostly white. Consumers in my sample are similar in age, income, and racial makeup to the full sample, implying no compositional differences in demographics. My sample is observed three-quarters of a year longer than the full sample and thus has more observed shopping trips, on average. Similarly, they have more distinct unique product codes (UPCs) consumed than the base sample, though this is also likely due to the increase in observed purchase occasions. 
+
+The heatmap in figure \ref{fig:flavor-heat} depicts switching patterns for the three flavor categories between consecutive shopping weeks. For instance, conditional on choosing other in the last shopping week, consumers choose other again in 76\% of consecutive purchase-week pairs. Plain also has a high rate of repetition of 83\%. This is likely a more natural occurrence as plain is a more unique flavor. Berry-to-berry is observed in 80\% of consecutive period flavor pairs. Overall, the heatmap indicates the presence of both flavor-persistence and switching behavior between aggregated categories, motivating the estimation of heterogeneous switching preferences. Using the data as motivation, I move to demand estimation.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{assets/plain_only_20261130/aggregated_flavors/flavor_transitions_rising.pdf}
+  \caption{Flavor switching paths (aggregated flavor categories). The descriptive sample includes pairs of adjacent calendar weeks in which a single-person repeat matched yogurt buyer purchased exactly one grouped flavor in each week.}
+  \label{fig:flavor-heat}
+\end{figure}
+
+
+% ============================================================
+% DEMAND MODEL
+% ============================================================
+
+\subsection{Empirical Demand Model}
+\label{sec:demand-model}
+
+In the yogurt market, let $i$ index consumers and $t$ calendar weeks. The inside alternatives are
+\begin{equation*}
+ \mathcal J=\{\mathrm{berry},\mathrm{plain},\mathrm{other}\}.
+\end{equation*}
+Alternative $0$ is the outside good, taken when a yogurt purchase of any flavor is not made. Let $y_{ijt}$ denote the quantity 
+of flavor $j$ purchased in week $t$. For observed shopping-panel weeks, let utility be,
+\begin{align}
+ U_{ijt}&=V_{ijt}+\varepsilon_{ijt},\\
+ V_{ijt}&=\beta_0+\beta_j+\gamma_iN_{ijt}+\alpha_i p_{jt},
+ \qquad j\in\mathcal J,
+ \label{eq:utility}\\
+ U_{i0t}&=\varepsilon_{i0t},\qquad V_{i0t}=0.
+\end{align}
+Deterministic utility is comprised of an inside constant, $\beta_0$ and $\beta_j$ is a flavor-specific constant which is common across households, $\gamma_i$ captures heterogeneous switching preferences, $\alpha_i$ captures heterogeneous price sensitivity. Finally, there is a type-I extreme value shock. 
+
+Let \(\mathcal T_i\) denote the set of shopping-panel weeks for consumer \(i\), and let \(\mathcal H_i\subseteq\mathcal T_i\) denote the subset of weeks in which yogurt is purchased. For \(t\in\mathcal H_i\), novelty is the share of the previous week's consumption basket consisting of flavors other than $j$:
+
+\begin{equation}
+ N_{ijt}=\begin{cases}
+ \displaystyle\sum_{k\in\mathcal J,\,k\ne j}w_{ik,t-1}=1-w_{ij,t-1},
+ &t-1\in\mathcal H_i,\\[3pt]
+ 0,&t-1\notin\mathcal H_i.
+ \end{cases}
+ \label{eq:empirical-novelty}
+\end{equation}
+
+Novelty takes the place of the binary switching indicator $\Delta q(h_{t-1})$ from the theoretical specification. Since consumers are not observed to purchase single units of yogurt often, I need to use a multi-purchase measure of switching. Define the share of a flavor $j$ in a consumption basket as
+
+\begin{equation}
+ w_{ijt}=\frac{y_{ijt}}{Q_{it}},\qquad t\in\mathcal H_i.
+\end{equation}
+where,
+\begin{align}
+ Q_{it}&=\sum_{j\in\mathcal J}y_{ijt}.
+\end{align}
+
+Since $0\le w_{ij,t-1}\le1$, novelty satisfies $N_{ijt}\in[0,1]$. It equals one when last week's basket contained other flavors and no $j$, and zero when the basket contained only $j$. The novelty of each possible flavor choice this week is
+\begin{equation}
+ \begin{aligned}
+ N_{i,\mathrm{berry},t}&=1-\frac{3}{4}=0.25,\\
+ N_{i,\mathrm{plain},t}&=1-\frac{1}{4}=0.75,\\
+ N_{i,\mathrm{other},t}&=1-\frac{0}{4}=1.
+ \end{aligned}
+ \label{eq:novelty-example}
+\end{equation}
+Choosing berry differs from 25\% of the last period's purchases, the plain yogurt; choosing plain differs from 75\%, the three berry yogurts; choosing other differs entirely from the last week's consumption basket. Thus $N_{ijt}$ measures switching intensity relative to the previous basket for a possible choice of $j$, rather than the realized change in the entire basket. Its contribution to utility is $\gamma_iN_{ijt}$: positive $\gamma_i$ rewards novelty, while negative $\gamma_i$ penalizes it.
+
+Choice probabilities are given by,
+\begin{align}
+  P_{ijt} &= \frac{\exp\{V_{ijt}\}}{1+\sum_{k\in\mathcal{J}}\exp\{V_{ikt}\}} \\
+  P_{i0t} &= \frac{1}{1+\sum_{k\in\mathcal{J}}\exp{V_{ikt}}}
+\end{align}
+Let $N$ be the consumer population, we can represent product shares as,
+\begin{align}
+  s_{jt} = \int P_{ijt}dF_i
+\end{align}
+or the average choice probability for a product $j$.
+
+\subsection{Identification and Estimation}
+
+Because we do not observe consumption directly, I assume outside option takeup in the same vein as \citet{nevo2001}. Define the outside option as,
+\begin{equation}
+  y_{i0t} = \max\{7-Q_{it},\,0\}
+\end{equation}
+stating the consumer takes the outside option if they do not purchase enough yogurt within a week to consume one per day. If the consumer purchases zero yogurt in a week, the outside option is assumed to be $y_{i0t}=7$. 
+
+To control for price endogeneity, I implement a control-function approach following \citet{petrintrain2010}. For each flavor, I construct an instrument using the mean same-week price in other designated market areas (DMAs), assigning equal weight to each DMA, following the other-market price instrument approach used by \citet{nevo2001}. Prices across markets may be correlated through common supply-side shocks, providing variation relevant to local prices. 
+
+The first-stage regression includes DMA, year-quarter, and recurring week-of-quarter fixed effects, along with the three flavor-specific novelty indices to control for observed demand-related variation in prices. The year-quarter fixed effects absorb broader temporal variation, while week-of-quarter effects capture systematic within-quarter patterns. Identification relies on variation in other-market prices remaining after accounting for these controls and fixed effects.
+
+The leave-one-market-out price instrument is defined as
+\begin{equation}
+Z_{mjt} =
+\frac{1}{|\mathcal M_{jt}\setminus\{m\}|}
+\sum_{m'\in\mathcal M_{jt}\setminus\{m\}}
+\bar p_{m'jt},
+\label{eq:price-instrument}
+\end{equation}
+where $\mathcal M_{jt}$ is the set of DMAs with available
+prices for flavor $j$ in week $t$, and $\bar p_{m'jt}$
+is the average price in DMA $m'$.
+
+\begin{equation}
+p_{mjt}
+=
+\lambda_j Z_{mjt}
++\phi_{mj}
++\tau_{q(t),j}
++\omega_{w(t),j}
++\boldsymbol{\eta}_j'\mathbf N_{it}
++\rho_{imjt}.
+\label{eq:first-stage}
+\end{equation}
+
+I recover the first-stage residual as
+\begin{equation}
+\widehat{\rho}_{imjt}
+=
+p_{mjt}-\widehat p_{imjt}.
+\label{eq:first-stage-residual}
+\end{equation}
+Here $q(t)$ indexes the year-quarter and $w(t)$
+indexes the recurring position of the week
+within a quarter.
+
+I include the estimated first-stage residual in consumer utility to account for endogeneity in demand driven by prices. Thus, this becomes deterministic utility conditional on the control function,
+\begin{equation}
+V_{ijt}
+=
+\beta_0+\beta_j+\gamma_iN_{ijt}
++\alpha_i p_{m(i,t)jt}
++\kappa\widehat{\rho}_{im(i,t)jt}.
+\label{eq:controlled-utility}
+\end{equation}
+
+Table~\ref{tab:first-stage-price-control} reports the coefficient on the
+other-market price instrument for each flavor.
+
+\input{../../../../novelty_corrected_mapping_controlled/first-stage}
+\FloatBarrier
+
+Simulation-based estimation of random-coefficient demand models is discussed in \citet{nevo2000}. Here, I estimate the household-level model using simulated maximum likelihood. Persistent consumer heterogeneity is given by,
+\begin{align}
+  \gamma_i &= \mu_{\gamma}+\sigma_{\gamma}\nu_{i\gamma}, \\
+  \alpha_i &= -\exp(\mu_{\alpha}+\sigma_{\alpha}\nu_{i\alpha}), \\
+  \nu_i &= (\nu_{i\gamma}, \nu_{i\alpha})'\sim\mathcal{N}(0, I_2).
+\end{align}
+Here, switching utility coefficient $\gamma_i$ is normally distributed and unrestricted in sign. Absolute price sensitivity is log-normally distributed to enforce $\alpha_i < 0$ for all consumers. It is this persistent heterogeneity which allows us to derive likelihoods given types.
+
+Conditional on a persistent consumer type, the panel likelihood is given by,
+\begin{equation}
+  L_i(\nu;\theta) = \prod_{t\in\mathcal{T}_i}\prod_{j\in\mathcal{J}\cup\{0\}}P_{ijt}(\nu;\theta)^{y_{ijt}}
+\end{equation}
+Integrating over these persistent types,
+\begin{equation}
+  L_i(\theta) = \int L_i(\nu;\theta)\psi_2(\nu)d\nu.
+\end{equation}
+
+Because consumers make multiple consumption decisions within a week, I model weekly purchase quantities as the outcome of repeated choices among the available alternatives, each with the same likelihood $P_{ijt}$. To approximate this likelihood, I use $R=128$ standard normal draws per consumer, held fixed across weeks and objective evaluations:
+\begin{align}
+  \widehat{L_i(\theta)} &= \frac{1}{128}\sum_{r=1}^{128}\prod_{t\in\mathcal{T}_i}\prod_{j\in\mathcal J\cup\{0\}}P_{ijt}(\nu_{ir};\theta)^{y_{ijt}}, \\
+  G_{128} &= -\sum_{i=1}^N\text{log}\hat{L}_i(\theta), \\
+  \hat{\theta} &= \argmin_{\theta}G_{128}(\theta).
+\end{align}
+
+% ============================================================
+% EMPIRICAL RESULTS
+% ============================================================
+
+\subsection{Estimation Results}
+\label{sec:results}
+
+\input{assets/demand-estimates-log.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{../../../../novelty_corrected_mapping_controlled/raw-distribution.pdf}
+\caption{Fitted switching-utility distribution.}
+\label{fig:gamma-distribution}
+\end{figure}
+
+
+Table~\ref{tab:demand-estimates} reports estimates for 15,760 households. The estimated switching coefficient has a mean of $-0.74$ and a standard deviation of $2.03$. On average, consumers derive less utility from a flavor that was less represented in the previous basket, though this will vary substantially between consumers. Figure~\ref{fig:gamma-distribution} shows the estimated distribution of switching utility. About 36\% of the population has positive switching utility. The pricing exercise uses this heterogeneity to assess the value of targeting by type. This result motivates investigating targeted pricing by switching preference.
+
+Relative to other yogurt, the estimated flavor coefficients are $0.34$ for berry and $-0.47$ for plain. The inside constant is $-0.42$. Mean price sensitivity is $-3.53$ and the standard deviation is $5.92$. The estimated coefficient on the first-stage residual is $0.18$.
+
+The marginal willingness to pay for a utility term $\theta\in\{\beta_j,\gamma_i\}$ is
+\begin{align}
+  \mathrm{WTP}_i(\theta) = 
+  \frac{\theta_i}{|\alpha_i|}.
+\end{align}
+
+\input{../../../../novelty_corrected_mapping_controlled/implied_wtp.tex}
+
+Table~\ref{tab:implied-wtp} reports the distribution of implied willingness to pay. The mean willingness to pay is positive for berry and negative for plain, relative to other yogurt. Consumers would pay \$0.37 to consume berry yogurt, while requiring \$0.50 in compensation for plain, relative to other yogurt. Mean willingness to pay for novelty is also negative, with substantial dispersion across households. This reflects that consumers would need compensation for novelty on average, but that there are substantial differences. Due to the distributional assumption on $\alpha_i$, I also report the median willingness-to-pay. This is not as skewed by the lognormal tail, but the signs persist. Thus, the mean-median difference reflects skewness generated by the lognormal distributional assumption on price sensitivity.
+
+% ============================================================
+% SUPPLY-DEMAND CONNECTION
+% ============================================================
+
+\subsection{Price Discrimination with Estimated Preferences}
+\label{sec:supply-demand}
+
+As in the theoretical exercise, we consider a single monopolist. For the purpose of simplicity, imagine it to be the supermarket which sells the yogurt. The supermarket sells one good: plain yogurt. I classify anything that is not plain yogurt as the outside option. Consumers are endowed with their estimated $\gamma_i$, the mean estimated price sensitivity, $\alpha_i$, and an aggregate preference $\beta_0 + \beta_{plain}$ if they take the inside option. This creates the following indirect utility function:
+\begin{align}
+  U_{ijt} = V_{ijt} + \varepsilon_{ijt}
+  V_{ijt} = \beta_0 + \beta_{plain} + \gamma_i\Delta q(h_{t-1}) + \mathbbm{E}[\alpha_i]p_{jt}
+  \label{eq:indirect-est}
+\end{align}
+
+\subsubsection{Pricing Regimes}
+The calibration evaluates both initial histories, previously plain and previously outside, using the same population distribution of types. The offered price in each period is the observed baseline price multiplied by one minus a discount chosen between 0\% and 100\%. It then simulates two pricing periods, with the first simulated choice determining the second-period purchase history. Appendix~\ref{app:observed-discount} describes the observed store-week prices used as baselines.
+
+
+\begin{figure}[htbp]
+\centering
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/trimmed-demand-fit.pdf}
+  \caption{Trimmed distribution of types $\gamma_i$.}
+\label{fig:trimmed}
+\end{figure}
+
+Figure~\ref{fig:trimmed} shows the fitted distribution after trimming at the 5th and 95th percentiles. Under common-discount pricing, the firm observes the consumer's purchase history and knows the population distribution of types. Under targeted discount pricing, the firm also observes the consumer's switching quintile. Type weights remain fixed across pricing periods.
+\subsubsection{Optimal Pricing}
+\begin{figure}[htbp]
+\centering
+  \includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{assets/novelty_corrected_pricing_50741877/optimal_offered_prices.pdf}
+  \caption{Average offered prices in dollars under common-discount and quintile-targeted discount pricing. The dashed line marks the uniform policy's offered price for each period and purchase history. Both policies use the same observed store-week price environments and weights.}
+\label{fig:pl_price}
+\end{figure}
+
+Figure~\ref{fig:pl_price} compares offered prices under uniform and quintile-targeted discount pricing across purchase histories and switching quintiles. For the initially inside, targeted pricing generally reduces prices for the intermediate types, while consumers with pronounced preferences face higher prices. For initially outside consumers, the firm offers large introductory discounts to the switching-averse, making the product free. However, they monotonically increase prices with switching-type, raising prices above the uniform level for the most switching-prone. These patterns reflect the firm's varying incentives of capitalizing on their most valuable state-dependent consumers, acquiring the most valuable outside consumers through discounting, and pushing out their consumers most likely to switch in hopes of receiving a future purchase. 
+
+\subsubsection{Welfare Consequences of Targeting}
+
+
+\input{../../../final_simple/supply/appendix_welfare_50743601_v1/results/discount-summary}
+
+Table~\ref{tab:observed-discount-summary} reports quintile-aggregated changes in consumer surplus, firm profit, and total welfare under targeted pricing relative to common-discount pricing. Targeting increases profits under both initial histories, but the effects on consumer surplus differ. Initially inside consumers experience decreases in consumer surplus, increase firm profits, and see an overall increase to total welfare of approximately 10.93\%. This implies the expansion effects of price discrimination outweigh the price increases for initially inside consumers. For initially outside consumers, they experience a decrease in consumer welfare, an increase to firm profits, but they lose 0.87\% total welfare relative to uniform pricing. For this group, the surplus extraction of targeted pricing outweighs any gains from the increased purchase availability for this group of consumers, relative to the uniform scheme. When the two initial histories receive equal weight, targeting decreases consumer surplus by 7.92\%, increases firm profit by 2.88\%, and increases total welfare by 0.09\%. However, these averages conceal considerable heterogeneity across switching-preference quintiles.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Welfare Changes by Switching-Preference Quintile}
+\label{tab:welf-comp}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Consumer surplus} & \multicolumn{2}{c}{Profit} & \multicolumn{2}{c}{Total welfare} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Quintile & Dollars & Percent & Dollars & Percent & Dollars & Percent \\
+\midrule
+\multicolumn{7}{l}{\textit{Initially inside}} \\
+Q1 & -0.04663 & -5.05 & +0.01239 & +2.69 & -0.03424 & -7.40 \\
+Q2 & +0.01272 & +2.59 & +0.00300 & +1.51 & +0.01573 & +5.38 \\
+Q3 & +0.01699 & +9.78 & +0.00407 & +4.14 & +0.02105 & +27.92 \\
+Q4 & +0.01488 & +12.00 & +0.00176 & +2.33 & +0.01664 & +8.33 \\
+Q5 & -0.01246 & -2.21 & +0.00101 & +0.74 & -0.01145 & -1.63 \\
+\addlinespace
+\multicolumn{7}{l}{\textit{Initially outside}} \\
+Q1 & -0.00467 & -1,605.80 & +0.00265 & +47.00 & -0.00201 & -33.97 \\
+Q2 & +0.00084 & +20.15 & +0.00336 & +20.04 & +0.00420 & +20.06 \\
+Q3 & +0.01043 & +54.00 & +0.00377 & +9.70 & +0.01420 & +24.42 \\
+Q4 & +0.02020 & +27.78 & +0.00259 & +2.93 & +0.02279 & +14.16 \\
+Q5 & -0.05009 & -15.37 & +0.00401 & +1.83 & -0.04608 & -8.46 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright
+\textit{Note.} Changes compare quintile-targeted pricing with common-discount pricing for the same quintile and initial history. Dollar changes are per modeled consumer over two periods. Percentage changes divide the dollar change by the absolute value of the common-discount outcome and multiply by 100. Profit equals revenue at zero marginal cost.
+\par}
+\end{table}
+
+Table~\ref{tab:welf-comp} shows how the welfare effects vary by initial history and switching quintile. Under targeting, initially inside consumers in the lowest and highest switching quintiles lose consumer surplus, while those in the third and fourth quintiles gain 9.78\% and 12.00\%, respectively. Consumers in the intermediate switching quintiles see surplus gains as the firm offers discounts to retain them under targeting, while they are priced at a level higher than would be needed to retain them if there is common-pricing. Profits rise in every initially inside quintile, with the largest percentage gain in the third quintile (4.14\%). Total welfare shows losses for the first and fifth quintiles and gains for the middle quintiles. This implies for initially inside consumers, those with the strongest switching preferences, in either direction, see negative effects from targeting. The reasoning is almost identical to the discussion in section~\ref{sec:optimal-pricing}, with the first quintile seeing losses due to having prices increased in both periods due to the firm capitalizing on their disutility from switching. For quintile five, the mechanism is identical: the firm sees them as more valuable in the future, so it pushes this consumer to the outside good. Thus, the consumer here loses surplus in period-two, having their price increased in both periods to optimize a sort of ``boomerang effect'' where the consumer is pushed out with the aim of having them return in the next period.  
+
+For initially outside consumers, a similar pattern arises, with the first quintile losing over 1,500\% relative to its common-discount baseline. This result is driven by multiple factors. First, the numerical result differs from the numerical benchmark due to the assumption of positive preferences for the inside good and less price sensitivity. To understand this loss in welfare beyond the parameterization, we need to look at each period separately. In the first period, this consumer gains surplus via the practically free price offered. However, this alters their continuation probabilities, and therefore impacts expected continuation utility. Their reduced preferences for plain yogurt and negative preferences for switching lead to a loss of consumer surplus of almost \$0.01, relative to uniform pricing. Table~\ref{tab:appendix_cs_by_period} exhibits the per-period surplus changes in more detail. Here, a small uniform surplus in the denominator inflates the relative effect while the actual effect is a surplus loss of about \$0.005. 
+
+Similarly, consumers in the fifth quintile experience welfare losses. Their strong preferences for switching into the inside good allow the firm to charge higher introductory prices. The resulting consumer surplus losses outweigh the gains of the other four groups, producing the negative result in table~\ref{tab:observed-discount-summary}. The fifth quintile loses approximately \$0.05 per consumer. The four other quintiles' net gain is \$0.036. With equal quintile weights, the resulting loss is approximately \$0.003 per initially outside consumer.
+
+These results illustrate how the value of switching-type information depends on purchase history. Targeting allows the firm to differentiate acquisition discounts for initially outside consumers and retention prices for initially inside consumers. Consequently, identical switching preferences can generate different welfare outcomes depending on the consumer's initial state.
+
+% CONCLUSION
+% ============================================================
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper quantifies the value of information on consumer types conditional on a specific purchase history. I quantify a two-period monopoly pricing model with empirical estimates of switching preferences to examine how consumer surplus, profit, and overall welfare are affected by the firm being able to price discriminate versus setting a uniform price by history. While overall welfare increases modestly (0.09\%), the effects by history present a more complex picture. Under targeted pricing, consumers who initially purchased the inside good saw welfare gains of 10.93\%, driven mainly by firm profit gains. Initially outside consumers, however, saw a negative effect to total welfare, losing 0.87\% relative to uniform pricing. This varies significantly within history as well.
+
+The results demonstrate that information on switching preferences changes the firm's incentives to acquire and retain consumers. These incentives depend on both the consumer's type and their previous purchase decision. Consequently, information that improves firm profitability does not necessarily benefit consumers, with the distribution of welfare effects depending on the interaction between preferences and purchase history.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\newpage
+\bibliographystyle{aer}
+\bibliography{final_bib/final_bib}
+
+
+% ============================================================
+% APPENDIX
+% ============================================================
+
+\newpage
+\appendix
+
+\input{appendix/supply_derivations}
+\input{appendix/theory_distribution_sensitivity}
+\input{appendix/observed_discount_results}
+\input{../../../final_simple/supply/appendix_welfare_50743601_v1/results/appendix_cs_by_period}
+\input{../../../final_simple/supply/appendix_welfare_50743601_v1/results/appendix_profit_by_period}
+\input{../../../final_simple/supply/appendix_welfare_50743601_v1/results/appendix_welfare_dollar_levels_paper}
+
+\end{document}

@@ -6,19 +6,19 @@ The initial history is $h_0$, and the first-period choice $h_1$ becomes
 the history entering period two. For a consumer of type $\gamma$, the
 inside purchase probability after history $h$ is
 \begin{equation}
- s_t(h)=\frac{\exp[\beta+\alpha p_t(h)+\gamma d(h)]}
- {1+\exp[\beta+\alpha p_t(h)+\gamma d(h)]},
- \qquad d(j)=-1,\quad d(0)=1.
+ s_t(h)=\frac{\exp[\beta+\alpha p_t(h)+\gamma \Delta q(h)]}
+ {1+\exp[\beta+\alpha p_t(h)+\gamma \Delta q(h)]},
+ \qquad \Delta q(j)=-1,\quad \Delta q(0)=1.
 \end{equation}
 Differentiating the logit share gives
 \begin{align}
  \frac{\partial s_t(h)}{\partial p_t(h)}
  &=\alpha s_t(h)[1-s_t(h)],\\
  \left.\frac{\partial s_t(h)}{\partial\gamma}\right|_{p_t(h)}
- &=d(h)s_t(h)[1-s_t(h)],\\
+ &=\Delta q(h)s_t(h)[1-s_t(h)],\\
  \frac{d s_t^*(h)}{d\gamma}
  &=s_t^*(h)[1-s_t^*(h)]
-   \left[d(h)+\alpha\frac{d p_t^*(h)}{d\gamma}\right].
+   \left[\Delta q(h)+\alpha\frac{d p_t^*(h)}{d\gamma}\right].
 \end{align}
 The partial derivative holds the price fixed, whereas the total derivative
 also includes the response of the optimal price.
@@ -85,16 +85,16 @@ condition and differentiate with respect to $\gamma$:
        \frac{ds_2^*(h_1)}{d\gamma},\\
  \frac{ds_2^*(h_1)}{d\gamma}
  &= s_2^*(h_1)[1-s_2^*(h_1)]
-      \left[d(h_1)+\alpha\frac{dp_2^*(h_1)}{d\gamma}\right].
+      \left[\Delta q(h_1)+\alpha\frac{dp_2^*(h_1)}{d\gamma}\right].
 \end{align*}
 Substitute the second equation into the first and multiply through by
 $1-s_2^*(h_1)$:
 \begin{align*}
  [1-s_2^*(h_1)]\frac{dp_2^*(h_1)}{d\gamma}
- &= -\frac{d(h_1)s_2^*(h_1)}{\alpha}
+ &= -\frac{\Delta q(h_1)s_2^*(h_1)}{\alpha}
        -s_2^*(h_1)\frac{dp_2^*(h_1)}{d\gamma},\\
  \frac{dp_2^*(h_1)}{d\gamma}
- &= -\frac{d(h_1)s_2^*(h_1)}{\alpha}.
+ &= -\frac{\Delta q(h_1)s_2^*(h_1)}{\alpha}.
 \end{align*}
 
 At the optimum, the marginal effect of the price on profit is zero.
@@ -103,11 +103,11 @@ at the optimal price:
 \begin{align*}
  \frac{d\pi_2^*(h_1)}{d\gamma}
  &= [p_2^*(h_1)-c]\,
-       d(h_1)s_2^*(h_1)[1-s_2^*(h_1)]\\
- &= -\frac{d(h_1)s_2^*(h_1)}{\alpha}.
+       \Delta q(h_1)s_2^*(h_1)[1-s_2^*(h_1)]\\
+ &= -\frac{\Delta q(h_1)s_2^*(h_1)}{\alpha}.
 \end{align*}
-The second line substitutes the period-two markup. Since $d(j)=-1$ and
-$d(0)=1$, the difference in continuation profits responds as follows:
+The second line substitutes the period-two markup. Since $\Delta q(j)=-1$ and
+$\Delta q(0)=1$, the difference in continuation profits responds as follows:
 \begin{align*}
  \frac{d[\pi_2^*(j)-\pi_2^*(0)]}{d\gamma}
  &= \frac{d\pi_2^*(j)}{d\gamma}-\frac{d\pi_2^*(0)}{d\gamma}\\
@@ -126,19 +126,19 @@ The total change in the period-one share is
 \begin{align*}
  \frac{ds_1^*(h_0)}{d\gamma}
  &= s_1^*(h_0)[1-s_1^*(h_0)]
-     \left[d(h_0)+\alpha\frac{dp_1^*(h_0)}{d\gamma}\right].
+     \left[\Delta q(h_0)+\alpha\frac{dp_1^*(h_0)}{d\gamma}\right].
 \end{align*}
 Substitute the share derivative and multiply through by $1-s_1^*(h_0)$:
 \begin{align*}
  [1-s_1^*(h_0)]\frac{dp_1^*(h_0)}{d\gamma}
- &= -\frac{d(h_0)s_1^*(h_0)}{\alpha}
+ &= -\frac{\Delta q(h_0)s_1^*(h_0)}{\alpha}
        -s_1^*(h_0)\frac{dp_1^*(h_0)}{d\gamma}\\
  &\quad-\frac{[1-s_1^*(h_0)][s_2^*(j)+s_2^*(0)]}{\alpha}.
 \end{align*}
 Moving the second term on the right to the left gives equation~\ref{eq:p1-gamma}:
 \begin{align*}
  \frac{dp_1^*(h_0)}{d\gamma}
- &= -\frac{d(h_0)s_1^*(h_0)+(1-s_1^*(h_0))[s_2^*(j)+s_2^*(0)]}{\alpha}.
+ &= -\frac{\Delta q(h_0)s_1^*(h_0)+(1-s_1^*(h_0))[s_2^*(j)+s_2^*(0)]}{\alpha}.
 \end{align*}
 
 The envelope theorem also applies in period one. Holding the period-one
@@ -146,7 +146,7 @@ price at its optimum, $\gamma$ changes both the probability of entering
 each period-two history and the profit earned in that history:
 \begin{align*}
  \frac{d\Pi^*(h_0)}{d\gamma}
- &= d(h_0)s_1^*(h_0)[1-s_1^*(h_0)]
+ &= \Delta q(h_0)s_1^*(h_0)[1-s_1^*(h_0)]
      [p_1^*(h_0)-c+\pi_2^*(j)-\pi_2^*(0)]\\
  &\quad+s_1^*(h_0)\frac{d\pi_2^*(j)}{d\gamma}
          +[1-s_1^*(h_0)]\frac{d\pi_2^*(0)}{d\gamma}.
@@ -156,10 +156,10 @@ with $-1/(\alpha[1-s_1^*(h_0)])$. Substituting the terminal profit
 derivatives then gives equation~\ref{eq:pi-gamma}:
 \begin{align*}
  \frac{d\Pi^*(h_0)}{d\gamma}
- &= -\frac{d(h_0)s_1^*(h_0)}{\alpha}
+ &= -\frac{\Delta q(h_0)s_1^*(h_0)}{\alpha}
        +s_1^*(h_0)\frac{s_2^*(j)}{\alpha}
        -[1-s_1^*(h_0)]\frac{s_2^*(0)}{\alpha}\\
- &= \frac{-d(h_0)s_1^*(h_0)
+ &= \frac{-\Delta q(h_0)s_1^*(h_0)
        +[s_1^*(h_0)s_2^*(j)-(1-s_1^*(h_0))s_2^*(0)]}{\alpha}.
 \end{align*}
 In the realized-path figure, the first choice is already given. Conditional
@@ -177,7 +177,7 @@ rule to $R(h_0,h_1)=p_1^*(h_0)/p_2^*(h_1)$:
 
 \subsection{Fixed-belief mixture-price conditions}
 Write $s_{rt}(h)$ for the period-$t$ purchase probability of type $r$ at the
-common price following history $h$. With fixed population weights $\mu_r$,
+uniform price following history $h$. With fixed population weights $\mu_r$,
 terminal profit and its interior first-order condition are
 \begin{align}
  \pi_2(h_1;\mu)&=\max_{p_2(h_1)\geq0}
@@ -189,19 +189,19 @@ terminal profit and its interior first-order condition are
 In period one, rearranging the sum over both continuation states gives
 \begin{align}
  \Pi^{\mathrm{fixed}}(h_0,\mu)
- &=\max_{p_1(h_0)\geq0}\Big\{\pi_2(0;\mu)\notag\\
- &\qquad+\sum_r\mu_r s_{r1}(h_0)
-       [p_1(h_0)-c+\pi_2(j;\mu)-\pi_2(0;\mu)]\Big\}.
+ &=\max_{p_1(h_0)\geq0}\sum_r\mu_r\Big\{\pi_{r2}(0;\mu)\notag\\
+ &\qquad+s_{r1}(h_0)
+       [p_1(h_0)-c+\pi_{r2}(j;\mu)-\pi_{r2}(0;\mu)]\Big\}.
 \end{align}
 Differentiating the bracketed objective gives the interior condition
 \begin{align}
  0&=\sum_r\mu_r s_{r1}(h_0)\notag\\
-  &\quad+\alpha\sum_r\mu_r s_{r1}(h_0)[1-s_{r1}(h_0)]
-       [p_1(h_0)-c+\pi_2(j;\mu)-\pi_2(0;\mu)].
+  &\quad+\alpha\sum_r\mu_r s_{r1}(h_0)[1-s_{r1}(h_0)]\notag\\
+  &\qquad\qquad\times[p_1(h_0)-c+\pi_{r2}(j;\mu)-\pi_{r2}(0;\mu)].
 \end{align}
 At zero price use the right-derivative condition and compare feasible
 candidate values. The same weights enter both terminal states and period one.
-The common-price condition evaluates every type's demand and slope at a
+The uniform-price condition evaluates every type's demand and slope at a
 single price, so averaging individually optimal prices generally does not
 solve it.
 
@@ -209,7 +209,7 @@ solve it.
 Because the consumer gains utility from consuming the outside option, the expceted maximum is the inclusive value of the choice problem. Dividing by the marginal utility of income, $-\alpha$, gives  
 \begin{align}
  CS_t(h;\gamma)
-  &=\frac{\gamma q(0;h) + \log\!\left[1+\exp\!\left(\beta+\alpha p_t(h)+\gamma d(h)\right)\right]}
+  &=\frac{\gamma q(0;h) + \log\!\left[1+\exp\!\left(\beta+\alpha p_t(h)+\gamma \Delta q(h)\right)\right]}
          {-\alpha},\\
  CS(h_0;\gamma)&=CS_1(h_0;\gamma)+s_1(h_0)CS_2(j;\gamma)
                           +[1-s_1(h_0)]CS_2(0;\gamma).
@@ -220,6 +220,6 @@ weights payment by purchase probability and the probability of reaching
 each history. Welfare percentage changes are
 \begin{equation}
  100\times\frac{\text{welfare under informed pricing}
-                    -\text{welfare under common pricing}}
-                   {|\text{welfare under common pricing}|}.
+                    -\text{welfare under uniform pricing}}
+                   {|\text{welfare under uniform pricing}|}.
 \end{equation}

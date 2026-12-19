@@ -1,6 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=observed_history
 #SBATCH --partition=hugemem_p
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
 #SBATCH --mem=100G
 #SBATCH --time=12:00:00
 #SBATCH --output=/scratch/dtm63837/Kilts_Panel/observed_history_%j.log
